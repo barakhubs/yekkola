@@ -7,7 +7,6 @@ import '../../../core/i18n/formatters.dart';
 import '../../../core/router/app_router.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../catalog/presentation/widgets/catalog_widgets.dart';
-import '../../home/presentation/account_menu.dart';
 import 'learning_providers.dart';
 
 enum _Filter { all, inProgress, completed }
@@ -36,7 +35,7 @@ class _MyCoursesScreenState extends ConsumerState<MyCoursesScreen> {
     final courses = ref.watch(myCoursesProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.homeTitle), actions: const [AccountMenu()]),
+      appBar: AppBar(title: Text(l10n.homeTitle)),
       body: CachedView(
         value: courses,
         onRetry: () => ref.invalidate(myCoursesProvider),
@@ -51,20 +50,18 @@ class _MyCoursesScreenState extends ConsumerState<MyCoursesScreen> {
               children: [
                 OfflineNotice(cached: cached),
                 if (cached.data.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(l10n.learnNoCourses, style: Theme.of(context).textTheme.titleMedium),
-                        const SizedBox(height: 12),
-                        FilledButton(onPressed: () => context.go(Routes.explore), child: Text(l10n.learnExplore)),
-                      ],
+                  EmptyState(
+                    icon: Icons.play_lesson_outlined,
+                    title: l10n.learnNoCourses,
+                    action: FilledButton(
+                      style: FilledButton.styleFrom(minimumSize: const Size(200, 48)),
+                      onPressed: () => context.go(Routes.explore),
+                      child: Text(l10n.learnExplore),
                     ),
                   )
                 else ...[
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
                     child: Wrap(
                       spacing: 8,
                       children: [
@@ -81,8 +78,9 @@ class _MyCoursesScreenState extends ConsumerState<MyCoursesScreen> {
                       ],
                     ),
                   ),
-                  if (shown.isEmpty) Padding(padding: const EdgeInsets.all(24), child: Text(l10n.learnNoneInFilter)),
+                  if (shown.isEmpty) EmptyState(icon: Icons.filter_list_rounded, title: l10n.learnNoneInFilter),
                   for (final mine in shown) _CourseRow(mine: mine),
+                  const SizedBox(height: 16),
                 ],
               ],
             ),
@@ -105,41 +103,64 @@ class _CourseRow extends StatelessWidget {
     final locale = Localizations.localeOf(context).languageCode;
     final lastActivity = DateTime.tryParse(mine.lastActivityAt ?? '');
 
-    return InkWell(
-      onTap: () => context.push(Routes.learn(mine.course.id)),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        child: Row(
-          children: [
-            NetImage(mine.course.coverUrl, width: 112, height: 63),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    mine.course.title ?? '',
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleSmall,
+    final done = mine.completedAt != null;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+      child: Card(
+        child: InkWell(
+          onTap: () => context.push(Routes.learn(mine.course.id)),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              children: [
+                NetImage(mine.course.coverUrl, width: 112, height: 63, radius: 8),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        mine.course.title ?? '',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+                      ),
+                      Text(
+                        mine.course.professor.displayName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                      ),
+                      const SizedBox(height: 8),
+                      LinearProgressIndicator(
+                        value: mine.progressPct / 100,
+                        semanticsLabel: l10n.learnProgress(mine.progressPct),
+                      ),
+                      const SizedBox(height: 4),
+                      Row(
+                        children: [
+                          if (done) ...[
+                            Icon(Icons.emoji_events_rounded, size: 16, color: theme.colorScheme.primary),
+                            const SizedBox(width: 4),
+                          ],
+                          Expanded(
+                            child: Text(
+                              [
+                                done ? l10n.learnCompleted : l10n.learnProgress(mine.progressPct),
+                                if (lastActivity != null) l10n.learnLastActivity(Formatters.date(lastActivity, locale)),
+                              ].join(' · '),
+                              style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 6),
-                  LinearProgressIndicator(
-                    value: mine.progressPct / 100,
-                    semanticsLabel: l10n.learnProgress(mine.progressPct),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    [
-                      mine.completedAt != null ? l10n.learnCompleted : l10n.learnProgress(mine.progressPct),
-                      if (lastActivity != null) l10n.learnLastActivity(Formatters.date(lastActivity, locale)),
-                    ].join(' · '),
-                    style: theme.textTheme.bodySmall,
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
