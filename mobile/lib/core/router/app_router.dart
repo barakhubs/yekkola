@@ -1,7 +1,8 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/account/presentation/account_screen.dart';
 import '../../features/account/presentation/devices_screen.dart';
 import '../../features/auth/domain/auth_state.dart';
 import '../../features/auth/presentation/auth_controller.dart';
@@ -36,6 +37,9 @@ abstract final class Routes {
   /// Landing after sign-in: discovery.
   static const explore = '/explore';
   static const search = '/explore/search';
+
+  /// The search tab (browse categories, then search).
+  static const searchTab = '/search';
   static String course(String slug) => '/courses/$slug';
   static String professor(String slug) => '/professors/$slug';
   static String checkout(String courseId) => '/checkout/$courseId';
@@ -47,6 +51,7 @@ abstract final class Routes {
 
   /// My courses.
   static const home = '/home';
+  static const account = '/account';
   static const devices = '/account/devices';
   static const downloads = '/downloads';
   static String offlinePlayer(String lessonUid) => '/downloads/$lessonUid';
@@ -64,12 +69,15 @@ String? authRedirect(AuthState auth, String location) {
   };
 }
 
+final _rootKey = GlobalKey<NavigatorState>();
+
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<AuthState>(ref.read(authControllerProvider));
   ref.listen(authControllerProvider, (_, next) => refresh.value = next);
   ref.onDispose(refresh.dispose);
 
   final router = GoRouter(
+    navigatorKey: _rootKey,
     initialLocation: Routes.explore,
     refreshListenable: refresh,
     redirect: (context, state) => authRedirect(refresh.value, state.matchedLocation),
@@ -87,7 +95,30 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [GoRoute(path: Routes.explore, builder: (_, _) => const ExploreScreen())],
           ),
           StatefulShellBranch(
+            routes: [GoRoute(path: Routes.searchTab, builder: (_, _) => const SearchScreen(isTab: true))],
+          ),
+          StatefulShellBranch(
             routes: [GoRoute(path: Routes.home, builder: (_, _) => const MyCoursesScreen())],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.downloads,
+                builder: (_, _) => const DownloadsScreen(),
+                routes: [
+                  GoRoute(
+                    path: ':lesson',
+                    // Full screen, above the tabs.
+                    parentNavigatorKey: _rootKey,
+                    builder: (_, state) =>
+                        OfflinePlayerScreen(lessonUid: state.pathParameters['lesson']!, title: state.extra as String?),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [GoRoute(path: Routes.account, builder: (_, _) => const AccountScreen())],
           ),
         ],
       ),
@@ -145,17 +176,6 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(path: Routes.devices, builder: (_, _) => const DevicesScreen()),
-      GoRoute(
-        path: Routes.downloads,
-        builder: (_, _) => const DownloadsScreen(),
-        routes: [
-          GoRoute(
-            path: ':lesson',
-            builder: (_, state) =>
-                OfflinePlayerScreen(lessonUid: state.pathParameters['lesson']!, title: state.extra as String?),
-          ),
-        ],
-      ),
     ],
   );
   ref.onDispose(router.dispose);
