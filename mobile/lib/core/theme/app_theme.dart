@@ -67,9 +67,14 @@ abstract final class AppTheme {
     focus: Indigo.c300,
   );
 
+  /// Corner radii shared by the app's surfaces: cards and buttons 12, sheets 20, chips and search fully round.
+  static const radius = 12.0;
+
   static ThemeData _build(ColorScheme scheme, BrandColors brand, {required Color focus}) {
-    final text = _textTheme(scheme.onSurface);
-    const radius = BorderRadius.all(Radius.circular(10));
+    // The family is set on every style: button, chip and app-bar styles built from these would otherwise fall back
+    // to the platform font.
+    final text = _textTheme(scheme.onSurface).apply(fontFamily: fontFamily);
+    const corners = BorderRadius.all(Radius.circular(radius));
 
     return ThemeData(
       useMaterial3: true,
@@ -81,29 +86,131 @@ abstract final class AppTheme {
       appBarTheme: AppBarTheme(
         backgroundColor: scheme.surface,
         foregroundColor: scheme.onSurface,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
-        scrolledUnderElevation: 1,
+        scrolledUnderElevation: 0.5,
+        shadowColor: scheme.outlineVariant,
+        centerTitle: false,
+        titleTextStyle: text.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        height: 68,
+        elevation: 0,
+        backgroundColor: scheme.surface,
+        surfaceTintColor: Colors.transparent,
+        indicatorColor: scheme.primaryContainer,
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => text.labelSmall?.copyWith(
+            color: states.contains(WidgetState.selected) ? scheme.primary : scheme.onSurfaceVariant,
+            fontWeight: states.contains(WidgetState.selected) ? FontWeight.w800 : FontWeight.w600,
+          ),
+        ),
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            size: 24,
+            color: states.contains(WidgetState.selected) ? scheme.primary : scheme.onSurfaceVariant,
+          ),
+        ),
+      ),
+      cardTheme: CardThemeData(
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        color: scheme.surfaceContainerLowest,
+        surfaceTintColor: Colors.transparent,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: corners,
+          side: BorderSide(color: scheme.outlineVariant),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        shape: const StadiumBorder(),
+        side: BorderSide(color: scheme.outlineVariant),
+        backgroundColor: scheme.surface,
+        selectedColor: scheme.primaryContainer,
+        checkmarkColor: scheme.onPrimaryContainer,
+        labelStyle: text.labelMedium,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      ),
+      searchBarTheme: SearchBarThemeData(
+        elevation: const WidgetStatePropertyAll(0),
+        backgroundColor: WidgetStatePropertyAll(scheme.surfaceContainer),
+        surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
+        shape: const WidgetStatePropertyAll(StadiumBorder()),
+        padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 16)),
+        constraints: const BoxConstraints(minHeight: 52),
+        hintStyle: WidgetStatePropertyAll(text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant)),
+        textStyle: WidgetStatePropertyAll(text.bodyLarge),
+      ),
+      listTileTheme: ListTileThemeData(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+        iconColor: scheme.onSurfaceVariant,
+        titleTextStyle: text.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
+        subtitleTextStyle: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+      ),
+      expansionTileTheme: ExpansionTileThemeData(
+        shape: const Border(),
+        collapsedShape: const Border(),
+        tilePadding: const EdgeInsets.symmetric(horizontal: 16),
+        iconColor: scheme.onSurface,
+        collapsedIconColor: scheme.onSurface,
+      ),
+      dividerTheme: DividerThemeData(color: scheme.outlineVariant, space: 1, thickness: 1),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: scheme.primary,
+        linearTrackColor: scheme.surfaceContainerHighest,
+        linearMinHeight: 6,
+        borderRadius: const BorderRadius.all(Radius.circular(3)),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: scheme.surface,
+        surfaceTintColor: Colors.transparent,
+        showDragHandle: true,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: scheme.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(20))),
         titleTextStyle: text.titleLarge,
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        shape: const RoundedRectangleBorder(borderRadius: corners),
+        contentTextStyle: text.bodyMedium?.copyWith(color: scheme.surface),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(52),
-          shape: const RoundedRectangleBorder(borderRadius: radius),
-          textStyle: text.labelLarge,
+          shape: const RoundedRectangleBorder(borderRadius: corners),
+          textStyle: text.labelLarge?.copyWith(fontWeight: FontWeight.w800),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           minimumSize: const Size.fromHeight(52),
-          shape: const RoundedRectangleBorder(borderRadius: radius),
+          shape: const RoundedRectangleBorder(borderRadius: corners),
+          side: BorderSide(color: scheme.outline),
           textStyle: text.labelLarge,
         ),
       ),
-      textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(textStyle: text.labelLarge)),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(textStyle: text.labelLarge?.copyWith(fontWeight: FontWeight.w800)),
+      ),
       inputDecorationTheme: InputDecorationTheme(
-        border: const OutlineInputBorder(borderRadius: radius),
+        filled: true,
+        fillColor: scheme.surfaceContainerLow,
+        border: OutlineInputBorder(
+          borderRadius: corners,
+          borderSide: BorderSide(color: scheme.outlineVariant),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: corners,
+          borderSide: BorderSide(color: scheme.outlineVariant),
+        ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: radius,
+          borderRadius: corners,
           borderSide: BorderSide(color: focus, width: 2),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),

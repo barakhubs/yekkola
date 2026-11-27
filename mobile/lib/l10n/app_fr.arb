@@ -614,5 +614,52 @@
   "quizLeaveTitle": "Quitter le quiz ?",
   "quizLeaveBody": "Le temps continue de tourner. Si tu ne reviens pas avant la fin, tes réponses ne compteront pas.",
   "quizLeave": "Quitter",
-  "quizStay": "Continuer le quiz"
+  "quizStay": "Continuer le quiz",
+  "navHome": "Accueil",
+  "navSearch": "Rechercher",
+  "navAccount": "Compte",
+  "exploreGreeting": "Bonjour, {name}",
+  "@exploreGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "exploreSubtitle": "Qu’est-ce que tu veux apprendre aujourd’hui ?",
+  "exploreBannerBody": "Commence gratuitement avec des cours de professeurs vérifiés.",
+  "exploreBannerCta": "Voir les cours gratuits",
+  "exploreContinue": "Continuer à apprendre",
+  "exploreCategories": "Catégories",
+  "searchBrowse": "Parcourir les catégories",
+  "courseIncludes": "Ce cours comprend",
+  "courseIncludesOffline": "À télécharger pour suivre hors connexion",
+  "courseShowMore": "Afficher plus",
+  "courseShowLess": "Afficher moins",
+  "courseTeacher": "Ton professeur",
+  "courseSections": "{count, plural, =1{1 section} other{{count} sections}}",
+  "@courseSections": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountLearning": "Apprentissage",
+  "accountPreferences": "Préférences",
+  "accountSignOutTitle": "Se déconnecter ?",
+  "accountSignOutBody": "Il te faudra un nouveau code par SMS pour revenir.",
+  "learnLessonsDone": "{done} sur {total, plural, =1{1 leçon terminée} other{{total} leçons terminées}}",
+  "@learnLessonsDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "navDownloads": "Hors ligne",
+  "commonClear": "Effacer"
 }
