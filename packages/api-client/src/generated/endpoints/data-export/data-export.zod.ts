@@ -37,4 +37,4 @@ export const MeExportShowResponse = zod.object({
 /**
  * @summary Download the latest ready export: a short-lived signed link on object storage, streamed otherwise
  */
-export const MeExportDownloadResponse = zod.looseObject({});
+export const MeExportDownloadResponse = zod.unknown();

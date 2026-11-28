@@ -17,7 +17,7 @@ import type {
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { MeExportDownload200, MeExportShow200, MeExportStore202 } from "../../model";
+import type { MeExportShow200, MeExportStore202 } from "../../model";
 
 import { apiFetch } from "../../../fetcher";
 import type { ErrorType } from "../../../fetcher";
@@ -286,14 +286,23 @@ export function useMeExportShow<
 }
 
 export type meExportDownloadResponse200 = {
-  data: MeExportDownload200;
+  data: Blob;
   status: 200;
+};
+
+export type meExportDownloadResponse302 = {
+  data: void;
+  status: 302;
 };
 
 export type meExportDownloadResponseSuccess = meExportDownloadResponse200 & {
   headers: Headers;
 };
-export type meExportDownloadResponse = meExportDownloadResponseSuccess;
+export type meExportDownloadResponseError = meExportDownloadResponse302 & {
+  headers: Headers;
+};
+
+export type meExportDownloadResponse = meExportDownloadResponseSuccess | meExportDownloadResponseError;
 
 export const getMeExportDownloadUrl = () => {
   return `/me/export/download`;
@@ -317,7 +326,7 @@ export const getMeExportDownloadQueryKey = () => {
 
 export const getMeExportDownloadQueryOptions = <
   TData = Awaited<ReturnType<typeof meExportDownload>>,
-  TError = ErrorType<unknown>,
+  TError = ErrorType<void>,
 >(options?: {
   query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof meExportDownload>>, TError, TData>>;
   request?: SecondParameter<typeof apiFetch>;
@@ -337,11 +346,11 @@ export const getMeExportDownloadQueryOptions = <
 };
 
 export type MeExportDownloadQueryResult = NonNullable<Awaited<ReturnType<typeof meExportDownload>>>;
-export type MeExportDownloadQueryError = ErrorType<unknown>;
+export type MeExportDownloadQueryError = ErrorType<void>;
 
 export function useMeExportDownload<
   TData = Awaited<ReturnType<typeof meExportDownload>>,
-  TError = ErrorType<unknown>,
+  TError = ErrorType<void>,
 >(
   options: {
     query: Partial<UseQueryOptions<Awaited<ReturnType<typeof meExportDownload>>, TError, TData>> &
@@ -359,7 +368,7 @@ export function useMeExportDownload<
 ): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 export function useMeExportDownload<
   TData = Awaited<ReturnType<typeof meExportDownload>>,
-  TError = ErrorType<unknown>,
+  TError = ErrorType<void>,
 >(
   options?: {
     query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof meExportDownload>>, TError, TData>> &
@@ -377,7 +386,7 @@ export function useMeExportDownload<
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 export function useMeExportDownload<
   TData = Awaited<ReturnType<typeof meExportDownload>>,
-  TError = ErrorType<unknown>,
+  TError = ErrorType<void>,
 >(
   options?: {
     query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof meExportDownload>>, TError, TData>>;
@@ -391,7 +400,7 @@ export function useMeExportDownload<
 
 export function useMeExportDownload<
   TData = Awaited<ReturnType<typeof meExportDownload>>,
-  TError = ErrorType<unknown>,
+  TError = ErrorType<void>,
 >(
   options?: {
     query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof meExportDownload>>, TError, TData>>;
