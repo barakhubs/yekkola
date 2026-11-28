@@ -64,6 +64,13 @@ class OutboxStore {
             ..limit(limit))
           .get();
 
+  /// Rows of [userId] and [kind] not sent yet, oldest first; updates as rows are queued and sent.
+  Stream<List<OutboxRow>> watchPending(String userId, String kind) =>
+      (_db.select(_db.outbox)
+            ..where((o) => o.userId.equals(userId) & o.kind.equals(kind))
+            ..orderBy([(o) => OrderingTerm.asc(o.createdAt), (o) => OrderingTerm.asc(o.id)]))
+          .watch();
+
   Future<int> pendingCount(String userId) async {
     final count = _db.outbox.id.count();
     final row =
