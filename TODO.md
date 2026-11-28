@@ -518,6 +518,7 @@ Needs from the owner for a hosted demo: Cloudflare R2 buckets (real playback) an
 - [ ] Remove stamped documents of courses whose access ended at sync (today: on the next online open, or when the session ends) (PRD-07 FR-15)
 - [ ] Quizzes can't be started offline (the API deals the questions and starts the clock): decide whether an offline start is worth an API change (PRD-06 FR-08)
 - [x] Certificates, reviews, Q&A (PRD-06 FR-10–FR-14, FR-16): certificates list and in-app PDF (kept per account, verification link to copy), finished-course card with the certificate; reviews on the course page with professor replies, write/edit/delete my review (the API decides who may); report reviews, questions and replies; API error titles now fill in their placeholders (e.g. the review progress threshold) — #92
+- [ ] Upgrade Scramble past 0.13.49 (pinned in #92: 0.13.47 hangs on Laravel 13.40+; 0.13.51+ types many fields as enums/unions, which needs a web and mobile client refactor)
 - [ ] API: accept a client key on `POST /lessons/{uid}/threads` and `POST /threads/{id}/replies` so an offline post retried after a lost response isn't posted twice
 - [ ] Certificate: share the verification link (needs a share plugin) and try the PDF on a real finished course
 - [ ] Push (FCM) + local notifications, deep links
