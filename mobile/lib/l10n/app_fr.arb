@@ -661,5 +661,96 @@
     }
   },
   "navDownloads": "Hors ligne",
-  "commonClear": "Effacer"
+  "commonClear": "Effacer",
+  "qaTitle": "Questions",
+  "qaAsk": "Poser une question",
+  "qaEmpty": "Aucune question sur cette leçon pour l’instant. Pose la première !",
+  "qaQuestionTitle": "Titre de ta question",
+  "qaQuestionBody": "Ta question",
+  "qaSend": "Envoyer",
+  "qaReplyHint": "Écrire une réponse…",
+  "qaPending": "En attente d’envoi",
+  "qaPendingNote": "sera envoyé dès que tu seras en ligne",
+  "qaRefused": "Non envoyé : {reason}",
+  "@qaRefused": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "qaAnswered": "Répondue",
+  "qaOpen": "En attente de réponse",
+  "qaReplies": "{count, plural, =0{Aucune réponse} =1{1 réponse} other{{count} réponses}}",
+  "@qaReplies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "qaTeacher": "Professeur",
+  "qaYou": "Toi",
+  "qaStudent": "Étudiant",
+  "qaRequired": "Écris quelque chose.",
+  "reviewsTitle": "Avis des étudiants",
+  "reviewTeacherReply": "Réponse du professeur",
+  "reviewMine": "Ton avis",
+  "reviewWrite": "Donner mon avis",
+  "reviewEdit": "Modifier",
+  "reviewDelete": "Supprimer",
+  "reviewDeleteTitle": "Supprimer ton avis ?",
+  "reviewDeleted": "Avis supprimé",
+  "reviewRatingLabel": "Ta note",
+  "reviewStars": "{count, plural, =1{1 étoile} other{{count} étoiles}}",
+  "@reviewStars": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBodyHint": "Qu’as-tu pensé de ce cours ? (facultatif)",
+  "reviewPublish": "Publier",
+  "reviewSaved": "Merci pour ton avis !",
+  "reviewEdited": "modifié",
+  "reviewPrompt": "Ton avis aide les autres étudiants à choisir.",
+  "reportAction": "Signaler",
+  "reportTitle": "Signaler ce contenu",
+  "reportReasonSpam": "Spam",
+  "reportReasonAbusive": "Insultes ou harcèlement",
+  "reportReasonInappropriate": "Contenu inapproprié",
+  "reportReasonMisleading": "Trompeur",
+  "reportReasonCopyright": "Droits d’auteur",
+  "reportReasonFraud": "Fraude",
+  "reportReasonOther": "Autre",
+  "reportDetails": "Détails",
+  "reportSend": "Envoyer le signalement",
+  "reportSent": "Merci, notre équipe va vérifier.",
+  "certificatesTitle": "Mes certificats",
+  "certificatesEmpty": "Termine un cours pour obtenir ton premier certificat.",
+  "certificateIssued": "Délivré le {date}",
+  "@certificateIssued": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "certificateRevoked": "Révoqué",
+  "certificateRevokedBody": "Ce certificat a été révoqué et n’est plus valable.",
+  "certificateSerial": "N° {serial}",
+  "@certificateSerial": {
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      }
+    }
+  },
+  "certificateCopy": "Copier le lien",
+  "certificateCopied": "Lien de vérification copié",
+  "certificatePreparing": "Préparation du certificat…",
+  "certificateView": "Voir mon certificat",
+  "learnCongrats": "Bravo, tu as terminé ce cours !",
+  "learnCongratsBody": "Dis aux autres étudiants ce que tu en as pensé."
 }

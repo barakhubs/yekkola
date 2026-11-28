@@ -3,11 +3,13 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 
 import '../../../core/i18n/formatters.dart';
 import '../../../core/platform/secure_screen.dart';
 import '../../../core/sync/sync_providers.dart';
+import '../../../core/router/app_router.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/domain/auth_state.dart';
 import '../../auth/presentation/api_error_text.dart';
@@ -173,6 +175,18 @@ class _OfflinePlayerScreenState extends ConsumerState<OfflinePlayerScreen> {
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
         title: Text(widget.title ?? '', maxLines: 1, overflow: TextOverflow.ellipsis),
+        actions: [
+          IconButton(
+            tooltip: l10n.qaTitle,
+            icon: const Icon(Icons.forum_outlined),
+            onPressed: () async {
+              // Reading questions must not count as watching (progress, refund cap) or spend data.
+              await _player?.pause();
+              if (!context.mounted) return;
+              unawaited(context.push(Routes.lessonQuestions(widget.lessonUid), extra: widget.title));
+            },
+          ),
+        ],
       ),
       body: SafeArea(
         child: switch (_problem) {

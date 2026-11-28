@@ -16,9 +16,11 @@ import '../../features/catalog/presentation/course_screen.dart';
 import '../../features/catalog/presentation/explore_screen.dart';
 import '../../features/catalog/presentation/professor_screen.dart';
 import '../../features/catalog/presentation/search_screen.dart';
+import '../../features/community/presentation/qa_screens.dart';
 import '../../features/checkout/presentation/checkout_screen.dart';
 import '../../features/checkout/presentation/order_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/learning/presentation/certificates_screen.dart';
 import '../../features/learning/presentation/document_screen.dart';
 import '../../features/learning/presentation/learn_course_screen.dart';
 import '../../features/learning/presentation/lesson_player_screen.dart';
@@ -26,6 +28,7 @@ import '../../features/learning/presentation/my_courses_screen.dart';
 import '../../features/learning/presentation/quiz_screen.dart';
 import '../../features/media/presentation/downloads_screen.dart';
 import '../../features/media/presentation/offline_player_screen.dart';
+import '../api/generated/yekkola_api.dart';
 
 abstract final class Routes {
   static const signIn = '/sign-in';
@@ -53,6 +56,10 @@ abstract final class Routes {
   static const home = '/home';
   static const account = '/account';
   static const devices = '/account/devices';
+  static const certificates = '/account/certificates';
+  static String certificate(String id) => '/account/certificates/$id';
+  static String lessonQuestions(String lessonUid) => '/lessons/$lessonUid/questions';
+  static String thread(String threadId) => '/threads/$threadId';
   static const downloads = '/downloads';
   static String offlinePlayer(String lessonUid) => '/downloads/$lessonUid';
 }
@@ -176,6 +183,30 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(path: Routes.devices, builder: (_, _) => const DevicesScreen()),
+      GoRoute(
+        path: Routes.certificates,
+        builder: (_, _) => const CertificatesScreen(),
+        routes: [
+          GoRoute(
+            path: ':certificate',
+            builder: (_, state) => CertificateScreen(
+              certificateId: state.pathParameters['certificate']!,
+              initial: state.extra is CertificateResource ? state.extra! as CertificateResource : null,
+            ),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/lessons/:lesson/questions',
+        builder: (_, state) => LessonQuestionsScreen(
+          lessonUid: state.pathParameters['lesson']!,
+          lessonTitle: state.extra is String ? state.extra! as String : null,
+        ),
+      ),
+      GoRoute(
+        path: '/threads/:thread',
+        builder: (_, state) => ThreadScreen(threadId: state.pathParameters['thread']!),
+      ),
     ],
   );
   ref.onDispose(router.dispose);

@@ -4,14 +4,17 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/api/generated/yekkola_api.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/theme/brand_colors.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/presentation/api_error_text.dart';
 import '../../catalog/presentation/catalog_labels.dart';
 import '../../catalog/presentation/widgets/catalog_widgets.dart';
+import '../../community/presentation/reviews.dart';
 import '../../media/data/hls_downloader.dart';
 import '../../media/presentation/download_options.dart';
 import '../../media/presentation/downloads_controller.dart';
 import '../../../core/sync/sync_providers.dart';
+import 'certificates_screen.dart';
 import 'learning_providers.dart';
 import 'document_screen.dart';
 import 'lesson_player_screen.dart';
@@ -121,6 +124,8 @@ class LearnCourseScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
+                if (view.completedAt != null) _Finished(courseId: courseId),
+                MyReviewCard(courseId: courseId),
                 for (final (index, section) in view.sections.indexed) ...[
                   SectionHeader(
                     title: section.title,
@@ -301,6 +306,60 @@ class _LessonRow extends ConsumerWidget {
       subtitle: Text(details),
       trailing: trailing,
       onTap: () => openLesson(context, ref, courseId, lesson),
+    );
+  }
+}
+
+/// The finished-course moment (PRD-06 FR-16): congratulations, the certificate once issued, and the review
+/// prompt just below.
+class _Finished extends ConsumerWidget {
+  const _Finished({required this.courseId});
+
+  final String courseId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final brand = theme.extension<BrandColors>()!;
+    final certificate = ref.watch(courseCertificateProvider(courseId));
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: DecoratedBox(
+        decoration: BoxDecoration(color: brand.accent, borderRadius: BorderRadius.circular(12)),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.emoji_events_rounded, color: brand.onAccent, size: 32),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      l10n.learnCongrats,
+                      style: theme.textTheme.titleMedium?.copyWith(color: brand.onAccent, fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(l10n.learnCongratsBody, style: theme.textTheme.bodySmall?.copyWith(color: brand.onAccent)),
+              if (certificate != null) ...[
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(44)),
+                  icon: const Icon(Icons.workspace_premium_rounded),
+                  label: Text(l10n.certificateView),
+                  onPressed: () => context.push(Routes.certificate(certificate.id), extra: certificate),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

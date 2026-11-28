@@ -105,6 +105,12 @@ class AccountScreen extends ConsumerWidget {
             title: l10n.accountLearning,
             children: [
               ListTile(
+                leading: const Icon(Icons.workspace_premium_outlined),
+                title: Text(l10n.certificatesTitle),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push(Routes.certificates),
+              ),
+              ListTile(
                 leading: const Icon(Icons.devices_outlined),
                 title: Text(l10n.accountDevices),
                 trailing: const Icon(Icons.chevron_right),
