@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/i18n/locale_controller.dart';
-import 'core/providers.dart';
 import 'core/router/app_router.dart';
 import 'core/sync/sync_providers.dart';
 import 'core/theme/app_theme.dart';
@@ -43,11 +42,10 @@ class _YekkolaAppState extends ConsumerState<YekkolaApp> {
     // Starts the sync engine (outbox → API) for the app's lifetime.
     ref.watch(syncSchedulerProvider);
     final router = ref.watch(routerProvider);
-    final config = ref.watch(appConfigProvider);
 
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-      debugShowCheckedModeBanner: !config.isProduction,
+      debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       locale: ref.watch(localeControllerProvider),
