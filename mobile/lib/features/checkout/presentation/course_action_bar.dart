@@ -72,8 +72,15 @@ class _CourseActionBarState extends ConsumerState<CourseActionBar> {
       return const SizedBox.shrink();
     }
 
-    return SafeArea(
-      child: Padding(padding: const EdgeInsets.fromLTRB(16, 8, 16, 8), child: button),
+    final theme = Theme.of(context);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surface,
+        border: Border(top: BorderSide(color: theme.colorScheme.outlineVariant)),
+      ),
+      child: SafeArea(
+        child: Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 12), child: button),
+      ),
     );
   }
 }

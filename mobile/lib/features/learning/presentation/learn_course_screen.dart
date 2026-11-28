@@ -28,6 +28,7 @@ class LearnCourseScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
     final value = ref.watch(learnCourseProvider(courseId));
 
     return Scaffold(
@@ -52,33 +53,93 @@ class LearnCourseScreen extends ConsumerWidget {
               children: [
                 OfflineNotice(cached: cached),
                 Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      LinearProgressIndicator(
-                        value: view.progressPct / 100,
-                        semanticsLabel: l10n.learnProgress(view.progressPct),
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                  child: Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Row(
+                            children: [
+                              NetImage(view.course.coverUrl, width: 96, height: 54, radius: 8),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      view.course.title ?? '',
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+                                    ),
+                                    Text(
+                                      view.course.professor.displayName,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: theme.textTheme.bodySmall?.copyWith(
+                                        color: theme.colorScheme.onSurfaceVariant,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 16),
+                          LinearProgressIndicator(
+                            value: view.progressPct / 100,
+                            minHeight: 8,
+                            semanticsLabel: l10n.learnProgress(view.progressPct),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            [
+                              view.completedAt != null ? l10n.learnCompleted : l10n.learnProgress(view.progressPct),
+                              l10n.learnLessonsDone(
+                                lessons.where((l) => l.status == 'completed').length,
+                                lessons.length,
+                              ),
+                            ].join(' · '),
+                            style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                          ),
+                          if (continueWith != null) ...[
+                            const SizedBox(height: 16),
+                            FilledButton.icon(
+                              icon: const Icon(Icons.play_arrow_rounded),
+                              onPressed: () => openLesson(context, ref, courseId, continueWith!),
+                              label: Text(
+                                l10n.learnContinue(continueWith.title),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
-                      const SizedBox(height: 6),
-                      Text(view.completedAt != null ? l10n.learnCompleted : l10n.learnProgress(view.progressPct)),
-                      if (continueWith != null) ...[
-                        const SizedBox(height: 12),
-                        FilledButton.icon(
-                          icon: const Icon(Icons.play_arrow),
-                          onPressed: () => openLesson(context, ref, courseId, continueWith!),
-                          label: Text(l10n.learnContinue(continueWith.title)),
-                        ),
-                      ],
-                    ],
+                    ),
                   ),
                 ),
-                for (final section in view.sections) ...[
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                    child: Text(section.title, style: Theme.of(context).textTheme.titleMedium),
+                for (final (index, section) in view.sections.indexed) ...[
+                  SectionHeader(
+                    title: section.title,
+                    subtitle: l10n.courseLessons(section.lessons.length),
+                    padding: EdgeInsets.fromLTRB(16, index == 0 ? 16 : 24, 16, 8),
                   ),
-                  for (final lesson in section.lessons) _LessonRow(courseId: courseId, lesson: lesson),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Card(
+                      child: Column(
+                        children: [
+                          for (final (i, lesson) in section.lessons.indexed) ...[
+                            if (i > 0) const Divider(indent: 56),
+                            _LessonRow(courseId: courseId, lesson: lesson),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
                 ],
                 const SizedBox(height: 24),
               ],

@@ -1,11 +1,11 @@
 # Yekkola — Project TODO
 
 > Single list of everything from start to launch. **Update it in the same PR as the work** (see _How to update_).
-> Last updated: 2026-11-13
+> Last updated: 2026-11-27
 
 ## Now
 
-- **Current branch:** `feature/mobile-documents-quizzes` (documents and quizzes in the app)
+- **Current branch:** `feature/mobile-ui-refresh` (new app look) — PR #91 open, waiting to be merged
 - **Next up:** certificates, reviews and Q&A in the app; owner: `VIDEO_DRIVER=r2` on staging and the low-end phone test
 
 ## Legend
@@ -497,6 +497,8 @@ Needs from the owner for a hosted demo: Cloudflare R2 buckets (real playback) an
 - [x] Entitlement sync: `GET /me/entitlements` (keep/renew/delete per license) and the app deleting/renewing downloads (PRD-07 FR-10, FR-15) — #81, review fixes #82
 - [ ] Release an offline license when the app deletes a download (or stop listing revoked/expired licenses after N days), so `GET /me/entitlements` doesn't grow with every lesson a device ever downloaded
 - [ ] iOS: hide content on screen capture (PRD-07 FR-13) and check AVPlayer with the loopback server **(needs: a Mac + iPhone)**
+- [x] Modern app look: theme (rounded cards, pill chips and search, floating snackbars, bottom sheets), five tabs (Home, Search, My courses, Downloads, Account), home with greeting, banner, "continue learning" and larger course cards with stars, search tab with category browsing, course page with a dark header and fixed buy bar, my courses and learning view as cards, account tab replacing the pop-up menu — #91
+- [ ] Wishlist in the app (PRD-04): heart on course cards and course page, wishlist list (API `me/wishlist` exists)
 - [x] Sign-in + device limit flow (PRD-01 FR-01–04, FR-07, FR-08, FR-15): phone, code, device choice, first-sign-in name, suspended screen, device list — #78
 - [ ] Try sign-in end to end on a real Android phone against staging
 - [ ] `POST /auth/otp/request` returns the normalised `phone`, so the app stops pre-normalising national numbers (+243 default lives only in the API)
@@ -515,7 +517,7 @@ Needs from the owner for a hosted demo: Cloudflare R2 buckets (real playback) an
 - [x] Documents (stamped, app-private), quizzes (offline attempts) — stamped PDF kept per account and viewed in-app; quiz answered and handed in offline, graded on sync; `ends_at` and `best_score_pct` typed in the spec — #90
 - [ ] Remove stamped documents of courses whose access ended at sync (today: on the next online open, or when the session ends) (PRD-07 FR-15)
 - [ ] Quizzes can't be started offline (the API deals the questions and starts the clock): decide whether an offline start is worth an API change (PRD-06 FR-08)
-- [ ] Certificates, reviews, Q&A
+- [ ] Certificates, reviews, Q&A (PRD-06 FR-10–FR-14, FR-16)
 - [ ] Push (FCM) + local notifications, deep links
 - [ ] Forced-update screen (`min_supported_version`)
 - [ ] Testing on low-end Android (2 GB RAM) + iOS

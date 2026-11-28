@@ -34,13 +34,14 @@ class CourseQuery {
     bool clearCategory = false,
     bool clearPrice = false,
     bool clearLanguage = false,
+    bool clearSort = false,
   }) => CourseQuery(
     q: q ?? this.q,
     category: clearCategory ? null : (category ?? this.category),
     categoryName: clearCategory ? null : categoryName,
     price: clearPrice ? null : (price ?? this.price),
     language: clearLanguage ? null : (language ?? this.language),
-    sort: sort ?? this.sort,
+    sort: clearSort ? null : (sort ?? this.sort),
   );
 
   /// Stable cache key (same filters → same key).

@@ -50,9 +50,12 @@ class NetImage extends StatelessWidget {
 
 /// "Gratuit" on the amber accent (never white on amber), or the price in its own currency.
 class PriceTag extends StatelessWidget {
-  const PriceTag({super.key, required this.isFree, this.amountMinor, this.currency, this.large = false});
+  const PriceTag({super.key, required this.isFree, this.amountMinor, this.currency, this.large = false, this.color});
 
   final bool isFree;
+
+  /// Price text colour (white on the course page's dark header).
+  final Color? color;
   final int? amountMinor;
   final String? currency;
   final bool large;
@@ -61,7 +64,9 @@ class PriceTag extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final style = large ? theme.textTheme.titleLarge : theme.textTheme.labelLarge;
+    final style = (large ? theme.textTheme.headlineSmall : theme.textTheme.titleMedium)?.copyWith(
+      fontWeight: FontWeight.w800,
+    );
 
     // The API says what is free; a paid course without a price shows none rather than "Gratuit".
     if (!isFree && (amountMinor == null || currency == null)) return const SizedBox.shrink();
@@ -71,39 +76,202 @@ class PriceTag extends StatelessWidget {
         decoration: BoxDecoration(color: brand.accent, borderRadius: BorderRadius.circular(6)),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-          child: Text(l10n.priceFree, style: style?.copyWith(color: brand.onAccent)),
+          child: Text(
+            l10n.priceFree,
+            style: (large ? style : theme.textTheme.labelMedium)?.copyWith(
+              color: brand.onAccent,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
         ),
       );
     }
     final locale = Localizations.localeOf(context).languageCode;
     return Text(
       Formatters.money(amountMinor!, currency!, locale),
-      style: style?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+      style: style?.copyWith(color: color, fontFeatures: const [FontFeature.tabularFigures()]),
     );
   }
 }
 
+/// Score, five stars and the number of reviews ("4,6 ***** (128)"), or "Nouveau" before the first review.
 class Rating extends StatelessWidget {
-  const Rating({super.key, required this.rating, required this.count});
+  const Rating({super.key, required this.rating, required this.count, this.size = 14, this.onDark = false});
 
   final num? rating;
   final int count;
+  final double size;
+
+  /// On the course page's dark header.
+  final bool onDark;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final brand = theme.extension<BrandColors>()!;
     // No rating yet: "Nouveau" rather than a misleading score (PRD-04 BR-02).
-    if (rating == null || count == 0) {
-      return Text(l10n.ratingNew, style: TextStyle(color: Theme.of(context).extension<BrandColors>()!.accentText));
-    }
+    if (rating == null || count == 0) return Pill(label: l10n.ratingNew, tone: PillTone.accent);
+
     final locale = Localizations.localeOf(context).languageCode;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const Icon(Icons.star_rounded, size: 18, color: Amber.c300),
-        const SizedBox(width: 2),
-        Text(l10n.courseRating(Formatters.decimal(rating!, locale), count)),
-      ],
+    final score = Formatters.decimal(rating!, locale);
+    final muted = onDark ? Slate.c300 : theme.colorScheme.onSurfaceVariant;
+    final style = theme.textTheme.labelMedium?.copyWith(fontSize: size, height: 1.2);
+    final star = onDark || theme.brightness == Brightness.dark ? Amber.c300 : Amber.c500;
+
+    return Semantics(
+      label: l10n.courseRating(score, count),
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            score,
+            style: style?.copyWith(fontWeight: FontWeight.w800, color: onDark ? Amber.c300 : brand.accentText),
+          ),
+          const SizedBox(width: 4),
+          for (var i = 1; i <= 5; i++)
+            Icon(
+              rating! >= i
+                  ? Icons.star_rounded
+                  : rating! >= i - 0.5
+                  ? Icons.star_half_rounded
+                  : Icons.star_outline_rounded,
+              size: size + 2,
+              color: star,
+            ),
+          const SizedBox(width: 4),
+          Text(
+            '($count)',
+            style: style?.copyWith(color: muted, fontWeight: FontWeight.w400),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+enum PillTone { accent, primary, neutral }
+
+/// A small rounded label: "Nouveau", "Aperçu", a level. Indigo text on amber, never white on amber.
+class Pill extends StatelessWidget {
+  const Pill({super.key, required this.label, this.tone = PillTone.neutral, this.icon});
+
+  final String label;
+  final PillTone tone;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final brand = theme.extension<BrandColors>()!;
+    final scheme = theme.colorScheme;
+    final (background, foreground) = switch (tone) {
+      PillTone.accent => (brand.accent, brand.onAccent),
+      PillTone.primary => (scheme.primaryContainer, scheme.onPrimaryContainer),
+      PillTone.neutral => (scheme.surfaceContainer, scheme.onSurfaceVariant),
+    };
+
+    return DecoratedBox(
+      decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(6)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (icon != null) ...[Icon(icon, size: 14, color: foreground), const SizedBox(width: 4)],
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelSmall?.copyWith(color: foreground, fontWeight: FontWeight.w800),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A list heading with an optional "Tout voir".
+class SectionHeader extends StatelessWidget {
+  const SectionHeader({super.key, required this.title, this.subtitle, this.onSeeAll, this.padding});
+
+  final String title;
+  final String? subtitle;
+  final VoidCallback? onSeeAll;
+  final EdgeInsetsGeometry? padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: padding ?? const EdgeInsets.fromLTRB(16, 24, 8, 12),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(title, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+                ),
+                if (subtitle != null)
+                  Text(
+                    subtitle!,
+                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                  ),
+              ],
+            ),
+          ),
+          if (onSeeAll != null)
+            TextButton(onPressed: onSeeAll, child: Text(AppLocalizations.of(context).catalogSeeAll)),
+        ],
+      ),
+    );
+  }
+}
+
+/// A centred icon, message and optional action for empty lists.
+class EmptyState extends StatelessWidget {
+  const EmptyState({super.key, required this.icon, required this.title, this.body, this.action});
+
+  final IconData icon;
+  final String title;
+  final String? body;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 48),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, shape: BoxShape.circle),
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Icon(icon, size: 36, color: theme.colorScheme.onPrimaryContainer),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(title, textAlign: TextAlign.center, style: theme.textTheme.titleMedium),
+          if (body != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              body!,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+          ],
+          if (action != null) ...[const SizedBox(height: 20), action!],
+        ],
+      ),
     );
   }
 }
@@ -189,7 +357,8 @@ class CachedView<T> extends StatelessWidget {
   }
 }
 
-/// A course in a list: cover, title, professor, rating, price.
+/// A course in a list: cover, title, professor, rating, price. [compact] is the card for horizontal shelves;
+/// otherwise a full-width row.
 class CourseTile extends StatelessWidget {
   const CourseTile({
     super.key,
@@ -202,6 +371,8 @@ class CourseTile extends StatelessWidget {
     required this.ratingCount,
     required this.onTap,
     this.compact = false,
+    this.width = 240,
+    this.badges = const [],
   });
 
   final String title;
@@ -212,15 +383,24 @@ class CourseTile extends StatelessWidget {
   final num? rating;
   final int ratingCount;
   final VoidCallback onTap;
-
-  /// Narrow card for horizontal shelves; otherwise a full-width row.
   final bool compact;
+
+  /// Card width on shelves.
+  final double width;
+
+  /// Extra labels under the price (level, duration).
+  final List<String> badges;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final details = <Widget>[
-      Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: theme.textTheme.titleSmall),
+      Text(
+        title,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: theme.textTheme.titleMedium?.copyWith(height: 1.3, fontWeight: FontWeight.w800),
+      ),
       const SizedBox(height: 2),
       Text(
         professor,
@@ -230,19 +410,27 @@ class CourseTile extends StatelessWidget {
       ),
       const SizedBox(height: 4),
       Rating(rating: rating, count: ratingCount),
-      const SizedBox(height: 4),
+      const SizedBox(height: 6),
       PriceTag(isFree: isFree, amountMinor: price?.amountMinor, currency: price?.currency),
+      if (badges.isNotEmpty) ...[
+        const SizedBox(height: 6),
+        Wrap(spacing: 6, runSpacing: 4, children: [for (final b in badges) Pill(label: b)]),
+      ],
     ];
 
     if (compact) {
       return SizedBox(
-        width: 200,
+        width: width,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [NetImage(coverUrl, width: 200, height: 112), const SizedBox(height: 8), ...details],
+            children: [
+              NetImage(coverUrl, width: width, height: width * 9 / 16, radius: 12),
+              const SizedBox(height: 10),
+              ...details,
+            ],
           ),
         ),
       );
@@ -250,12 +438,12 @@ class CourseTile extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            NetImage(coverUrl, width: 120, height: 68),
-            const SizedBox(width: 12),
+            NetImage(coverUrl, width: 128, height: 72, radius: 10),
+            const SizedBox(width: 14),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: details),
             ),
