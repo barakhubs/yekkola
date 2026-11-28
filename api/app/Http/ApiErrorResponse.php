@@ -42,7 +42,7 @@ final class ApiErrorResponse
 
         $body = [
             'type' => 'about:blank',
-            'title' => self::title($code),
+            'title' => self::title($code, $extra),
             'status' => $status,
             'code' => $code,
         ];
@@ -87,9 +87,15 @@ final class ApiErrorResponse
         return [$status, $code, []];
     }
 
-    private static function title(string $code): string
+    /**
+     * The translated title, with the error's scalar context filled in (e.g. `:min_progress_pct`).
+     *
+     * @param  array<string, mixed>  $context
+     */
+    private static function title(string $code, array $context = []): string
     {
-        $title = __('errors.'.$code);
+        $replace = array_filter($context, fn ($value): bool => is_string($value) || is_int($value) || is_float($value));
+        $title = __('errors.'.$code, $replace);
 
         return is_string($title) && $title !== 'errors.'.$code ? $title : (string) __('errors.generic');
     }

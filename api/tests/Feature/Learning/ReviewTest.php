@@ -64,9 +64,11 @@ it('refuses reviews from non-enrolled students, below the threshold, and on my o
     $this->postJson($url, ['rating' => 5])->assertForbidden()->assertJsonPath('code', 'enrollment.required');
 
     reviewer(progress: false);
-    $this->postJson($url, ['rating' => 5])->assertUnprocessable()
+    $this->postJson($url, ['rating' => 5], ['Accept-Language' => 'fr'])->assertUnprocessable()
         ->assertJsonPath('code', 'review.progress_too_low')
-        ->assertJsonPath('min_progress_pct', 20);
+        ->assertJsonPath('min_progress_pct', 20)
+        // The translated title has the number filled in, not the placeholder.
+        ->assertJsonPath('title', 'Suivez au moins 20 % du cours avant de le noter.');
     $this->postJson($url, ['rating' => 6])->assertUnprocessable()->assertJsonValidationErrors('rating');
 });
 
