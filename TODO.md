@@ -1,12 +1,12 @@
 # Yekkola — Project TODO
 
 > Single list of everything from start to launch. **Update it in the same PR as the work** (see _How to update_).
-> Last updated: 2026-11-27
+> Last updated: 2026-11-28
 
 ## Now
 
-- **Current branch:** `feature/mobile-ui-refresh` (new app look) — PR #91 open, waiting to be merged
-- **Next up:** certificates, reviews and Q&A in the app; owner: `VIDEO_DRIVER=r2` on staging and the low-end phone test
+- **Current branch:** `feature/mobile-certificates-reviews-qa` — PR #92 open, waiting to be merged
+- **Next up:** push notifications and the forced-update screen; owner: `VIDEO_DRIVER=r2` on staging and the low-end phone test
 
 ## Legend
 
@@ -248,7 +248,7 @@ _Three PRs: a) progress + quizzes, b) certificates + reviews, c) Q&A + reports._
 - [x] c: Lesson Q&A threads: ask, reply, professor answer, inbox (FR-13) — #54
 - [x] Notify the professor of a new question and the student of an answer (FR-13) — with 1.12
 - [ ] Let authors edit or delete their own question or reply
-- [ ] Q&A cached for offline reading and posting on mobile (PRD-06 §6) — with the mobile app
+- [x] Q&A cached for offline reading and posting on mobile (PRD-06 §6) — with the mobile app — #92
 - [x] c: Reports on courses, reviews, professors (FR-14) — #52
 - [x] Reports on Q&A threads and replies — #54
 - [x] Tell a warned author about the warning (with 1.12)
@@ -510,14 +510,17 @@ Needs from the owner for a hosted demo: Cloudflare R2 buckets (real playback) an
 - [ ] App: buy a course for another student (PRD-05 FR-14, setting-controlled), order history and receipts (FR-15, FR-17), refund requests (FR-16)
 - [x] My courses, learning view, streaming player with overlay and `FLAG_SECURE` (PRD-06 FR-01–FR-05 in part, PRD-07 FR-02, FR-04, FR-13): My courses tab (progress, last activity, in progress / completed filters), course view (lesson status, continue, per-lesson download), streaming through a loopback proxy (credentials never reach R2), speed control and 10 s back, resume at the furthest of phone and API, progress saving shared with offline playback, mid-lesson failures stop with the reason and a retry — #86, review fixes #87
 - [ ] Learning gaps vs PRD-06: next / previous lesson from the player (FR-02); captions or transcript if the PRD asks; resume across devices for downloads (offline player uses the phone's position)
-- [ ] App: document and quiz lessons (shown as "coming soon" in the course view)
+- [-] App: document and quiz lessons — done in #90 (see "Documents … quizzes" below)
 - [x] Downloads manager (PRD-07 FR-08, FR-09): quality choice with real sizes before downloading (learning view `downloads`, lowest first), queue one at a time, Wi-Fi only (waits / pauses / resumes), downloads screen by course with quality, size, expiry, pause/resume/play/delete, delete per course and all, storage used; network drops wait and continue; interrupted downloads resume at launch on Wi-Fi only (a paused one stays paused) — #88, review fixes #89
 - [ ] Per-course download size estimate before downloading a whole course (PRD-07 FR-08) and "download the whole course"
 - [ ] Entitlement renewal and a student resuming the same lesson can overlap (both write its manifest): route renewals through `DownloadsController`
 - [x] Documents (stamped, app-private), quizzes (offline attempts) — stamped PDF kept per account and viewed in-app; quiz answered and handed in offline, graded on sync; `ends_at` and `best_score_pct` typed in the spec — #90
 - [ ] Remove stamped documents of courses whose access ended at sync (today: on the next online open, or when the session ends) (PRD-07 FR-15)
 - [ ] Quizzes can't be started offline (the API deals the questions and starts the clock): decide whether an offline start is worth an API change (PRD-06 FR-08)
-- [ ] Certificates, reviews, Q&A (PRD-06 FR-10–FR-14, FR-16)
+- [x] Certificates, reviews, Q&A (PRD-06 FR-10–FR-14, FR-16): certificates list and in-app PDF (kept per account, verification link to copy), finished-course card with the certificate; reviews on the course page with professor replies, write/edit/delete my review (the API decides who may); report reviews, questions and replies; API error titles now fill in their placeholders (e.g. the review progress threshold) — #92
+- [ ] Upgrade Scramble past 0.13.49 (pinned in #92: 0.13.47 hangs on Laravel 13.40+; 0.13.51+ types many fields as enums/unions, which needs a web and mobile client refactor)
+- [ ] API: accept a client key on `POST /lessons/{uid}/threads` and `POST /threads/{id}/replies` so an offline post retried after a lost response isn't posted twice
+- [ ] Certificate: share the verification link (needs a share plugin) and try the PDF on a real finished course
 - [ ] Push (FCM) + local notifications, deep links
 - [ ] Forced-update screen (`min_supported_version`)
 - [ ] Testing on low-end Android (2 GB RAM) + iOS

@@ -46,7 +46,7 @@ final class YekkolaApi {
   static const String apiVersion = "1.0.0";
 
   /// Exact Swagger or OpenAPI version.
-  static const String specVersion = "3.1.0";
+  static const String specVersion = "3.1.2";
 
   YekkolaApi(this._client);
   final transport.Dio _client;

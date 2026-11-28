@@ -12,7 +12,7 @@
         "php": "^8.3",
         "bacon/bacon-qr-code": "^3.0",
         "barryvdh/laravel-dompdf": "^3.1",
-        "dedoc/scramble": "^0.13.47",
+        "dedoc/scramble": "0.13.49",
         "firebase/php-jwt": "^7.2",
         "giggsey/libphonenumber-for-php": "^9.0",
         "laravel/framework": "^13.17",

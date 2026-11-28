@@ -34,15 +34,13 @@ final class CourseDetailResource extends JsonResource
     {
         $live = $this->liveVersion;
         $estimate = $this->estimate;
-        $downloadBytes = 0;
 
-        $sections = $live->sections->map(function (Section $section) use ($estimate, &$downloadBytes): array {
+        $sections = $live->sections->map(function (Section $section) use ($estimate): array {
             return [
                 'id' => $section->id,
                 'title' => $section->title,
-                'lessons' => $section->lessons->map(function (Lesson $lesson) use ($estimate, &$downloadBytes): array {
+                'lessons' => $section->lessons->map(function (Lesson $lesson) use ($estimate): array {
                     $bytes = $estimate->bytes($lesson);
-                    $downloadBytes += $bytes;
 
                     return [
                         'uid' => $lesson->uid,
@@ -71,7 +69,9 @@ final class CourseDetailResource extends JsonResource
             'professor' => new PublicProfessorResource($this->professor),
             'sections' => $sections,
             'lesson_count' => (int) $live->sections->sum(fn (Section $s) => $s->lessons->count()),
-            'download_bytes' => $downloadBytes,
+            'download_bytes' => (int) $live->sections->sum(
+                fn (Section $s) => $s->lessons->sum(fn (Lesson $l) => $estimate->bytes($l)),
+            ),
             'updated_at' => $live->reviewed_at?->toIso8601String(),
             /** Someone (a parent, signed in or not) may pay for a student's access (setting "separate payer", PRD-05 FR-14). */
             'can_buy_for_others' => $this->canBuyForOthers(),

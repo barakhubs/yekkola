@@ -8,6 +8,7 @@ import '../../../core/router/app_router.dart';
 import '../../../core/theme/brand_colors.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../checkout/presentation/course_action_bar.dart';
+import '../../community/presentation/reviews.dart';
 import 'catalog_labels.dart';
 import 'catalog_providers.dart';
 import 'widgets/catalog_widgets.dart';
@@ -145,6 +146,7 @@ class _CourseBody extends StatelessWidget {
           SectionHeader(title: l10n.courseAbout),
           Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _ExpandableText(course.description!)),
         ],
+        CourseReviewsSection(courseId: course.id, slug: course.slug, rating: course.rating, count: course.ratingCount),
         SectionHeader(title: l10n.courseTeacher),
         _TeacherCard(professor: course.professor),
         const SizedBox(height: 32),
