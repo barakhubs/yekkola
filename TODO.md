@@ -248,7 +248,7 @@ _Three PRs: a) progress + quizzes, b) certificates + reviews, c) Q&A + reports._
 - [x] c: Lesson Q&A threads: ask, reply, professor answer, inbox (FR-13) — #54
 - [x] Notify the professor of a new question and the student of an answer (FR-13) — with 1.12
 - [ ] Let authors edit or delete their own question or reply
-- [~] Q&A cached for offline reading and posting on mobile (PRD-06 §6) — with the mobile app
+- [x] Q&A cached for offline reading and posting on mobile (PRD-06 §6) — with the mobile app
 - [x] c: Reports on courses, reviews, professors (FR-14) — #52
 - [x] Reports on Q&A threads and replies — #54
 - [x] Tell a warned author about the warning (with 1.12)
@@ -517,7 +517,9 @@ Needs from the owner for a hosted demo: Cloudflare R2 buckets (real playback) an
 - [x] Documents (stamped, app-private), quizzes (offline attempts) — stamped PDF kept per account and viewed in-app; quiz answered and handed in offline, graded on sync; `ends_at` and `best_score_pct` typed in the spec — #90
 - [ ] Remove stamped documents of courses whose access ended at sync (today: on the next online open, or when the session ends) (PRD-07 FR-15)
 - [ ] Quizzes can't be started offline (the API deals the questions and starts the clock): decide whether an offline start is worth an API change (PRD-06 FR-08)
-- [~] Certificates, reviews, Q&A (PRD-06 FR-10–FR-14, FR-16)
+- [x] Certificates, reviews, Q&A (PRD-06 FR-10–FR-14, FR-16): certificates list and in-app PDF (kept per account, verification link to copy), finished-course card with the certificate; reviews on the course page with professor replies, write/edit/delete my review (the API decides who may); report reviews, questions and replies; API error titles now fill in their placeholders (e.g. the review progress threshold)
+- [ ] API: accept a client key on `POST /lessons/{uid}/threads` and `POST /threads/{id}/replies` so an offline post retried after a lost response isn't posted twice
+- [ ] Certificate: share the verification link (needs a share plugin) and try the PDF on a real finished course
 - [ ] Push (FCM) + local notifications, deep links
 - [ ] Forced-update screen (`min_supported_version`)
 - [ ] Testing on low-end Android (2 GB RAM) + iOS
