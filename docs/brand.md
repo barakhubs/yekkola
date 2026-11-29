@@ -55,6 +55,7 @@ Use Tailwind `slate` for neutrals. Status colours (success, warning, danger, inf
 | `--brand-accent` / `--brand-accent-foreground` | `amber-300` / `indigo-800` | `amber-300` / `indigo-950` |
 | `--secondary` | neutral (slate) — shadcn default | neutral |
 | `--ring` | `indigo-600` | `indigo-300` |
+| `--surface` | `#f6f7fc` (page bands, section backgrounds) | `#0b1223` |
 | Charts | series 1 `indigo-800`, series 2 `amber-300`, then a validated categorical palette | series 1 `indigo-300`, series 2 `amber-300` |
 
 ## 2. Typography
@@ -106,6 +107,10 @@ Constraints: works at 16 px, legible on indigo and on white, amber used as an ac
 Files go in `packages/ui/brand/` (web) and `mobile/assets/brand/` (app).
 
 ## 5. Imagery & voice
+
+- **Motif:** a fine diamond lattice drawn from the geometry of Congolese textiles, the `pattern-lattice` utility in `packages/ui` — an inline SVG mask painted in the current text colour at 4–8 % opacity on dark bands and hero backgrounds. A nod to the whole country, never to one city.
+- **Shapes:** cards `rounded-2xl`, feature panels `rounded-3xl`, chips and search pills fully rounded; soft indigo-tinted shadows (`shadow-indigo-950/10`).
+- Illustrations are drawn in HTML/CSS where possible (no image to download on slow connections) and show no made-up figures.
 
 - Real Congolese learners and teachers from across provinces; avoid stock imagery that signals a single city.
 - Copy is French-first; English is a full translation, not an afterthought.
