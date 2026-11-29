@@ -62,6 +62,7 @@
   --color-warning-foreground: var(--warning-foreground);
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
+  --color-surface: var(--surface);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -77,8 +78,10 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.75rem;
   --background: #ffffff;
+  /* Page bands and section backgrounds: a whisper of indigo, so white cards lift off them. */
+  --surface: #f6f7fc;
   --foreground: #0f172a;
   --card: #ffffff;
   --card-foreground: #0f172a;
@@ -116,6 +119,7 @@
 
 .dark {
   --background: #0f172a;
+  --surface: #0b1223;
   --foreground: #f1f5f9;
   --card: #1e293b;
   --card-foreground: #f1f5f9;
@@ -149,7 +153,30 @@
   --chart-5: #94a3b8;
 }
 
+/*
+ * Brand motif: a fine diamond lattice drawn from the geometry of Congolese textiles — a nod to the whole
+ * country, never to one city. An inline SVG mask (no image request) painted in the current text colour; set opacity on the
+ * element.
+ */
+@utility pattern-lattice {
+  background-color: currentColor;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 30 16 16 30 2 16Z M16 10 22 16 16 22 10 16Z' fill='none' stroke='black' stroke-width='1.25'/%3E%3C/svg%3E");
+  mask-size: 32px 32px;
+}
+
+/* Hide a scrollbar on swipeable rails while keeping them scrollable. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @layer base {
+  /* Anchors and focused fields land below the sticky site header. */
+  html {
+    scroll-padding-top: 5rem;
+  }
   * {
     @apply border-border outline-ring;
   }
