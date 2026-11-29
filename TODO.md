@@ -5,7 +5,7 @@
 
 ## Now
 
-- **Current branch:** `feature/web-ui-refresh` — new look for the public site and student pages
+- **Current branch:** `feature/web-ui-refresh` — PR #93 open, waiting to be merged
 - **Next up:** push notifications and the forced-update screen; owner: `VIDEO_DRIVER=r2` on staging and the low-end phone test
 
 ## Legend
@@ -414,7 +414,7 @@ Needs from the owner for a hosted demo: Cloudflare R2 buckets (real playback) an
 - [x] "Teach on Yekkola" page (`/teach`, in the sitemap and footer) — #25
 - [~] Legal pages: placeholders with a plain-language summary, `noindex`, footer links — #62; replace with counsel's texts before launch
 - [ ] Lighthouse CI budgets on public pages
-- [~] Modern web look, matching the app (#91): sticky header with search and an account menu, dark footer, home hero with audience quick picks and a CSS illustration, "built for here" features, free-courses band, category tiles, how-it-works and teach call to action; course cards with the teacher's face, course page with a sticky purchase card and "this course includes", catalogue/category header band, professor profile header with stats, split sign-in, teach page, My courses progress cards. Benchmarked on Udemy, Coursera, Skillshare; lattice motif from Congolese textile geometry
+- [x] Modern web look, matching the app (#91): sticky header with search and an account menu, dark footer, home hero with audience quick picks and a CSS illustration, "built for here" features, free-courses band, category tiles, how-it-works and teach call to action; course cards with the teacher's face, course page with a sticky purchase card and "this course includes", catalogue/category header band, professor profile header with stats, split sign-in, teach page, My courses progress cards. Benchmarked on Udemy, Coursera, Skillshare; lattice motif from Congolese textile geometry — #93
 - [ ] Studio and back office in the new look (cards, radius and surface tint already apply through the shared theme)
 - [ ] Replace the built-in wordmark (`BrandMark`) with the real logo once designed (docs/brand.md §4)
 
