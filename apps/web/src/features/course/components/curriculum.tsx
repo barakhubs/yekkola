@@ -1,6 +1,6 @@
 import type { CourseDetailResourceSectionsItem } from "@yekkola/api-client/model";
 import { formatBytes, formatDuration, type Locale } from "@yekkola/i18n";
-import { FileText, Headphones, ListChecks, PlayCircle } from "lucide-react";
+import { ChevronDown, FileText, Headphones, ListChecks, PlayCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { PreviewButton } from "./preview-button";
@@ -22,17 +22,27 @@ export async function Curriculum({
   const t = await getTranslations("web.catalog");
 
   return (
-    <ol className="grid gap-4">
+    <ol className="grid gap-3">
       {sections.map((section, index) => (
-        <li key={section.id} className="overflow-hidden rounded-lg border">
+        <li key={section.id} className="overflow-hidden rounded-2xl border bg-card">
           <details open={index === 0} className="group">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 bg-muted px-4 py-3 font-bold">
-              <span>{section.title}</span>
-              <span className="shrink-0 text-sm font-normal text-muted-foreground">
+            <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-4 font-bold transition-colors hover:bg-surface focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset sm:px-5 [&::-webkit-details-marker]:hidden">
+              <span
+                aria-hidden
+                className="grid size-8 shrink-0 place-items-center rounded-lg bg-indigo-100 text-sm font-black text-indigo-800 dark:bg-indigo-900 dark:text-indigo-100"
+              >
+                {index + 1}
+              </span>
+              <span className="min-w-0 flex-1">{section.title}</span>
+              <span className="shrink-0 text-sm font-semibold text-muted-foreground">
                 {t("lessons", { count: section.lessons.length })}
               </span>
+              <ChevronDown
+                aria-hidden
+                className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+              />
             </summary>
-            <ul className="divide-y">
+            <ul className="divide-y border-t">
               {section.lessons.map((lesson) => {
                 const type = (lesson.type in ICONS ? lesson.type : "document") as LessonType;
                 const Icon = ICONS[type];
@@ -41,7 +51,7 @@ export async function Curriculum({
                 return (
                   <li
                     key={lesson.uid}
-                    className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 text-sm"
+                    className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 text-sm sm:px-5"
                   >
                     <Icon
                       aria-label={t(`lessonTypes.${type}`)}
@@ -49,7 +59,7 @@ export async function Curriculum({
                     />
                     <span className="min-w-0 flex-1">{lesson.title}</span>
                     {type === "audio" || type === "document" ? (
-                      <span className="rounded bg-indigo-50 px-1.5 py-0.5 text-xs font-semibold text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200">
+                      <span className="rounded-full bg-teal-50 px-2 py-0.5 text-xs font-bold text-teal-800 dark:bg-teal-950 dark:text-teal-200">
                         {t("lowData")}
                       </span>
                     ) : null}

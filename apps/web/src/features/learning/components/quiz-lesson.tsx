@@ -259,7 +259,7 @@ function Countdown({ secondsLeft, onTimeUp }: { secondsLeft: number; onTimeUp: (
     <>
       <p
         className={cn(
-          "sticky top-2 z-10 w-fit rounded-md border bg-background px-3 py-1 font-bold tabular-nums shadow-sm",
+          "sticky top-20 z-10 w-fit rounded-md border bg-background px-3 py-1 font-bold tabular-nums shadow-sm",
           lastMinute && "text-destructive",
         )}
       >

@@ -218,7 +218,7 @@ function LessonLayout({ view, lessonUid, onPosition, onDocumentDone, onQuizSubmi
 
       <aside
         aria-labelledby="curriculum-heading"
-        className="grid content-start gap-3 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto"
+        className="grid content-start gap-3 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto"
       >
         <div className="flex items-center justify-between">
           <h2 id="curriculum-heading" className="text-lg font-bold">

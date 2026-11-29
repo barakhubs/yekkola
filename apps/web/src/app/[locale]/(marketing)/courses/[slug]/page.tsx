@@ -1,11 +1,23 @@
 import { formatBytes, formatDate, formatDuration, type Locale } from "@yekkola/i18n";
-import { Check, Download } from "lucide-react";
+import { MoneyText } from "@yekkola/ui/blocks/money-text";
+import {
+  Award,
+  BadgeCheck,
+  Check,
+  ChevronRight,
+  Clock,
+  Download,
+  Globe,
+  ListVideo,
+  Smartphone,
+  Users,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { MoneyText } from "@yekkola/ui/blocks/money-text";
 
+import { WishlistButton } from "@/features/account/wishlist";
 import { PriceTag } from "@/features/catalog/components/price-tag";
 import { RatingStars } from "@/features/catalog/components/rating-stars";
 import { Curriculum } from "@/features/course/components/curriculum";
@@ -13,7 +25,6 @@ import { EnrollButton } from "@/features/course/components/enroll-button";
 import { PreviewButton } from "@/features/course/components/preview-button";
 import { ReviewList } from "@/features/course/components/review-list";
 import { ShareButtons } from "@/features/course/components/share-buttons";
-import { WishlistButton } from "@/features/account/wishlist";
 import { ReportButton } from "@/features/moderation/report-button";
 import { ProfessorSummary } from "@/features/professor/components/professor-summary";
 import { getPathname, Link } from "@/i18n/navigation";
@@ -52,6 +63,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+const chip = "rounded-full bg-white/10 px-3 py-1 font-semibold ring-1 ring-white/15";
+
 /** Course page (PRD-04 FR-05): unlisted courses are a 404 for visitors (FR-12). */
 export default async function CoursePage({ params }: Props) {
   const { locale: rawLocale, slug } = await params;
@@ -71,127 +84,176 @@ export default async function CoursePage({ params }: Props) {
     ...(course.category ? [{ name: course.category.name, href: `/categories/${course.category.slug}` }] : []),
     { name: course.title ?? slug, href: `/courses/${slug}` },
   ];
+  const languageName = t(`catalog.languages.${course.language === "en" ? "en" : "fr"}`);
+  const includes = [
+    ...(course.total_duration_seconds > 0
+      ? [
+          {
+            Icon: Clock,
+            text: t("course.includes.content", {
+              duration: formatDuration(course.total_duration_seconds, locale),
+            }),
+          },
+        ]
+      : []),
+    { Icon: ListVideo, text: t("course.includes.lessons", { count: course.lesson_count }) },
+    ...(course.download_bytes > 0
+      ? [
+          {
+            Icon: Download,
+            text: t("course.includes.download", { size: formatBytes(course.download_bytes, locale) }),
+          },
+        ]
+      : []),
+    { Icon: Smartphone, text: t("course.includes.offline") },
+    { Icon: Award, text: t("course.includes.certificate") },
+    { Icon: Globe, text: t("course.includes.language", { language: languageName }) },
+  ];
 
   return (
     <article>
       <JsonLd data={courseJsonLd(course, locale)} />
       <JsonLd data={breadcrumbJsonLd(crumbs, locale)} />
 
-      <header className="bg-indigo-950 text-white">
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:py-12 lg:grid-cols-[1fr_22rem]">
-          <div className="grid content-start gap-4">
-            {course.category ? (
-              <Link
-                href={`/categories/${course.category.slug}`}
-                className="w-fit text-sm font-semibold text-amber-300 hover:underline"
-              >
-                {course.category.name}
-              </Link>
-            ) : null}
-            <h1 className="text-3xl leading-tight font-extrabold sm:text-4xl">{course.title}</h1>
-            {course.subtitle ? <p className="text-lg text-indigo-100">{course.subtitle}</p> : null}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-indigo-100">
-              <RatingStars rating={course.rating} count={course.rating_count} onDark />
-              <span>{t("catalog.students", { count: course.enrollment_count })}</span>
-              <span>
-                {t.rich("catalog.by", {
-                  name: course.professor.display_name,
-                  professor: (chunks) => (
-                    <Link
-                      href={`/professors/${course.professor.slug}`}
-                      className="font-bold text-white underline-offset-4 hover:underline"
-                    >
-                      {chunks}
-                    </Link>
-                  ),
-                })}
-              </span>
-            </div>
-            <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-indigo-200">
-              <span>
-                {t("course.language", {
-                  language: t(`catalog.languages.${course.language === "en" ? "en" : "fr"}`),
-                })}
-              </span>
-              <span>
-                {t("course.level", {
-                  level: t(
-                    `catalog.levels.${course.level as "beginner" | "intermediate" | "advanced" | "all"}`,
-                  ),
-                })}
-              </span>
-              {course.updated_at ? (
-                <span>{t("course.updated", { date: formatDate(course.updated_at, locale) })}</span>
+      <div className="mx-auto grid max-w-7xl gap-x-10 px-4 sm:px-6 lg:grid-cols-[1fr_24rem] lg:grid-rows-[auto_1fr]">
+        {/* Hero: a dark band painted full width by a spread shadow; clip-path keeps it to the band's height and,
+            unlike a wide pseudo-element, it adds no horizontal overflow. The purchase card overlaps it. */}
+        <header className="relative grid content-start gap-5 bg-indigo-950 py-10 text-white shadow-[0_0_0_100vmax_var(--color-indigo-950)] [clip-path:inset(0_-100vmax)] sm:py-14 lg:col-start-1 lg:row-start-1 lg:min-h-88">
+          <nav aria-label={t("catalog.breadcrumb")} className="text-sm text-indigo-200">
+            <ol className="flex flex-wrap items-center gap-1">
+              <li>
+                <Link href="/" className="hover:text-white hover:underline">
+                  {t("course.home")}
+                </Link>
+              </li>
+              {crumbs.slice(0, -1).map((crumb) => (
+                <li key={crumb.href} className="flex items-center gap-1">
+                  <ChevronRight aria-hidden className="size-3.5" />
+                  <Link href={crumb.href} className="hover:text-white hover:underline">
+                    {crumb.name}
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <h1 className="max-w-3xl text-3xl leading-tight font-black tracking-tight sm:text-4xl lg:text-5xl">
+            {course.title}
+          </h1>
+          {course.subtitle ? (
+            <p className="max-w-3xl text-lg text-indigo-100 sm:text-xl">{course.subtitle}</p>
+          ) : null}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-indigo-100">
+            <RatingStars rating={course.rating} count={course.rating_count} onDark />
+            <span className="inline-flex items-center gap-1.5">
+              <Users aria-hidden className="size-4" />
+              {t("catalog.students", { count: course.enrollment_count })}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              {t.rich("catalog.by", {
+                name: course.professor.display_name,
+                professor: (chunks) => (
+                  <Link
+                    href={`/professors/${course.professor.slug}`}
+                    className="font-bold text-white underline-offset-4 hover:underline"
+                  >
+                    {chunks}
+                  </Link>
+                ),
+              })}
+              {course.professor.is_verified ? (
+                <BadgeCheck aria-label={t("catalog.verified")} className="size-4 text-amber-300" />
               ) : null}
-            </p>
+            </span>
           </div>
+          <ul className="flex flex-wrap gap-2 text-sm">
+            <li className={chip}>{t("course.language", { language: languageName })}</li>
+            <li className={chip}>
+              {t("course.level", {
+                level: t(
+                  `catalog.levels.${course.level as "beginner" | "intermediate" | "advanced" | "all"}`,
+                ),
+              })}
+            </li>
+            {course.updated_at ? (
+              <li className={chip}>{t("course.updated", { date: formatDate(course.updated_at, locale) })}</li>
+            ) : null}
+          </ul>
+        </header>
 
-          {/* Purchase box: on phones it follows the hero; on wide screens it sits beside it. */}
-          <aside className="grid content-start gap-4 rounded-xl bg-background p-4 text-foreground shadow-lg">
-            <div className="relative aspect-video overflow-hidden rounded-md bg-indigo-100">
+        {/* Purchase card: follows the hero on phones; beside it on wide screens, overlapping the band, sticky. */}
+        <aside className="mt-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:my-10">
+          <div className="grid gap-4 rounded-3xl border bg-card p-4 text-card-foreground shadow-2xl shadow-indigo-950/15 lg:sticky lg:top-24">
+            <div className="relative aspect-video overflow-hidden rounded-2xl bg-indigo-100 dark:bg-indigo-950">
               {course.cover_url ? (
                 <Image
                   src={course.cover_url}
                   alt=""
                   fill
                   priority
-                  sizes="(min-width: 1024px) 22rem, 100vw"
+                  sizes="(min-width: 1024px) 24rem, 100vw"
                   className="object-cover"
                 />
               ) : null}
             </div>
-            <PriceTag
-              isFree={course.is_free}
-              price={course.price}
-              locale={locale}
-              className="text-2xl font-extrabold"
-            />
-            <EnrollButton courseId={course.id} slug={slug} isFree={course.is_free} />
-            {course.can_buy_for_others ? (
-              <Link href={`/courses/${slug}/gift`} className="text-sm font-semibold text-primary underline">
-                {t("course.payForStudent")}
-              </Link>
-            ) : null}
-            {preview ? (
-              <PreviewButton
-                lessonUid={preview.uid}
-                title={preview.title}
-                kind={preview.type as "video" | "audio"}
+            <div className="grid gap-3 px-1">
+              <PriceTag
+                isFree={course.is_free}
+                price={course.price}
+                locale={locale}
+                className="text-3xl font-black"
               />
-            ) : null}
-            <ul className="grid gap-1 text-sm text-muted-foreground">
-              <li>
-                {t("course.curriculumSummary", {
-                  sections: course.sections.length,
-                  lessons: course.lesson_count,
-                  duration: formatDuration(course.total_duration_seconds, locale),
-                })}
-              </li>
-              {course.download_bytes > 0 ? (
-                <li className="flex items-center gap-1">
-                  <Download aria-hidden className="size-4" />
-                  {t("course.downloadSize", { size: formatBytes(course.download_bytes, locale) })}
-                </li>
+              <EnrollButton courseId={course.id} slug={slug} isFree={course.is_free} />
+              {preview ? (
+                <PreviewButton
+                  lessonUid={preview.uid}
+                  title={preview.title}
+                  kind={preview.type as "video" | "audio"}
+                />
               ) : null}
-            </ul>
-            <WishlistButton courseId={course.id} slug={slug} />
-            <ShareButtons url={pageUrl} text={course.title ?? ""} />
-            <ReportButton type="course" id={course.id} returnTo={`/courses/${slug}`} />
-          </aside>
-        </div>
-      </header>
+              {course.can_buy_for_others ? (
+                <Link
+                  href={`/courses/${slug}/gift`}
+                  className="text-center text-sm font-bold text-primary underline-offset-4 hover:underline"
+                >
+                  {t("course.payForStudent")}
+                </Link>
+              ) : null}
+            </div>
+            <section aria-labelledby="includes" className="grid gap-2.5 border-t px-1 pt-4">
+              <h2 id="includes" className="font-bold">
+                {t("course.includesTitle")}
+              </h2>
+              <ul className="grid gap-2 text-sm">
+                {includes.map(({ Icon, text }) => (
+                  <li key={text} className="flex items-center gap-2.5">
+                    <Icon aria-hidden className="size-4 shrink-0 text-primary" />
+                    {text}
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <div className="grid gap-2 border-t px-1 pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <WishlistButton courseId={course.id} slug={slug} />
+                <ShareButtons url={pageUrl} text={course.title ?? ""} />
+              </div>
+              <ReportButton type="course" id={course.id} returnTo={`/courses/${slug}`} />
+            </div>
+          </div>
+        </aside>
 
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 lg:grid-cols-[1fr_22rem]">
-        <div className="grid content-start gap-10">
+        <div className="grid content-start gap-12 py-10 lg:col-start-1 lg:row-start-2 lg:py-12">
           {course.outcomes.length > 0 ? (
-            <section aria-labelledby="outcomes" className="grid gap-3 rounded-xl border p-5">
-              <h2 id="outcomes" className="text-xl font-bold">
+            <section aria-labelledby="outcomes" className="grid gap-4 rounded-3xl bg-surface p-6 sm:p-8">
+              <h2 id="outcomes" className="text-2xl font-extrabold tracking-tight">
                 {t("course.outcomes")}
               </h2>
-              <ul className="grid gap-2 sm:grid-cols-2">
+              <ul className="grid gap-3 sm:grid-cols-2">
                 {course.outcomes.map((outcome) => (
-                  <li key={outcome} className="flex gap-2">
-                    <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-success" />
+                  <li key={outcome} className="flex gap-3">
+                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-success/15">
+                      <Check aria-hidden className="size-3.5 text-success" />
+                    </span>
                     <span>{outcome}</span>
                   </li>
                 ))}
@@ -199,22 +261,34 @@ export default async function CoursePage({ params }: Props) {
             </section>
           ) : null}
 
-          <section aria-labelledby="curriculum" className="grid gap-3">
-            <h2 id="curriculum" className="text-xl font-bold">
-              {t("course.curriculum")}
-            </h2>
-            <p className="text-sm text-muted-foreground">{t("course.downloadHint")}</p>
+          <section aria-labelledby="curriculum" className="grid gap-4">
+            <div className="grid gap-1">
+              <h2 id="curriculum" className="text-2xl font-extrabold tracking-tight">
+                {t("course.curriculum")}
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                {t("course.curriculumSummary", {
+                  sections: course.sections.length,
+                  lessons: course.lesson_count,
+                  duration: formatDuration(course.total_duration_seconds, locale),
+                })}
+              </p>
+              <p className="text-sm text-muted-foreground">{t("course.downloadHint")}</p>
+            </div>
             <Curriculum sections={course.sections} locale={locale} />
           </section>
 
           {course.requirements.length > 0 ? (
             <section aria-labelledby="requirements" className="grid gap-3">
-              <h2 id="requirements" className="text-xl font-bold">
+              <h2 id="requirements" className="text-2xl font-extrabold tracking-tight">
                 {t("course.requirements")}
               </h2>
-              <ul className="list-disc space-y-1 pl-5">
+              <ul className="grid gap-2">
                 {course.requirements.map((requirement) => (
-                  <li key={requirement}>{requirement}</li>
+                  <li key={requirement} className="flex gap-3">
+                    <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-amber-500" />
+                    {requirement}
+                  </li>
                 ))}
               </ul>
             </section>
@@ -222,45 +296,37 @@ export default async function CoursePage({ params }: Props) {
 
           {course.description ? (
             <section aria-labelledby="description" className="grid gap-3">
-              <h2 id="description" className="text-xl font-bold">
+              <h2 id="description" className="text-2xl font-extrabold tracking-tight">
                 {t("course.description")}
               </h2>
-              <p className="whitespace-pre-line">{course.description}</p>
+              <p className="leading-relaxed whitespace-pre-line">{course.description}</p>
             </section>
           ) : null}
 
-          <section aria-labelledby="reviews" className="grid gap-3">
-            <h2 id="reviews" className="text-xl font-bold">
-              {t("course.reviews")}
+          <section aria-labelledby="professor" className="grid gap-4 rounded-3xl border p-6 sm:p-8">
+            <h2 id="professor" className="text-2xl font-extrabold tracking-tight">
+              {t("course.professor")}
             </h2>
-            <RatingStars rating={course.rating} count={course.rating_count} />
-            <ReviewList
-              slug={slug}
-              reviews={reviews?.data ?? []}
-              lastPage={reviews?.meta.last_page ?? 1}
-              locale={locale}
-              returnTo={`/courses/${slug}`}
-            />
+            <ProfessorSummary professor={course.professor} variant="card" />
+            {course.professor.bio ? (
+              <p className="line-clamp-6 leading-relaxed whitespace-pre-line text-muted-foreground">
+                {course.professor.bio}
+              </p>
+            ) : null}
           </section>
-        </div>
 
-        <aside aria-labelledby="professor" className="grid content-start gap-3">
-          <h2 id="professor" className="text-xl font-bold">
-            {t("course.professor")}
-          </h2>
-          <ProfessorSummary professor={course.professor} variant="card" />
-          {course.professor.bio ? (
-            <p className="line-clamp-6 text-sm whitespace-pre-line">{course.professor.bio}</p>
-          ) : null}
           {course.bundles.length > 0 ? (
-            <section aria-labelledby="bundles" className="grid gap-3 rounded-xl border p-4">
-              <h2 id="bundles" className="font-bold">
+            <section
+              aria-labelledby="bundles"
+              className="grid gap-3 rounded-3xl bg-amber-50 p-6 dark:bg-amber-950/30"
+            >
+              <h2 id="bundles" className="text-xl font-extrabold">
                 {t("bundle.alsoIn")}
               </h2>
               <ul className="grid gap-2 text-sm">
                 {course.bundles.map((b) => (
                   <li key={b.slug} className="flex flex-wrap items-center justify-between gap-2">
-                    <Link href={`/bundles/${b.slug}`} className="font-semibold text-primary underline">
+                    <Link href={`/bundles/${b.slug}`} className="font-bold text-primary underline">
                       {b.title}
                     </Link>
                     <span className="text-muted-foreground">
@@ -272,7 +338,23 @@ export default async function CoursePage({ params }: Props) {
               </ul>
             </section>
           ) : null}
-        </aside>
+
+          <section aria-labelledby="reviews" className="grid gap-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <h2 id="reviews" className="text-2xl font-extrabold tracking-tight">
+                {t("course.reviews")}
+              </h2>
+              <RatingStars rating={course.rating} count={course.rating_count} />
+            </div>
+            <ReviewList
+              slug={slug}
+              reviews={reviews?.data ?? []}
+              lastPage={reviews?.meta.last_page ?? 1}
+              locale={locale}
+              returnTo={`/courses/${slug}`}
+            />
+          </section>
+        </div>
       </div>
     </article>
   );

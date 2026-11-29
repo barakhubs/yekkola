@@ -8,7 +8,7 @@ import { PageHeader } from "@yekkola/ui/blocks/page-header";
 import { Button } from "@yekkola/ui/components/button";
 import { Skeleton } from "@yekkola/ui/components/skeleton";
 import { cn } from "@yekkola/ui/lib/utils";
-import { BookOpen, GraduationCap } from "lucide-react";
+import { BookOpen, CheckCircle2, GraduationCap, Play } from "lucide-react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { parseAsInteger, parseAsStringLiteral, useQueryState } from "nuqs";
@@ -37,9 +37,10 @@ export function MyCourses() {
   const lastPage = result.data?.meta.last_page ?? 1;
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:py-12">
+    <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 sm:py-12">
       <PageHeader
         title={t("title")}
+        description={t("subtitle")}
         actions={
           <>
             {/* The header's Studio button is hidden on phones; professors find it here. */}
@@ -60,7 +61,7 @@ export function MyCourses() {
           </>
         }
       />
-      <div role="tablist" aria-label={t("title")} className="flex gap-2">
+      <div role="tablist" aria-label={t("title")} className="flex w-fit gap-1 rounded-full bg-muted p-1">
         {STATES.map((value) => (
           <button
             key={value}
@@ -72,8 +73,10 @@ export function MyCourses() {
               void setState(value);
             }}
             className={cn(
-              "rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-              state === value ? "border-primary bg-primary text-primary-foreground" : "hover:bg-accent",
+              "rounded-full px-4 py-1.5 text-sm font-bold transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+              state === value
+                ? "bg-background text-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground",
             )}
           >
             {t(value === "all" ? "all" : value === "in_progress" ? "inProgress" : "completed")}
@@ -82,9 +85,9 @@ export function MyCourses() {
       </div>
 
       {enrollments.isPending ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {[0, 1, 2].map((i) => (
-            <Skeleton key={i} className="h-64 w-full" />
+            <Skeleton key={i} className="h-72 w-full rounded-2xl" />
           ))}
         </div>
       ) : enrollments.isError ? (
@@ -107,11 +110,11 @@ export function MyCourses() {
           }
         />
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {enrollments.data.map((enrollment) => (
             <li
               key={enrollment.enrollment_id}
-              className="flex flex-col overflow-hidden rounded-xl border bg-card shadow-sm"
+              className="group flex flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition-shadow hover:shadow-lg hover:shadow-indigo-950/10"
             >
               <div className="relative aspect-video bg-indigo-100 dark:bg-indigo-950">
                 {enrollment.course.cover_url ? (
@@ -125,13 +128,19 @@ export function MyCourses() {
                 ) : (
                   <BookOpen aria-hidden className="absolute inset-0 m-auto size-10 text-indigo-400" />
                 )}
+                {enrollment.completed_at ? (
+                  <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-full bg-success px-2.5 py-0.5 text-xs font-bold text-success-foreground shadow-sm">
+                    <CheckCircle2 aria-hidden className="size-3.5" />
+                    {t("completed")}
+                  </span>
+                ) : null}
               </div>
               <div className="flex flex-1 flex-col gap-3 p-4">
-                <h2 className="line-clamp-2 font-bold">{enrollment.course.title}</h2>
+                <h2 className="line-clamp-2 leading-snug font-bold">{enrollment.course.title}</h2>
                 <p className="text-sm text-muted-foreground">{enrollment.course.professor.display_name}</p>
-                <div className="grid gap-1">
+                <div className="grid gap-1.5">
                   <div
-                    className="h-2 overflow-hidden rounded-full bg-muted"
+                    className="h-2.5 overflow-hidden rounded-full bg-muted"
                     role="progressbar"
                     aria-valuemin={0}
                     aria-valuemax={100}
@@ -139,7 +148,10 @@ export function MyCourses() {
                     aria-label={t("progress", { pct: enrollment.progress_pct })}
                   >
                     <div
-                      className="h-full rounded-full bg-primary"
+                      className={cn(
+                        "h-full rounded-full",
+                        enrollment.completed_at ? "bg-success" : "bg-primary",
+                      )}
                       style={{ width: `${enrollment.progress_pct}%` }}
                     />
                   </div>
@@ -152,8 +164,9 @@ export function MyCourses() {
                         : ""}
                   </p>
                 </div>
-                <Button asChild className="mt-auto">
+                <Button asChild className="mt-auto w-full rounded-xl">
                   <Link href={`/learn/${enrollment.course.id}`}>
+                    <Play aria-hidden />
                     {enrollment.progress_pct > 0 ? t("continue") : t("start")}
                   </Link>
                 </Button>

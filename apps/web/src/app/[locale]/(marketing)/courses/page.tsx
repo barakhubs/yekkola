@@ -1,9 +1,9 @@
 import type { Locale } from "@yekkola/i18n";
-import { PageHeader } from "@yekkola/ui/blocks/page-header";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { parseCatalogueQuery, type SearchParams } from "@/features/catalog/catalogue-params";
+import { CatalogueHeader } from "@/features/catalog/components/catalogue-header";
 import { CatalogueView } from "@/features/catalog/components/catalogue-view";
 import { SearchForm } from "@/features/catalog/components/search-form";
 import { localeAlternates } from "@/lib/seo";
@@ -34,10 +34,15 @@ export default async function CoursesPage({ params, searchParams }: Props) {
   const t = await getTranslations("web");
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:py-12">
-      <PageHeader title={query.q ? t("search.resultsFor", { query: query.q }) : t("nav.courses")} />
-      <SearchForm locale={locale as Locale} defaultValue={query.q} />
-      <CatalogueView query={query} locale={locale as Locale} path="/courses" />
-    </div>
+    <>
+      <CatalogueHeader title={query.q ? t("search.resultsFor", { query: query.q }) : t("nav.courses")}>
+        <div className="max-w-2xl">
+          <SearchForm locale={locale as Locale} defaultValue={query.q} />
+        </div>
+      </CatalogueHeader>
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+        <CatalogueView query={query} locale={locale as Locale} path="/courses" />
+      </div>
+    </>
   );
 }

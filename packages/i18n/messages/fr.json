@@ -35,17 +35,75 @@
       "studio": "Studio",
       "account": "Mon compte",
       "certificates": "Mes certificats",
-      "wishlist": "Ma liste"
+      "wishlist": "Ma liste",
+      "explore": "Explorer",
+      "accountMenu": "Menu du compte",
+      "openSearch": "Rechercher un cours"
     },
     "home": {
-      "title": "Apprends avec les meilleurs profs du Congo",
+      "title": "Apprends avec <hl>les meilleurs profs</hl> du Congo",
       "subtitle": "Cours en vidéo, audio et documents, quiz pour préparer tes examens. Télécharge et apprends même sans connexion.",
       "browse": "Voir les cours",
       "searchTitle": "Que veux-tu apprendre ?",
-      "emptyRails": "Les premiers cours arrivent bientôt."
+      "emptyRails": "Les premiers cours arrivent bientôt.",
+      "eyebrow": "Partout au Congo, sur ton téléphone",
+      "quickPicks": "Pour :",
+      "heroArt": {
+        "lesson": "Leçon audio",
+        "lessonMeta": "Peu de données · hors ligne",
+        "downloaded": "Téléchargé",
+        "quiz": "Quiz réussi",
+        "mobileMoney": "Payé par mobile money",
+        "verified": "Profs sélectionnés"
+      },
+      "featuresTitle": "Pensé pour apprendre ici",
+      "featuresSubtitle": "Pas une plateforme de plus : Yekkola est faite pour les élèves, les étudiants et les profs du Congo.",
+      "features": {
+        "verified": {
+          "title": "Des profs sélectionnés",
+          "body": "Chaque professeur est choisi par l’équipe Yekkola, et chaque cours est relu avant d’être publié."
+        },
+        "offline": {
+          "title": "Même sans connexion",
+          "body": "Télécharge tes leçons sur l’application et apprends hors ligne. La taille est toujours affichée avant."
+        },
+        "lowData": {
+          "title": "Peu de données",
+          "body": "Leçons audio et documents pour apprendre sans vider ton forfait."
+        },
+        "mobileMoney": {
+          "title": "Mobile money",
+          "body": "Paie par mobile money, directement depuis ton téléphone — ou commence par un cours gratuit."
+        }
+      },
+      "categoriesSubtitle": "Du secondaire à l’université, de l’Examen d’État à la vie professionnelle.",
+      "stepsTitle": "Apprendre, à ton rythme",
+      "steps": {
+        "find": {
+          "title": "Choisis ton cours",
+          "body": "Cherche une matière ou un prof, regarde l’aperçu et les avis."
+        },
+        "learn": {
+          "title": "Apprends partout",
+          "body": "Vidéos, audio, documents et quiz, sur ordinateur ou téléphone, en ligne ou hors ligne."
+        },
+        "certify": {
+          "title": "Obtiens ton certificat",
+          "body": "Termine ton cours et obtiens un certificat que chacun peut vérifier en ligne."
+        }
+      },
+      "teachTitle": "Vous enseignez ? Le Congo entier vous attend.",
+      "teachBody": "Publiez vos cours, fixez vos prix et soyez payé par mobile money.",
+      "teachCta": "Enseigner sur Yekkola"
     },
     "footer": {
-      "rights": "© {year} Yekkola. Tous droits réservés."
+      "rights": "© {year} Yekkola. Tous droits réservés.",
+      "explore": "Explorer",
+      "allCourses": "Tous les cours",
+      "freeCourses": "Cours gratuits",
+      "teach": "Enseigner",
+      "apply": "Devenir professeur",
+      "legal": "Informations légales"
     },
     "catalog": {
       "levels": {
@@ -86,7 +144,8 @@
       "seeAll": "Tout voir",
       "categories": "Catégories",
       "allCategories": "Toutes les catégories",
-      "breadcrumb": "Fil d’Ariane"
+      "breadcrumb": "Fil d’Ariane",
+      "courseCount": "{count, plural, one {# cours} other {# cours}}"
     },
     "search": {
       "label": "Rechercher un cours",
@@ -136,7 +195,6 @@
       "description": "À propos de ce cours",
       "curriculum": "Programme",
       "curriculumSummary": "{sections, plural, one {# partie} other {# parties}} · {lessons, plural, one {# leçon} other {# leçons}} · {duration}",
-      "downloadSize": "Taille du téléchargement : {size}",
       "downloadHint": "Télécharge les leçons pour apprendre sans connexion.",
       "professor": "Ton professeur",
       "reviews": "Avis des étudiants",
@@ -161,13 +219,28 @@
       "moreReviews": "Plus d’avis",
       "anonymous": "Étudiant",
       "ratingOutOf5": "{rating} sur 5",
-      "payForStudent": "Payer ce cours pour un élève"
+      "payForStudent": "Payer ce cours pour un élève",
+      "includesTitle": "Ce cours comprend",
+      "includes": {
+        "content": "{duration} de contenu",
+        "lessons": "{count, plural, one {# leçon} other {# leçons}}",
+        "download": "{size} à télécharger pour tout le cours",
+        "offline": "Téléchargeable dans l’application",
+        "certificate": "Certificat de réussite",
+        "language": "Cours en {language}"
+      },
+      "home": "Accueil"
     },
     "professor": {
       "courses": "Cours de {name}",
       "memberSince": "Sur Yekkola depuis {date}",
       "noCourses": "Aucun cours publié pour le moment.",
-      "about": "À propos"
+      "about": "À propos",
+      "stats": {
+        "students": "Étudiants",
+        "rating": "Note ({count, plural, one {# avis} other {# avis}})",
+        "courses": "Cours"
+      }
     },
     "certificate": {
       "title": "Vérification de certificat",
@@ -208,7 +281,13 @@
       "tryAgainIn": "Réessayer dans {seconds} s",
       "noCodeTitle": "Toujours pas de code ?",
       "noCodeHint": "Vérifiez le numéro et que votre téléphone reçoit les SMS (réseau, mémoire pleine), puis réessayez un peu plus tard.",
-      "noCodeSupport": "Besoin d’aide : {contact}"
+      "noCodeSupport": "Besoin d’aide : {contact}",
+      "panelTitle": "Les meilleurs profs du Congo, dans ta poche.",
+      "panelPoints": {
+        "otp": "Pas de mot de passe : un code par SMS suffit.",
+        "offline": "Tes cours sur le web et sur l’application.",
+        "free": "Des cours gratuits pour commencer."
+      }
     },
     "myCourses": {
       "title": "Mes cours",
@@ -222,7 +301,8 @@
       "continue": "Continuer",
       "start": "Commencer",
       "lastActivity": "Dernière activité le {date}",
-      "completedOn": "Terminé le {date}"
+      "completedOn": "Terminé le {date}",
+      "subtitle": "Reprends là où tu t’es arrêté."
     },
     "enroll": {
       "enrolling": "Inscription…",

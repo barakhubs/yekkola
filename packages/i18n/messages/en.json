@@ -35,17 +35,75 @@
       "studio": "Studio",
       "account": "My account",
       "certificates": "My certificates",
-      "wishlist": "My list"
+      "wishlist": "My list",
+      "explore": "Explore",
+      "accountMenu": "Account menu",
+      "openSearch": "Search for a course"
     },
     "home": {
-      "title": "Learn from Congo’s best teachers",
+      "title": "Learn from <hl>Congo’s best teachers</hl>",
       "subtitle": "Video, audio and document lessons, plus quizzes for exam prep. Download and learn even offline.",
       "browse": "Browse courses",
       "searchTitle": "What do you want to learn?",
-      "emptyRails": "The first courses are coming soon."
+      "emptyRails": "The first courses are coming soon.",
+      "eyebrow": "Anywhere in Congo, on your phone",
+      "quickPicks": "For:",
+      "heroArt": {
+        "lesson": "Audio lesson",
+        "lessonMeta": "Low data · offline",
+        "downloaded": "Downloaded",
+        "quiz": "Quiz passed",
+        "mobileMoney": "Paid with mobile money",
+        "verified": "Hand-picked teachers"
+      },
+      "featuresTitle": "Built for learning here",
+      "featuresSubtitle": "Not just another platform: Yekkola is made for Congo’s pupils, students and teachers.",
+      "features": {
+        "verified": {
+          "title": "Hand-picked teachers",
+          "body": "Every teacher is selected by the Yekkola team, and every course is reviewed before it goes live."
+        },
+        "offline": {
+          "title": "Even offline",
+          "body": "Download your lessons in the app and learn without a connection. The size is always shown first."
+        },
+        "lowData": {
+          "title": "Low data",
+          "body": "Audio lessons and documents, so learning doesn’t eat your data bundle."
+        },
+        "mobileMoney": {
+          "title": "Mobile money",
+          "body": "Pay by mobile money, straight from your phone — or start with a free course."
+        }
+      },
+      "categoriesSubtitle": "From secondary school to university, from the Examen d’État to working life.",
+      "stepsTitle": "Learn at your own pace",
+      "steps": {
+        "find": {
+          "title": "Pick your course",
+          "body": "Search for a subject or a teacher, watch the preview and read the reviews."
+        },
+        "learn": {
+          "title": "Learn anywhere",
+          "body": "Videos, audio, documents and quizzes, on a computer or a phone, online or offline."
+        },
+        "certify": {
+          "title": "Earn your certificate",
+          "body": "Finish your course and earn a certificate anyone can verify online."
+        }
+      },
+      "teachTitle": "Do you teach? All of Congo is waiting.",
+      "teachBody": "Publish your courses, set your prices and get paid by mobile money.",
+      "teachCta": "Teach on Yekkola"
     },
     "footer": {
-      "rights": "© {year} Yekkola. All rights reserved."
+      "rights": "© {year} Yekkola. All rights reserved.",
+      "explore": "Explore",
+      "allCourses": "All courses",
+      "freeCourses": "Free courses",
+      "teach": "Teach",
+      "apply": "Become a teacher",
+      "legal": "Legal"
     },
     "catalog": {
       "levels": {
@@ -86,7 +144,8 @@
       "seeAll": "See all",
       "categories": "Categories",
       "allCategories": "All categories",
-      "breadcrumb": "Breadcrumb"
+      "breadcrumb": "Breadcrumb",
+      "courseCount": "{count, plural, one {# course} other {# courses}}"
     },
     "search": {
       "label": "Search courses",
@@ -136,7 +195,6 @@
       "description": "About this course",
       "curriculum": "Curriculum",
       "curriculumSummary": "{sections, plural, one {# section} other {# sections}} · {lessons, plural, one {# lesson} other {# lessons}} · {duration}",
-      "downloadSize": "Download size: {size}",
       "downloadHint": "Download lessons to learn offline.",
       "professor": "Your professor",
       "reviews": "Student reviews",
@@ -161,13 +219,28 @@
       "moreReviews": "More reviews",
       "anonymous": "Student",
       "ratingOutOf5": "{rating} out of 5",
-      "payForStudent": "Pay for this course for a student"
+      "payForStudent": "Pay for this course for a student",
+      "includesTitle": "This course includes",
+      "includes": {
+        "content": "{duration} of content",
+        "lessons": "{count, plural, one {# lesson} other {# lessons}}",
+        "download": "{size} to download for the whole course",
+        "offline": "Downloadable in the app",
+        "certificate": "Certificate of completion",
+        "language": "Taught in {language}"
+      },
+      "home": "Home"
     },
     "professor": {
       "courses": "Courses by {name}",
       "memberSince": "On Yekkola since {date}",
       "noCourses": "No published courses yet.",
-      "about": "About"
+      "about": "About",
+      "stats": {
+        "students": "Students",
+        "rating": "Rating ({count, plural, one {# review} other {# reviews}})",
+        "courses": "Courses"
+      }
     },
     "certificate": {
       "title": "Certificate verification",
@@ -208,7 +281,13 @@
       "tryAgainIn": "Try again in {seconds} s",
       "noCodeTitle": "Still no code?",
       "noCodeHint": "Check the number and that your phone can receive SMS (signal, full storage), then try again a bit later.",
-      "noCodeSupport": "Need help: {contact}"
+      "noCodeSupport": "Need help: {contact}",
+      "panelTitle": "Congo’s best teachers, in your pocket.",
+      "panelPoints": {
+        "otp": "No password: a text message code is all you need.",
+        "offline": "Your courses on the web and in the app.",
+        "free": "Free courses to get you started."
+      }
     },
     "myCourses": {
       "title": "My courses",
@@ -222,7 +301,8 @@
       "continue": "Continue",
       "start": "Start",
       "lastActivity": "Last active {date}",
-      "completedOn": "Completed {date}"
+      "completedOn": "Completed {date}",
+      "subtitle": "Pick up where you left off."
     },
     "enroll": {
       "enrolling": "Enrolling…",

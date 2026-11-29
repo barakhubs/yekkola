@@ -15,7 +15,7 @@ interface CatalogueFiltersProps {
 }
 
 const selectClass =
-  "h-10 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none";
+  "h-10 w-full rounded-xl border border-input bg-background px-3 text-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none";
 
 /**
  * Filters and sort (PRD-04 FR-02) as a GET form: works without JavaScript, state lives in the URL (shareable,
@@ -64,7 +64,7 @@ export async function CatalogueFilters({ query, action, clearHref }: CatalogueFi
       id="catalogue-filters"
       action={action}
       method="get"
-      className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6"
+      className="grid gap-3 rounded-2xl border bg-card p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-6"
     >
       {query.q ? <input type="hidden" name="q" value={query.q} /> : null}
       {(["price", "language", "level", "audience", "sort"] as const).map((name) => (
@@ -83,7 +83,7 @@ export async function CatalogueFilters({ query, action, clearHref }: CatalogueFi
         </div>
       ))}
       <div className="flex items-end">
-        <Button type="submit" variant="secondary" className="w-full">
+        <Button type="submit" className="w-full rounded-xl">
           {t("apply")}
         </Button>
       </div>
