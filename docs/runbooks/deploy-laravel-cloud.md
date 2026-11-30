@@ -10,10 +10,14 @@ support). Each is scoped to its own folder.
   Both apps therefore build with `output: "standalone"` (`next.config.ts`): `next build` writes a self-contained
   server, with its dependencies copied in, under `apps/<app>/.next/standalone/`. `scripts/standalone-assets.mjs`
   (run by each app's `build` script) copies `.next/static` (and `public/`, if any) next to it.
-- **Cloud looks for a lockfile in the app's folder** before it builds. The only real lockfile is `pnpm-lock.yaml`
-  at the repo root, so `apps/admin/pnpm-lock.yaml` and `apps/web/pnpm-lock.yaml` are git symbolic links to it
-  (`../../pnpm-lock.yaml`). On Windows checkouts without symlink support they appear as small text files containing
-  that path — leave them as they are.
+- **Cloud needs a lockfile in the app's folder that matches that folder's `package.json`.** Before building, it
+  reads the lockfile's root importer (`.`) and fails if the app's dependencies aren't there ("Your pnpm-lock.yaml is
+  out of sync with package.json…"). The workspace lockfile at the repo root lists the repo root as `.`, so
+  `apps/admin/pnpm-lock.yaml` and `apps/web/pnpm-lock.yaml` are generated copies of it, with the app as `.` and only
+  the packages that app reaches: `pnpm lockfiles` (`scripts/app-lockfiles.mjs`). **Run it after any change to the
+  root lockfile** and commit the result; CI (`web.yml`) fails if they are stale. The installs themselves still run
+  from the repo root against the root lockfile (build command below). The files used to be symlinks to the root
+  lockfile, which Cloud's check rejects.
 - **Start:** Cloud runs the `start` script, which is `node start.mjs`: it starts the standalone server on `PORT`
   (set by Cloud) and listens on every interface, **IPv4 and IPv6** (`HOSTNAME=::`). Cloud's startup probes come
   over IPv6: with `0.0.0.0` the server starts, the probe never reaches it, and Cloud aborts the deployment
@@ -141,6 +145,7 @@ URLs that answer 404. Use R2 for every environment except your own machine.
 | --- | --- | --- |
 | `php artisan horizon` runs but jobs (sign-in codes, notifications) never run; `queue:work --once` does run them | `APP_ENV` has no entry in `config/horizon.php` → `environments`, so Horizon starts no workers | Add the environment there (production, staging and local are defined) and redeploy. |
 | Logos, avatars or covers return 404 at `https://api.…/storage/…` | Files on the API's local disk (`PUBLIC_DISK=public`): not served, not shared, wiped on deploy | Move to R2 (section "Files and media on Cloudflare R2"), redeploy, re-upload the images. |
+| Deploy fails before the build: "pnpm-lock.yaml is out of sync with package.json: … is missing from the lockfile" | The app folder's lockfile doesn't list the app's dependencies (stale, or a symlink to the root lockfile) | Run `pnpm lockfiles`, commit `apps/*/pnpm-lock.yaml`, redeploy. |
 | Build: `corepack: not found` | Old build command | Use the build command above (pnpm via `npm install -g`). |
 | Build: page "took more than 60 seconds" | The API wasn't answering while pages were prerendered | Fixed in code: build-time API calls time out after 10 s and the page fills in at its first revalidation. Deploy the API first anyway. |
 | Deploy aborts after "Ready", exit code 143 | Server not reachable by Cloud's probes | Fixed in code: `start.mjs` listens on IPv4 and IPv6. Check the start command is `node start.mjs`. |

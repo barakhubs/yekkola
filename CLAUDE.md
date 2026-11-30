@@ -57,6 +57,6 @@
 
 - Local services: `docker compose up -d` (Postgres 55432, Valkey 6379, Meilisearch 7700)
 - API: see `api/CLAUDE.md` → Commands (`composer setup`, `composer check`)
-- Web (repo root, pnpm + Turborepo, Node ≥ 20.19, 22.12+ recommended): `pnpm install`, `pnpm dev` (web :3000, admin :3001), `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm format`
+- Web (repo root, pnpm + Turborepo, Node ≥ 20.19, 22.12+ recommended): `pnpm install`, `pnpm dev` (web :3000, admin :3001), `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm format`; after any dependency change run `pnpm lockfiles` (regenerates `apps/*/pnpm-lock.yaml` for Laravel Cloud; CI fails if stale)
 - API client: `pnpm api-client:generate` after `composer openapi` in `api/` (CI `contract.yml` fails if stale)
 - Mobile (`mobile/`, Flutter 3.47): `flutter run --flavor staging`, `flutter analyze`, `flutter test`; API client: `dart run tool/generate_api_client.dart` after `composer openapi` (CI `mobile.yml` fails if stale)
