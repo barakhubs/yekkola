@@ -24,12 +24,20 @@ export function CategoryList({ categories, activeSlug, className }: CategoryList
             href={`/categories/${category.slug}`}
             aria-current={category.slug === activeSlug ? "page" : undefined}
             className={cn(
-              "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-semibold transition-colors hover:bg-accent",
-              category.slug === activeSlug && "border-primary bg-accent text-accent-foreground",
+              "inline-flex items-center gap-2 rounded-full border bg-background px-3.5 py-1.5 text-sm font-semibold transition-colors hover:border-indigo-300 hover:bg-accent",
+              category.slug === activeSlug &&
+                "border-primary bg-primary text-primary-foreground hover:bg-primary",
             )}
           >
             {category.name}
-            <span className="text-xs text-muted-foreground tabular-nums">{category.course_count}</span>
+            <span
+              className={cn(
+                "text-xs tabular-nums",
+                category.slug === activeSlug ? "text-primary-foreground/80" : "text-muted-foreground",
+              )}
+            >
+              {category.course_count}
+            </span>
           </Link>
         </li>
       ))}

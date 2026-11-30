@@ -1,11 +1,11 @@
 # Yekkola — Project TODO
 
 > Single list of everything from start to launch. **Update it in the same PR as the work** (see _How to update_).
-> Last updated: 2026-11-28
+> Last updated: 2026-11-30
 
 ## Now
 
-- **Current branch:** `feature/mobile-certificates-reviews-qa` — PR #92 open, waiting to be merged
+- **Current branch:** `feature/web-ui-refresh` — PR #93 open, waiting to be merged (also carries the Cloud lockfile fix for the web/admin deploys)
 - **Next up:** push notifications and the forced-update screen; owner: `VIDEO_DRIVER=r2` on staging and the low-end phone test
 
 ## Legend
@@ -368,7 +368,7 @@ Needs from the owner for a hosted demo: Cloudflare R2 buckets (real playback) an
 - [x] CI: `web.yml` (lint, typecheck, tests, build, audit) + `contract.yml` (client drift check) — #16
 - [x] `apps/web` and `apps/admin` shells: locale routing (fr default at `/`), Nunito, providers, static home pages — #16
 - [ ] Local Node is 22.11; Vite 8 / Rolldown need ≥ 22.12 (tests pin Vite 7) — upgrade Node, then drop the pin
-- [~] Laravel Cloud apps `yekkola-web` and `yekkola-admin` + staging deploys — standalone builds + lockfile links so both deploy from their folders (#47); settings in `docs/runbooks/deploy-laravel-cloud.md`; `/up` health check (#48); servers listen on IPv4 + IPv6 for Cloud's probes (#49); web build times out API calls after 10 s instead of hanging (#50); empty `API_INTERNAL_URL` / site URL treated as unset
+- [~] Laravel Cloud apps `yekkola-web` and `yekkola-admin` + staging deploys — standalone builds + lockfile links so both deploy from their folders (#47); settings in `docs/runbooks/deploy-laravel-cloud.md`; `/up` health check (#48); servers listen on IPv4 + IPv6 for Cloud's probes (#49); web build times out API calls after 10 s instead of hanging (#50); empty `API_INTERNAL_URL` / site URL treated as unset; per-app lockfiles generated from the root one (`pnpm lockfiles`, CI check) since Cloud now rejects the symlinks (#93)
 - [ ] Shared Next.js cache handler (Valkey) before running several web replicas
 
 ### 2.2 Back office (apps/admin) — PRD-09 (before the student web app)
@@ -414,6 +414,9 @@ Needs from the owner for a hosted demo: Cloudflare R2 buckets (real playback) an
 - [x] "Teach on Yekkola" page (`/teach`, in the sitemap and footer) — #25
 - [~] Legal pages: placeholders with a plain-language summary, `noindex`, footer links — #62; replace with counsel's texts before launch
 - [ ] Lighthouse CI budgets on public pages
+- [x] Modern web look, matching the app (#91): sticky header with search and an account menu, dark footer, home hero with audience quick picks and a CSS illustration, "built for here" features, free-courses band, category tiles, how-it-works and teach call to action; course cards with the teacher's face, course page with a sticky purchase card and "this course includes", catalogue/category header band, professor profile header with stats, split sign-in, teach page, My courses progress cards. Benchmarked on Udemy, Coursera, Skillshare; lattice motif from Congolese textile geometry — #93
+- [ ] Studio and back office in the new look (cards, radius and surface tint already apply through the shared theme)
+- [ ] Replace the built-in wordmark (`BrandMark`) with the real logo once designed (docs/brand.md §4)
 
 ### 2.4 Web app — students — PRD-01, 05, 06, 07
 

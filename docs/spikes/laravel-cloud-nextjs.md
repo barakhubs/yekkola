@@ -27,4 +27,4 @@ If Next.js hosting falls short: deploy `apps/web` and `apps/admin` to Vercel; ev
 
 ## Results
 
-Partial (2026-11-02): Cloud lets each app pick a nested root (`apps/admin`) and builds with the whole repo available, but it requires a lockfile in the app's folder and deploys only that folder. Solved with standalone output + lockfile links — see `docs/runbooks/deploy-laravel-cloud.md`. Still to record: deploy trigger behaviour, SSR/ISR on Cloud, cross-subdomain cookies.
+Partial (2026-11-02): Cloud lets each app pick a nested root (`apps/admin`) and builds with the whole repo available, but it requires a lockfile in the app's folder and deploys only that folder. Solved with standalone output + per-app lockfiles generated from the root one (links at first; Cloud later began checking the lockfile against the app's `package.json`) — see `docs/runbooks/deploy-laravel-cloud.md`. Still to record: deploy trigger behaviour, SSR/ISR on Cloud, cross-subdomain cookies.
