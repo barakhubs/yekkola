@@ -13,7 +13,8 @@
     "test": "turbo run test",
     "format": "prettier --write \"apps/**/*.{ts,tsx,css,json}\" \"packages/**/*.{ts,tsx,css,json}\"",
     "format:check": "prettier --check \"apps/**/*.{ts,tsx,css,json}\" \"packages/**/*.{ts,tsx,css,json}\"",
-    "api-client:generate": "pnpm --filter @yekkola/api-client generate"
+    "api-client:generate": "pnpm --filter @yekkola/api-client generate",
+    "lockfiles": "node scripts/app-lockfiles.mjs"
   },
   "devDependencies": {
     "@yekkola/config": "workspace:*",
