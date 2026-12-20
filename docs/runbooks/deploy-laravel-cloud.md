@@ -30,17 +30,22 @@ support). Each is scoped to its own folder.
 | Setting | `yekkola-admin` | `yekkola-web` |
 | --- | --- | --- |
 | Root directory | `apps/admin` | `apps/web` |
-| Runtime | Node.js 22 or 24 | Node.js 22 or 24 |
+| Runtime | Node.js 22, 24 or 26 | Node.js 22, 24 or 26 |
 | Build command | see below | see below |
 | Start command | `node start.mjs` | `node start.mjs` |
 
 Build command (replace `admin` with `web` for the web app):
 
 ```sh
-cd ../.. && npm install -g pnpm@10.11.0 && pnpm install --frozen-lockfile && pnpm --filter @yekkola/admin build
+cd ../.. && pnpm --filter @yekkola/admin build
 ```
 
-The pnpm version matches `packageManager` in the root `package.json`; update both together.
+**Don't install in the build command.** Cloud runs `pnpm install` at the workspace root on its own before the
+build command, with its own pnpm store. A second `pnpm install` sees modules from a different store and stops at
+an interactive prompt ("The modules directories will be removed and reinstalled from scratch. Proceed?"). The
+prompt has no line ending, so it doesn't show in the log, and the build hangs until it times out. Cloud picks the
+pnpm version from `packageManager` in the app's `package.json` (`pnpm@10.11.0`, the same as the root one): update
+all three together.
 
 ## Environment variables
 
@@ -146,7 +151,8 @@ URLs that answer 404. Use R2 for every environment except your own machine.
 | `php artisan horizon` runs but jobs (sign-in codes, notifications) never run; `queue:work --once` does run them | `APP_ENV` has no entry in `config/horizon.php` → `environments`, so Horizon starts no workers | Add the environment there (production, staging and local are defined) and redeploy. |
 | Logos, avatars or covers return 404 at `https://api.…/storage/…` | Files on the API's local disk (`PUBLIC_DISK=public`): not served, not shared, wiped on deploy | Move to R2 (section "Files and media on Cloudflare R2"), redeploy, re-upload the images. |
 | Deploy fails before the build: "pnpm-lock.yaml is out of sync with package.json: … is missing from the lockfile" | The app folder's lockfile doesn't list the app's dependencies (stale, or a symlink to the root lockfile) | Run `pnpm lockfiles`, commit `apps/*/pnpm-lock.yaml`, redeploy. |
-| Build: `corepack: not found` | Old build command | Use the build command above (pnpm via `npm install -g`). |
+| Build: `corepack: not found` | Old build command | Use the build command above. |
+| Build never finishes; the log stops after `npm notice` / "added 1 package" | The build command runs `pnpm install` again after Cloud's own install and waits at pnpm's hidden "reinstall from scratch?" prompt | Use the build command above (no install step). If one is ever needed, run it with `CI=true` so pnpm doesn't prompt. |
 | Build: page "took more than 60 seconds" | The API wasn't answering while pages were prerendered | Fixed in code: build-time API calls time out after 10 s and the page fills in at its first revalidation. Deploy the API first anyway. |
 | Deploy aborts after "Ready", exit code 143 | Server not reachable by Cloud's probes | Fixed in code: `start.mjs` listens on IPv4 and IPv6. Check the start command is `node start.mjs`. |
 | Pages that load data return 500, log shows `Failed to parse URL from /api/v1/…` | An API URL variable set but empty (`API_INTERNAL_URL=`) | Remove it or set it to the API's URL; empty values are now ignored. |
