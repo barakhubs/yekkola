@@ -22,7 +22,7 @@
     "@yekkola/ui": "workspace:*",
     "hls.js": "^1.7.4",
     "lucide-react": "^1.61.0",
-    "next": "^16.4.2",
+    "next": "^16.5.3",
     "next-intl": "^4.14.9",
     "nuqs": "^2.10.2",
     "react": "^19.3.1",
@@ -39,7 +39,7 @@
     "eslint": "^9.39.5",
     "tailwindcss": "^4.3.3",
     "typescript": "~6.0.3",
-    "vite": "^7.3.0",
+    "vite": "^7.3.8",
     "vitest": "^4.1.0"
   }
 }
