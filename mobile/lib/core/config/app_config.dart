@@ -12,12 +12,12 @@ class AppConfig {
     final name = appFlavor ?? const String.fromEnvironment('FLAVOR', defaultValue: 'staging');
     final flavor = AppFlavor.values.firstWhere((f) => f.name == name, orElse: () => AppFlavor.staging);
     const override = String.fromEnvironment('API_BASE_URL');
-    const webHost = String.fromEnvironment('WEB_HOST', defaultValue: 'yekkola.com');
+    const webHost = String.fromEnvironment('WEB_HOST');
 
     return AppConfig(
       flavor: flavor,
       apiBaseUrl: override.isNotEmpty ? override : _defaultApiBaseUrls[flavor]!,
-      webHost: webHost,
+      webHost: webHost.isNotEmpty ? webHost : _defaultWebHosts[flavor]!,
     );
   }
 
@@ -27,11 +27,13 @@ class AppConfig {
     AppFlavor.production: 'https://api.yekkola.com/api/v1',
   };
 
+  /// Must match `webHost` per flavor in android/app/build.gradle.kts (App Links).
+  static const _defaultWebHosts = {AppFlavor.staging: 'yekkola.com', AppFlavor.production: 'yekkola.com'};
+
   final AppFlavor flavor;
   final String apiBaseUrl;
 
-  /// The website's host: its links (App Links, notification links) open in the app. Must match `webHost` in
-  /// android/app/build.gradle.kts.
+  /// The website's host: its links (App Links, notification links) open in the app.
   final String webHost;
 
   bool get isProduction => flavor == AppFlavor.production;

@@ -27,8 +27,6 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        // Host whose links open in the app (Android App Links; the web app serves /.well-known/assetlinks.json).
-        manifestPlaceholders["webHost"] = "yekkola.com"
     }
 
     buildFeatures {
@@ -43,10 +41,14 @@ android {
             applicationIdSuffix = ".staging"
             versionNameSuffix = "-staging"
             resValue("string", "app_name", "Yekkola Staging")
+            // Website whose links open in the app (Android App Links; keep in step with AppConfig's web hosts).
+            // TODO(TODO.md Phase 3): the staging website's host once it has its own domain.
+            manifestPlaceholders["webHost"] = "yekkola.com"
         }
         create("production") {
             dimension = "env"
             resValue("string", "app_name", "Yekkola")
+            manifestPlaceholders["webHost"] = "yekkola.com"
         }
     }
 

@@ -90,6 +90,8 @@ final routerProvider = Provider<GoRouter>((ref) {
     refreshListenable: refresh,
     // Website links (App Links) first become app locations, then the session decides.
     redirect: (context, state) => webPathRedirect(state.uri.path) ?? authRedirect(refresh.value, state.matchedLocation),
+    // A link to a page the app doesn't have: the landing tab rather than an error page.
+    onException: (_, _, router) => router.go(Routes.explore),
     routes: [
       GoRoute(path: Routes.signIn, builder: (_, _) => const PhoneScreen()),
       GoRoute(path: Routes.signInCode, builder: (_, _) => const CodeScreen()),

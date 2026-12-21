@@ -30,16 +30,17 @@ of its lesson questions). The push opens the lesson's questions.
 1. Play Console → the app → App integrity → copy the SHA-256 fingerprints of the **app signing key** and the
    **upload key** (and of the debug key for staging tests: `keytool -list -v -keystore ~/.android/debug.keystore`).
 2. On the web app (Laravel Cloud → `yekkola-web`), set `ANDROID_APP_FINGERPRINTS` to them, comma-separated, and
-   redeploy. `https://yekkola.com/.well-known/assetlinks.json` then lists both packages.
+   redeploy. `https://yekkola.com/.well-known/assetlinks.json` then trusts the production app
+   (`ANDROID_APP_PACKAGES` adds `com.yekkola.app.staging` for staging tests).
 3. Android verifies the links when the app is installed. Check with
    `adb shell pm get-app-links com.yekkola.app` (state `verified`).
 
-The host is `yekkola.com` (`webHost` in `mobile/android/app/build.gradle.kts`, `WEB_HOST` dart-define). Change
-both if the website moves.
+The host is `yekkola.com` for both flavors (`webHost` per flavor in `mobile/android/app/build.gradle.kts`, and
+`AppConfig`'s web hosts; `WEB_HOST` dart-define overrides the app side). Change both if the website moves.
 
 ## Forced update
 
 Back office → Settings → **Mobile app**: minimum Android and iOS versions (`x.y.z`, `0.0.0` = every version) and
 the store links. Raise a minimum only after the new version is live in the store: older apps then show only the
-update screen (their downloads stay on the phone). Apps check at launch and whenever they come back to the
-foreground, and remember the last answer for offline launches.
+update screen. Apps check at launch and whenever they come back to the foreground; only an online answer turns
+the screen on, so an offline student keeps watching their downloads.

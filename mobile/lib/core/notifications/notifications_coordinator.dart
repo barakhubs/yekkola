@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/auth/domain/auth_state.dart';
@@ -42,15 +43,15 @@ class NotificationsCoordinator {
     if (launch != null) open(launch);
 
     await push.start(
-      onForeground: (title, body, link) => notifications.show(
+      onForeground: (title, body, link, type) => notifications.show(
         id: notificationIdFor('push:$title:$body:${DateTime.now().millisecondsSinceEpoch}'),
         channel: NotificationChannels.updates,
         title: title,
         body: body,
-        target: link == null ? null : 'web:$link',
+        target: link == null ? null : _pushTarget(link, type),
       ),
-      onOpen: (link) {
-        if (link != null) open('web:$link');
+      onOpen: (link, type) {
+        if (link != null) open(_pushTarget(link, type));
       },
     );
     push.tokenRefreshes.listen((token) => unawaited(_upload(token)));
@@ -70,22 +71,41 @@ class NotificationsCoordinator {
     _ref.onDispose(() => _reschedule?.cancel());
   }
 
-  /// A notification target (`app:/route`, `web:/path`) or an App Link (`https://…`).
+  /// A push's link with its notification type (`web:<type>:/path`): the type picks the screen for lesson links.
+  static String _pushTarget(String link, String? type) => 'web:${type ?? ''}:$link';
+
+  /// The tab roots: opened by switching tab, never stacked.
+  static const _tabs = {Routes.explore, Routes.searchTab, Routes.home, Routes.downloads, Routes.account};
+
+  /// A notification target (`app:/route`, `web:<type>:/path`). Signed out, a tap just opens the app.
   void open(String target) {
+    if (_ref.read(authControllerProvider) is! SignedIn) return;
     final String? location;
     if (target.startsWith('app:')) {
       location = target.substring(4).split('#').first;
+    } else if (target.startsWith('web:')) {
+      final rest = target.substring(4);
+      final colon = rest.indexOf(':');
+      final type = colon <= 0 ? null : rest.substring(0, colon);
+      location = appLocationFor(rest.substring(colon + 1), webHost: _ref.read(appConfigProvider).webHost, type: type);
     } else {
-      final link = target.startsWith('web:') ? target.substring(4) : target;
-      location = appLocationFor(link, webHost: _ref.read(appConfigProvider).webHost);
+      location = null;
     }
     if (location == null) return;
-    // After the first frame: the router may not be listening yet when a tap starts the app.
-    scheduleMicrotask(() => _ref.read(routerProvider).push(location!));
+    // After the first frame: the router may not be showing anything yet when a tap starts the app.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final router = _ref.read(routerProvider);
+      _tabs.contains(location) ? router.go(location!) : router.push(location!);
+    });
   }
 
   Future<void> _register(AuthState auth) async {
-    if (auth is! SignedIn || _registeredFor == auth.user.id) return;
+    if (auth is! SignedIn) {
+      // Signing in again (even as the same account) registers the device anew and clears its push token.
+      _registeredFor = null;
+      return;
+    }
+    if (_registeredFor == auth.user.id) return;
     _registeredFor = auth.user.id;
     final push = _ref.read(pushServiceProvider);
     if (!push.isConfigured) {

@@ -24,10 +24,11 @@ class PushService {
   bool get isConfigured => _options != null;
 
   /// Starts FCM. [onForeground]: a push arrived while the app is open (the system shows nothing then).
-  /// [onOpen]: the student tapped a push (app in the background or closed). Both get the push's `link`.
+  /// [onOpen]: the student tapped a push (app in the background or closed). Both get the push's `link` and
+  /// notification `type`.
   Future<bool> start({
-    required void Function(String title, String body, String? link) onForeground,
-    required void Function(String? link) onOpen,
+    required void Function(String title, String body, String? link, String? type) onForeground,
+    required void Function(String? link, String? type) onOpen,
   }) async {
     if (_started || _options == null) return _started;
     try {
@@ -35,11 +36,18 @@ class PushService {
       FirebaseMessaging.onMessage.listen((message) {
         final notification = message.notification;
         if (notification == null) return;
-        onForeground(notification.title ?? '', notification.body ?? '', message.data['link'] as String?);
+        onForeground(
+          notification.title ?? '',
+          notification.body ?? '',
+          message.data['link'] as String?,
+          message.data['type'] as String?,
+        );
       });
-      FirebaseMessaging.onMessageOpenedApp.listen((message) => onOpen(message.data['link'] as String?));
+      FirebaseMessaging.onMessageOpenedApp.listen(
+        (message) => onOpen(message.data['link'] as String?, message.data['type'] as String?),
+      );
       final initial = await FirebaseMessaging.instance.getInitialMessage();
-      if (initial != null) onOpen(initial.data['link'] as String?);
+      if (initial != null) onOpen(initial.data['link'] as String?, initial.data['type'] as String?);
       _started = true;
     } catch (_) {
       // Play services missing or Firebase misconfigured: no push on this phone.
