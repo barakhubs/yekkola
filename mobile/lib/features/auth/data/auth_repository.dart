@@ -112,4 +112,11 @@ class AuthRepository {
   }
 
   Future<void> removeDevice(String id) => ApiException.guard(() => _api.device.meDevicesDestroy(device: id));
+
+  /// This phone's push token (null: no pushes) and app version (PRD-10 FR-04).
+  Future<void> updateCurrentDevice({required String? pushToken}) => ApiException.guard(
+    () => _api.device.meDevicesCurrentUpdate(
+      body: UpdateCurrentDeviceRequest(pushToken: pushToken, appVersion: _device.appVersion),
+    ),
+  );
 }

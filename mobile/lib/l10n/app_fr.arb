@@ -752,5 +752,29 @@
   "certificatePreparing": "Préparation du certificat…",
   "certificateView": "Voir mon certificat",
   "learnCongrats": "Bravo, tu as terminé ce cours !",
-  "learnCongratsBody": "Dis aux autres étudiants ce que tu en as pensé."
+  "learnCongratsBody": "Dis aux autres étudiants ce que tu en as pensé.",
+  "updateRequiredTitle": "Mise à jour nécessaire",
+  "updateRequiredBody": "Cette version de Yekkola n’est plus prise en charge. Mets l’application à jour pour continuer. Tes téléchargements restent sur ton téléphone.",
+  "updateRequiredButton": "Mettre à jour",
+  "updateRequiredNoStore": "Impossible d’ouvrir la boutique. Cherche « Yekkola » dans ta boutique d’applications.",
+  "notificationChannelUpdates": "Activité de ton compte",
+  "notificationChannelDownloads": "Téléchargements",
+  "notificationDownloadDoneTitle": "Téléchargement terminé",
+  "notificationDownloadDoneBody": "« {lesson} » est prête à regarder hors connexion.",
+  "@notificationDownloadDoneBody": {
+    "placeholders": {
+      "lesson": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationDownloadExpiringTitle": "Téléchargement bientôt expiré",
+  "notificationDownloadExpiringBody": "« {lesson} » ne pourra plus être lue hors connexion dans 2 jours. Connecte-toi à Internet pour la garder.",
+  "@notificationDownloadExpiringBody": {
+    "placeholders": {
+      "lesson": {
+        "type": "String"
+      }
+    }
+  }
 }

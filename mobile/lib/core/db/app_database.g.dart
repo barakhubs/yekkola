@@ -17,9 +17,7 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
   @override
@@ -39,9 +37,7 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _dedupeKeyMeta = const VerificationMeta(
-    'dedupeKey',
-  );
+  static const VerificationMeta _dedupeKeyMeta = const VerificationMeta('dedupeKey');
   @override
   late final GeneratedColumn<String> dedupeKey = GeneratedColumn<String>(
     'dedupe_key',
@@ -50,9 +46,7 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _payloadMeta = const VerificationMeta(
-    'payload',
-  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta('payload');
   @override
   late final GeneratedColumn<String> payload = GeneratedColumn<String>(
     'payload',
@@ -61,9 +55,7 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _createdAtMeta = const VerificationMeta(
-    'createdAt',
-  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
   @override
   late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
     'created_at',
@@ -72,9 +64,7 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
-    'updatedAt',
-  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta('updatedAt');
   @override
   late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
     'updated_at',
@@ -83,9 +73,7 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _revisionMeta = const VerificationMeta(
-    'revision',
-  );
+  static const VerificationMeta _revisionMeta = const VerificationMeta('revision');
   @override
   late final GeneratedColumn<int> revision = GeneratedColumn<int>(
     'revision',
@@ -95,9 +83,7 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
-  static const VerificationMeta _attemptsMeta = const VerificationMeta(
-    'attempts',
-  );
+  static const VerificationMeta _attemptsMeta = const VerificationMeta('attempts');
   @override
   late final GeneratedColumn<int> attempts = GeneratedColumn<int>(
     'attempts',
@@ -107,21 +93,16 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
-  static const VerificationMeta _nextAttemptAtMeta = const VerificationMeta(
-    'nextAttemptAt',
-  );
+  static const VerificationMeta _nextAttemptAtMeta = const VerificationMeta('nextAttemptAt');
   @override
-  late final GeneratedColumn<DateTime> nextAttemptAt =
-      GeneratedColumn<DateTime>(
-        'next_attempt_at',
-        aliasedName,
-        false,
-        type: DriftSqlType.dateTime,
-        requiredDuringInsert: true,
-      );
-  static const VerificationMeta _lastErrorMeta = const VerificationMeta(
-    'lastError',
+  late final GeneratedColumn<DateTime> nextAttemptAt = GeneratedColumn<DateTime>(
+    'next_attempt_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
   );
+  static const VerificationMeta _lastErrorMeta = const VerificationMeta('lastError');
   @override
   late final GeneratedColumn<String> lastError = GeneratedColumn<String>(
     'last_error',
@@ -150,91 +131,58 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
   String get actualTableName => $name;
   static const String $name = 'outbox';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<OutboxRow> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<OutboxRow> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('user_id')) {
-      context.handle(
-        _userIdMeta,
-        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
-      );
+      context.handle(_userIdMeta, userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta));
     } else if (isInserting) {
       context.missing(_userIdMeta);
     }
     if (data.containsKey('kind')) {
-      context.handle(
-        _kindMeta,
-        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
-      );
+      context.handle(_kindMeta, kind.isAcceptableOrUnknown(data['kind']!, _kindMeta));
     } else if (isInserting) {
       context.missing(_kindMeta);
     }
     if (data.containsKey('dedupe_key')) {
-      context.handle(
-        _dedupeKeyMeta,
-        dedupeKey.isAcceptableOrUnknown(data['dedupe_key']!, _dedupeKeyMeta),
-      );
+      context.handle(_dedupeKeyMeta, dedupeKey.isAcceptableOrUnknown(data['dedupe_key']!, _dedupeKeyMeta));
     } else if (isInserting) {
       context.missing(_dedupeKeyMeta);
     }
     if (data.containsKey('payload')) {
-      context.handle(
-        _payloadMeta,
-        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
-      );
+      context.handle(_payloadMeta, payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta));
     } else if (isInserting) {
       context.missing(_payloadMeta);
     }
     if (data.containsKey('created_at')) {
-      context.handle(
-        _createdAtMeta,
-        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
-      );
+      context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
     if (data.containsKey('updated_at')) {
-      context.handle(
-        _updatedAtMeta,
-        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
-      );
+      context.handle(_updatedAtMeta, updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
     if (data.containsKey('revision')) {
-      context.handle(
-        _revisionMeta,
-        revision.isAcceptableOrUnknown(data['revision']!, _revisionMeta),
-      );
+      context.handle(_revisionMeta, revision.isAcceptableOrUnknown(data['revision']!, _revisionMeta));
     }
     if (data.containsKey('attempts')) {
-      context.handle(
-        _attemptsMeta,
-        attempts.isAcceptableOrUnknown(data['attempts']!, _attemptsMeta),
-      );
+      context.handle(_attemptsMeta, attempts.isAcceptableOrUnknown(data['attempts']!, _attemptsMeta));
     }
     if (data.containsKey('next_attempt_at')) {
       context.handle(
         _nextAttemptAtMeta,
-        nextAttemptAt.isAcceptableOrUnknown(
-          data['next_attempt_at']!,
-          _nextAttemptAtMeta,
-        ),
+        nextAttemptAt.isAcceptableOrUnknown(data['next_attempt_at']!, _nextAttemptAtMeta),
       );
     } else if (isInserting) {
       context.missing(_nextAttemptAtMeta);
     }
     if (data.containsKey('last_error')) {
-      context.handle(
-        _lastErrorMeta,
-        lastError.isAcceptableOrUnknown(data['last_error']!, _lastErrorMeta),
-      );
+      context.handle(_lastErrorMeta, lastError.isAcceptableOrUnknown(data['last_error']!, _lastErrorMeta));
     }
     return context;
   }
@@ -249,50 +197,20 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
   OutboxRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return OutboxRow(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      userId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}user_id'],
-      )!,
-      kind: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}kind'],
-      )!,
-      dedupeKey: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}dedupe_key'],
-      )!,
-      payload: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}payload'],
-      )!,
-      createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created_at'],
-      )!,
-      updatedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}updated_at'],
-      )!,
-      revision: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}revision'],
-      )!,
-      attempts: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}attempts'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      userId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}user_id'])!,
+      kind: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}kind'])!,
+      dedupeKey: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}dedupe_key'])!,
+      payload: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}payload'])!,
+      createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      updatedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+      revision: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}revision'])!,
+      attempts: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}attempts'])!,
       nextAttemptAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}next_attempt_at'],
       )!,
-      lastError: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}last_error'],
-      ),
+      lastError: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}last_error']),
     );
   }
 
@@ -370,16 +288,11 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
       revision: Value(revision),
       attempts: Value(attempts),
       nextAttemptAt: Value(nextAttemptAt),
-      lastError: lastError == null && nullToAbsent
-          ? const Value.absent()
-          : Value(lastError),
+      lastError: lastError == null && nullToAbsent ? const Value.absent() : Value(lastError),
     );
   }
 
-  factory OutboxRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory OutboxRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return OutboxRow(
       id: serializer.fromJson<int>(json['id']),
@@ -449,9 +362,7 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       revision: data.revision.present ? data.revision.value : this.revision,
       attempts: data.attempts.present ? data.attempts.value : this.attempts,
-      nextAttemptAt: data.nextAttemptAt.present
-          ? data.nextAttemptAt.value
-          : this.nextAttemptAt,
+      nextAttemptAt: data.nextAttemptAt.present ? data.nextAttemptAt.value : this.nextAttemptAt,
       lastError: data.lastError.present ? data.lastError.value : this.lastError,
     );
   }
@@ -663,8 +574,7 @@ class OutboxCompanion extends UpdateCompanion<OutboxRow> {
   }
 }
 
-class $LessonProgressTable extends LessonProgress
-    with TableInfo<$LessonProgressTable, LessonProgressRow> {
+class $LessonProgressTable extends LessonProgress with TableInfo<$LessonProgressTable, LessonProgressRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -678,9 +588,7 @@ class $LessonProgressTable extends LessonProgress
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _lessonUidMeta = const VerificationMeta(
-    'lessonUid',
-  );
+  static const VerificationMeta _lessonUidMeta = const VerificationMeta('lessonUid');
   @override
   late final GeneratedColumn<String> lessonUid = GeneratedColumn<String>(
     'lesson_uid',
@@ -689,9 +597,7 @@ class $LessonProgressTable extends LessonProgress
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _positionSecondsMeta = const VerificationMeta(
-    'positionSeconds',
-  );
+  static const VerificationMeta _positionSecondsMeta = const VerificationMeta('positionSeconds');
   @override
   late final GeneratedColumn<int> positionSeconds = GeneratedColumn<int>(
     'position_seconds',
@@ -701,9 +607,7 @@ class $LessonProgressTable extends LessonProgress
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
-  static const VerificationMeta _completedMeta = const VerificationMeta(
-    'completed',
-  );
+  static const VerificationMeta _completedMeta = const VerificationMeta('completed');
   @override
   late final GeneratedColumn<bool> completed = GeneratedColumn<bool>(
     'completed',
@@ -711,14 +615,10 @@ class $LessonProgressTable extends LessonProgress
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("completed" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("completed" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
-  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
-    'updatedAt',
-  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta('updatedAt');
   @override
   late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
     'updated_at',
@@ -728,61 +628,37 @@ class $LessonProgressTable extends LessonProgress
     requiredDuringInsert: true,
   );
   @override
-  List<GeneratedColumn> get $columns => [
-    userId,
-    lessonUid,
-    positionSeconds,
-    completed,
-    updatedAt,
-  ];
+  List<GeneratedColumn> get $columns => [userId, lessonUid, positionSeconds, completed, updatedAt];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'lesson_progress';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<LessonProgressRow> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<LessonProgressRow> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('user_id')) {
-      context.handle(
-        _userIdMeta,
-        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
-      );
+      context.handle(_userIdMeta, userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta));
     } else if (isInserting) {
       context.missing(_userIdMeta);
     }
     if (data.containsKey('lesson_uid')) {
-      context.handle(
-        _lessonUidMeta,
-        lessonUid.isAcceptableOrUnknown(data['lesson_uid']!, _lessonUidMeta),
-      );
+      context.handle(_lessonUidMeta, lessonUid.isAcceptableOrUnknown(data['lesson_uid']!, _lessonUidMeta));
     } else if (isInserting) {
       context.missing(_lessonUidMeta);
     }
     if (data.containsKey('position_seconds')) {
       context.handle(
         _positionSecondsMeta,
-        positionSeconds.isAcceptableOrUnknown(
-          data['position_seconds']!,
-          _positionSecondsMeta,
-        ),
+        positionSeconds.isAcceptableOrUnknown(data['position_seconds']!, _positionSecondsMeta),
       );
     }
     if (data.containsKey('completed')) {
-      context.handle(
-        _completedMeta,
-        completed.isAcceptableOrUnknown(data['completed']!, _completedMeta),
-      );
+      context.handle(_completedMeta, completed.isAcceptableOrUnknown(data['completed']!, _completedMeta));
     }
     if (data.containsKey('updated_at')) {
-      context.handle(
-        _updatedAtMeta,
-        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
-      );
+      context.handle(_updatedAtMeta, updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
@@ -795,26 +671,11 @@ class $LessonProgressTable extends LessonProgress
   LessonProgressRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return LessonProgressRow(
-      userId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}user_id'],
-      )!,
-      lessonUid: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}lesson_uid'],
-      )!,
-      positionSeconds: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}position_seconds'],
-      )!,
-      completed: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}completed'],
-      )!,
-      updatedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}updated_at'],
-      )!,
+      userId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}user_id'])!,
+      lessonUid: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}lesson_uid'])!,
+      positionSeconds: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}position_seconds'])!,
+      completed: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}completed'])!,
+      updatedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
     );
   }
 
@@ -824,8 +685,7 @@ class $LessonProgressTable extends LessonProgress
   }
 }
 
-class LessonProgressRow extends DataClass
-    implements Insertable<LessonProgressRow> {
+class LessonProgressRow extends DataClass implements Insertable<LessonProgressRow> {
   final String userId;
   final String lessonUid;
   final int positionSeconds;
@@ -859,10 +719,7 @@ class LessonProgressRow extends DataClass
     );
   }
 
-  factory LessonProgressRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory LessonProgressRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return LessonProgressRow(
       userId: serializer.fromJson<String>(json['userId']),
@@ -901,9 +758,7 @@ class LessonProgressRow extends DataClass
     return LessonProgressRow(
       userId: data.userId.present ? data.userId.value : this.userId,
       lessonUid: data.lessonUid.present ? data.lessonUid.value : this.lessonUid,
-      positionSeconds: data.positionSeconds.present
-          ? data.positionSeconds.value
-          : this.positionSeconds,
+      positionSeconds: data.positionSeconds.present ? data.positionSeconds.value : this.positionSeconds,
       completed: data.completed.present ? data.completed.value : this.completed,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -922,8 +777,7 @@ class LessonProgressRow extends DataClass
   }
 
   @override
-  int get hashCode =>
-      Object.hash(userId, lessonUid, positionSeconds, completed, updatedAt);
+  int get hashCode => Object.hash(userId, lessonUid, positionSeconds, completed, updatedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1034,8 +888,7 @@ class LessonProgressCompanion extends UpdateCompanion<LessonProgressRow> {
   }
 }
 
-class $SyncStateTable extends SyncState
-    with TableInfo<$SyncStateTable, SyncStateRow> {
+class $SyncStateTable extends SyncState with TableInfo<$SyncStateTable, SyncStateRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -1066,25 +919,16 @@ class $SyncStateTable extends SyncState
   String get actualTableName => $name;
   static const String $name = 'sync_state';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<SyncStateRow> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<SyncStateRow> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('key')) {
-      context.handle(
-        _keyMeta,
-        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
-      );
+      context.handle(_keyMeta, key.isAcceptableOrUnknown(data['key']!, _keyMeta));
     } else if (isInserting) {
       context.missing(_keyMeta);
     }
     if (data.containsKey('value')) {
-      context.handle(
-        _valueMeta,
-        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
-      );
+      context.handle(_valueMeta, value.isAcceptableOrUnknown(data['value']!, _valueMeta));
     } else if (isInserting) {
       context.missing(_valueMeta);
     }
@@ -1097,14 +941,8 @@ class $SyncStateTable extends SyncState
   SyncStateRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return SyncStateRow(
-      key: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}key'],
-      )!,
-      value: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}value'],
-      )!,
+      key: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}key'])!,
+      value: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}value'])!,
     );
   }
 
@@ -1130,10 +968,7 @@ class SyncStateRow extends DataClass implements Insertable<SyncStateRow> {
     return SyncStateCompanion(key: Value(key), value: Value(value));
   }
 
-  factory SyncStateRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory SyncStateRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return SyncStateRow(
       key: serializer.fromJson<String>(json['key']),
@@ -1143,14 +978,10 @@ class SyncStateRow extends DataClass implements Insertable<SyncStateRow> {
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{
-      'key': serializer.toJson<String>(key),
-      'value': serializer.toJson<String>(value),
-    };
+    return <String, dynamic>{'key': serializer.toJson<String>(key), 'value': serializer.toJson<String>(value)};
   }
 
-  SyncStateRow copyWith({String? key, String? value}) =>
-      SyncStateRow(key: key ?? this.key, value: value ?? this.value);
+  SyncStateRow copyWith({String? key, String? value}) => SyncStateRow(key: key ?? this.key, value: value ?? this.value);
   SyncStateRow copyWithCompanion(SyncStateCompanion data) {
     return SyncStateRow(
       key: data.key.present ? data.key.value : this.key,
@@ -1171,10 +1002,7 @@ class SyncStateRow extends DataClass implements Insertable<SyncStateRow> {
   int get hashCode => Object.hash(key, value);
   @override
   bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is SyncStateRow &&
-          other.key == this.key &&
-          other.value == this.value);
+      identical(this, other) || (other is SyncStateRow && other.key == this.key && other.value == this.value);
 }
 
 class SyncStateCompanion extends UpdateCompanion<SyncStateRow> {
@@ -1186,17 +1014,10 @@ class SyncStateCompanion extends UpdateCompanion<SyncStateRow> {
     this.value = const Value.absent(),
     this.rowid = const Value.absent(),
   });
-  SyncStateCompanion.insert({
-    required String key,
-    required String value,
-    this.rowid = const Value.absent(),
-  }) : key = Value(key),
-       value = Value(value);
-  static Insertable<SyncStateRow> custom({
-    Expression<String>? key,
-    Expression<String>? value,
-    Expression<int>? rowid,
-  }) {
+  SyncStateCompanion.insert({required String key, required String value, this.rowid = const Value.absent()})
+    : key = Value(key),
+      value = Value(value);
+  static Insertable<SyncStateRow> custom({Expression<String>? key, Expression<String>? value, Expression<int>? rowid}) {
     return RawValuesInsertable({
       if (key != null) 'key': key,
       if (value != null) 'value': value,
@@ -1204,16 +1025,8 @@ class SyncStateCompanion extends UpdateCompanion<SyncStateRow> {
     });
   }
 
-  SyncStateCompanion copyWith({
-    Value<String>? key,
-    Value<String>? value,
-    Value<int>? rowid,
-  }) {
-    return SyncStateCompanion(
-      key: key ?? this.key,
-      value: value ?? this.value,
-      rowid: rowid ?? this.rowid,
-    );
+  SyncStateCompanion copyWith({Value<String>? key, Value<String>? value, Value<int>? rowid}) {
+    return SyncStateCompanion(key: key ?? this.key, value: value ?? this.value, rowid: rowid ?? this.rowid);
   }
 
   @override
@@ -1242,8 +1055,7 @@ class SyncStateCompanion extends UpdateCompanion<SyncStateRow> {
   }
 }
 
-class $CachedResponsesTable extends CachedResponses
-    with TableInfo<$CachedResponsesTable, CachedResponseRow> {
+class $CachedResponsesTable extends CachedResponses with TableInfo<$CachedResponsesTable, CachedResponseRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -1266,9 +1078,7 @@ class $CachedResponsesTable extends CachedResponses
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _fetchedAtMeta = const VerificationMeta(
-    'fetchedAt',
-  );
+  static const VerificationMeta _fetchedAtMeta = const VerificationMeta('fetchedAt');
   @override
   late final GeneratedColumn<DateTime> fetchedAt = GeneratedColumn<DateTime>(
     'fetched_at',
@@ -1294,41 +1104,26 @@ class $CachedResponsesTable extends CachedResponses
   String get actualTableName => $name;
   static const String $name = 'cached_responses';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<CachedResponseRow> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<CachedResponseRow> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('key')) {
-      context.handle(
-        _keyMeta,
-        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
-      );
+      context.handle(_keyMeta, key.isAcceptableOrUnknown(data['key']!, _keyMeta));
     } else if (isInserting) {
       context.missing(_keyMeta);
     }
     if (data.containsKey('body')) {
-      context.handle(
-        _bodyMeta,
-        body.isAcceptableOrUnknown(data['body']!, _bodyMeta),
-      );
+      context.handle(_bodyMeta, body.isAcceptableOrUnknown(data['body']!, _bodyMeta));
     } else if (isInserting) {
       context.missing(_bodyMeta);
     }
     if (data.containsKey('fetched_at')) {
-      context.handle(
-        _fetchedAtMeta,
-        fetchedAt.isAcceptableOrUnknown(data['fetched_at']!, _fetchedAtMeta),
-      );
+      context.handle(_fetchedAtMeta, fetchedAt.isAcceptableOrUnknown(data['fetched_at']!, _fetchedAtMeta));
     } else if (isInserting) {
       context.missing(_fetchedAtMeta);
     }
     if (data.containsKey('used_at')) {
-      context.handle(
-        _usedAtMeta,
-        usedAt.isAcceptableOrUnknown(data['used_at']!, _usedAtMeta),
-      );
+      context.handle(_usedAtMeta, usedAt.isAcceptableOrUnknown(data['used_at']!, _usedAtMeta));
     } else if (isInserting) {
       context.missing(_usedAtMeta);
     }
@@ -1341,22 +1136,10 @@ class $CachedResponsesTable extends CachedResponses
   CachedResponseRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return CachedResponseRow(
-      key: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}key'],
-      )!,
-      body: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}body'],
-      )!,
-      fetchedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}fetched_at'],
-      )!,
-      usedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}used_at'],
-      )!,
+      key: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}key'])!,
+      body: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}body'])!,
+      fetchedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}fetched_at'])!,
+      usedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}used_at'])!,
     );
   }
 
@@ -1366,8 +1149,7 @@ class $CachedResponsesTable extends CachedResponses
   }
 }
 
-class CachedResponseRow extends DataClass
-    implements Insertable<CachedResponseRow> {
+class CachedResponseRow extends DataClass implements Insertable<CachedResponseRow> {
   /// What was asked, e.g. `course:algebre-pour-l-exetat` or `courses?q=maths&page=1`.
   final String key;
 
@@ -1377,12 +1159,7 @@ class CachedResponseRow extends DataClass
 
   /// Last time a screen read it: what nobody reads goes first when pruning.
   final DateTime usedAt;
-  const CachedResponseRow({
-    required this.key,
-    required this.body,
-    required this.fetchedAt,
-    required this.usedAt,
-  });
+  const CachedResponseRow({required this.key, required this.body, required this.fetchedAt, required this.usedAt});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -1402,10 +1179,7 @@ class CachedResponseRow extends DataClass
     );
   }
 
-  factory CachedResponseRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory CachedResponseRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return CachedResponseRow(
       key: serializer.fromJson<String>(json['key']),
@@ -1425,12 +1199,7 @@ class CachedResponseRow extends DataClass
     };
   }
 
-  CachedResponseRow copyWith({
-    String? key,
-    String? body,
-    DateTime? fetchedAt,
-    DateTime? usedAt,
-  }) => CachedResponseRow(
+  CachedResponseRow copyWith({String? key, String? body, DateTime? fetchedAt, DateTime? usedAt}) => CachedResponseRow(
     key: key ?? this.key,
     body: body ?? this.body,
     fetchedAt: fetchedAt ?? this.fetchedAt,
@@ -1563,22 +1332,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $OutboxTable outbox = $OutboxTable(this);
   late final $LessonProgressTable lessonProgress = $LessonProgressTable(this);
   late final $SyncStateTable syncState = $SyncStateTable(this);
-  late final $CachedResponsesTable cachedResponses = $CachedResponsesTable(
-    this,
-  );
+  late final $CachedResponsesTable cachedResponses = $CachedResponsesTable(this);
   @override
-  Iterable<TableInfo<Table, Object?>> get allTables =>
-      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  Iterable<TableInfo<Table, Object?>> get allTables => allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [
-    outbox,
-    lessonProgress,
-    syncState,
-    cachedResponses,
-  ];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [outbox, lessonProgress, syncState, cachedResponses];
   @override
-  DriftDatabaseOptions get options =>
-      const DriftDatabaseOptions(storeDateTimeAsText: true);
+  DriftDatabaseOptions get options => const DriftDatabaseOptions(storeDateTimeAsText: true);
 }
 
 typedef $$OutboxTableCreateCompanionBuilder = OutboxCompanion Function({
@@ -1608,8 +1368,7 @@ typedef $$OutboxTableUpdateCompanionBuilder = OutboxCompanion Function({
   Value<String?> lastError,
 });
 
-class $$OutboxTableFilterComposer
-    extends Composer<_$AppDatabase, $OutboxTable> {
+class $$OutboxTableFilterComposer extends Composer<_$AppDatabase, $OutboxTable> {
   $$OutboxTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -1617,64 +1376,39 @@ class $$OutboxTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get userId => $composableBuilder(
-    column: $table.userId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get kind => $composableBuilder(
-    column: $table.kind,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get kind => $composableBuilder(column: $table.kind, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get dedupeKey => $composableBuilder(
-    column: $table.dedupeKey,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get dedupeKey =>
+      $composableBuilder(column: $table.dedupeKey, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get payload => $composableBuilder(
-    column: $table.payload,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
-    column: $table.updatedAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get revision => $composableBuilder(
-    column: $table.revision,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get revision =>
+      $composableBuilder(column: $table.revision, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get attempts => $composableBuilder(
-    column: $table.attempts,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get attempts =>
+      $composableBuilder(column: $table.attempts, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get nextAttemptAt => $composableBuilder(
-    column: $table.nextAttemptAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get nextAttemptAt =>
+      $composableBuilder(column: $table.nextAttemptAt, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get lastError => $composableBuilder(
-    column: $table.lastError,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get lastError =>
+      $composableBuilder(column: $table.lastError, builder: (column) => ColumnFilters(column));
 }
 
-class $$OutboxTableOrderingComposer
-    extends Composer<_$AppDatabase, $OutboxTable> {
+class $$OutboxTableOrderingComposer extends Composer<_$AppDatabase, $OutboxTable> {
   $$OutboxTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -1682,64 +1416,40 @@ class $$OutboxTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get userId => $composableBuilder(
-    column: $table.userId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get kind => $composableBuilder(
-    column: $table.kind,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get dedupeKey => $composableBuilder(
-    column: $table.dedupeKey,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get dedupeKey =>
+      $composableBuilder(column: $table.dedupeKey, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get payload => $composableBuilder(
-    column: $table.payload,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
-    column: $table.updatedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get revision => $composableBuilder(
-    column: $table.revision,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get revision =>
+      $composableBuilder(column: $table.revision, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get attempts => $composableBuilder(
-    column: $table.attempts,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get attempts =>
+      $composableBuilder(column: $table.attempts, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get nextAttemptAt => $composableBuilder(
-    column: $table.nextAttemptAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get nextAttemptAt =>
+      $composableBuilder(column: $table.nextAttemptAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get lastError => $composableBuilder(
-    column: $table.lastError,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get lastError =>
+      $composableBuilder(column: $table.lastError, builder: (column) => ColumnOrderings(column));
 }
 
-class $$OutboxTableAnnotationComposer
-    extends Composer<_$AppDatabase, $OutboxTable> {
+class $$OutboxTableAnnotationComposer extends Composer<_$AppDatabase, $OutboxTable> {
   $$OutboxTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -1747,40 +1457,28 @@ class $$OutboxTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get userId =>
-      $composableBuilder(column: $table.userId, builder: (column) => column);
+  GeneratedColumn<String> get userId => $composableBuilder(column: $table.userId, builder: (column) => column);
 
-  GeneratedColumn<String> get kind =>
-      $composableBuilder(column: $table.kind, builder: (column) => column);
+  GeneratedColumn<String> get kind => $composableBuilder(column: $table.kind, builder: (column) => column);
 
-  GeneratedColumn<String> get dedupeKey =>
-      $composableBuilder(column: $table.dedupeKey, builder: (column) => column);
+  GeneratedColumn<String> get dedupeKey => $composableBuilder(column: $table.dedupeKey, builder: (column) => column);
 
-  GeneratedColumn<String> get payload =>
-      $composableBuilder(column: $table.payload, builder: (column) => column);
+  GeneratedColumn<String> get payload => $composableBuilder(column: $table.payload, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get updatedAt =>
-      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 
-  GeneratedColumn<int> get revision =>
-      $composableBuilder(column: $table.revision, builder: (column) => column);
+  GeneratedColumn<int> get revision => $composableBuilder(column: $table.revision, builder: (column) => column);
 
-  GeneratedColumn<int> get attempts =>
-      $composableBuilder(column: $table.attempts, builder: (column) => column);
+  GeneratedColumn<int> get attempts => $composableBuilder(column: $table.attempts, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get nextAttemptAt => $composableBuilder(
-    column: $table.nextAttemptAt,
-    builder: (column) => column,
-  );
+  GeneratedColumn<DateTime> get nextAttemptAt =>
+      $composableBuilder(column: $table.nextAttemptAt, builder: (column) => column);
 
-  GeneratedColumn<String> get lastError =>
-      $composableBuilder(column: $table.lastError, builder: (column) => column);
+  GeneratedColumn<String> get lastError => $composableBuilder(column: $table.lastError, builder: (column) => column);
 }
 
 class $$OutboxTableTableManager
@@ -1803,12 +1501,9 @@ class $$OutboxTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$OutboxTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$OutboxTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$OutboxTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$OutboxTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$OutboxTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$OutboxTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -1865,11 +1560,7 @@ class $$OutboxTableTableManager
               .map(
                 (e) => (
                   e.readTable<$OutboxTable, OutboxRow>(table),
-                  BaseReferences<_$AppDatabase, $OutboxTable, OutboxRow>(
-                    db,
-                    table,
-                    e,
-                  ),
+                  BaseReferences<_$AppDatabase, $OutboxTable, OutboxRow>(db, table, e),
                 ),
               )
               .toList(),
@@ -1892,27 +1583,24 @@ typedef $$OutboxTableProcessedTableManager =
       OutboxRow,
       PrefetchHooks Function()
     >;
-typedef $$LessonProgressTableCreateCompanionBuilder =
-    LessonProgressCompanion Function({
-      required String userId,
-      required String lessonUid,
-      Value<int> positionSeconds,
-      Value<bool> completed,
-      required DateTime updatedAt,
-      Value<int> rowid,
-    });
-typedef $$LessonProgressTableUpdateCompanionBuilder =
-    LessonProgressCompanion Function({
-      Value<String> userId,
-      Value<String> lessonUid,
-      Value<int> positionSeconds,
-      Value<bool> completed,
-      Value<DateTime> updatedAt,
-      Value<int> rowid,
-    });
+typedef $$LessonProgressTableCreateCompanionBuilder = LessonProgressCompanion Function({
+  required String userId,
+  required String lessonUid,
+  Value<int> positionSeconds,
+  Value<bool> completed,
+  required DateTime updatedAt,
+  Value<int> rowid,
+});
+typedef $$LessonProgressTableUpdateCompanionBuilder = LessonProgressCompanion Function({
+  Value<String> userId,
+  Value<String> lessonUid,
+  Value<int> positionSeconds,
+  Value<bool> completed,
+  Value<DateTime> updatedAt,
+  Value<int> rowid,
+});
 
-class $$LessonProgressTableFilterComposer
-    extends Composer<_$AppDatabase, $LessonProgressTable> {
+class $$LessonProgressTableFilterComposer extends Composer<_$AppDatabase, $LessonProgressTable> {
   $$LessonProgressTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -1920,34 +1608,23 @@ class $$LessonProgressTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get userId => $composableBuilder(
-    column: $table.userId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get lessonUid => $composableBuilder(
-    column: $table.lessonUid,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get lessonUid =>
+      $composableBuilder(column: $table.lessonUid, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get positionSeconds => $composableBuilder(
-    column: $table.positionSeconds,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get positionSeconds =>
+      $composableBuilder(column: $table.positionSeconds, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get completed => $composableBuilder(
-    column: $table.completed,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get completed =>
+      $composableBuilder(column: $table.completed, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
-    column: $table.updatedAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnFilters(column));
 }
 
-class $$LessonProgressTableOrderingComposer
-    extends Composer<_$AppDatabase, $LessonProgressTable> {
+class $$LessonProgressTableOrderingComposer extends Composer<_$AppDatabase, $LessonProgressTable> {
   $$LessonProgressTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -1955,34 +1632,23 @@ class $$LessonProgressTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get userId => $composableBuilder(
-    column: $table.userId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get lessonUid => $composableBuilder(
-    column: $table.lessonUid,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get lessonUid =>
+      $composableBuilder(column: $table.lessonUid, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get positionSeconds => $composableBuilder(
-    column: $table.positionSeconds,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get positionSeconds =>
+      $composableBuilder(column: $table.positionSeconds, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get completed => $composableBuilder(
-    column: $table.completed,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get completed =>
+      $composableBuilder(column: $table.completed, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
-    column: $table.updatedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
 }
 
-class $$LessonProgressTableAnnotationComposer
-    extends Composer<_$AppDatabase, $LessonProgressTable> {
+class $$LessonProgressTableAnnotationComposer extends Composer<_$AppDatabase, $LessonProgressTable> {
   $$LessonProgressTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -1990,22 +1656,16 @@ class $$LessonProgressTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get userId =>
-      $composableBuilder(column: $table.userId, builder: (column) => column);
+  GeneratedColumn<String> get userId => $composableBuilder(column: $table.userId, builder: (column) => column);
 
-  GeneratedColumn<String> get lessonUid =>
-      $composableBuilder(column: $table.lessonUid, builder: (column) => column);
+  GeneratedColumn<String> get lessonUid => $composableBuilder(column: $table.lessonUid, builder: (column) => column);
 
-  GeneratedColumn<int> get positionSeconds => $composableBuilder(
-    column: $table.positionSeconds,
-    builder: (column) => column,
-  );
+  GeneratedColumn<int> get positionSeconds =>
+      $composableBuilder(column: $table.positionSeconds, builder: (column) => column);
 
-  GeneratedColumn<bool> get completed =>
-      $composableBuilder(column: $table.completed, builder: (column) => column);
+  GeneratedColumn<bool> get completed => $composableBuilder(column: $table.completed, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get updatedAt =>
-      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 }
 
 class $$LessonProgressTableTableManager
@@ -2019,30 +1679,18 @@ class $$LessonProgressTableTableManager
           $$LessonProgressTableAnnotationComposer,
           $$LessonProgressTableCreateCompanionBuilder,
           $$LessonProgressTableUpdateCompanionBuilder,
-          (
-            LessonProgressRow,
-            BaseReferences<
-              _$AppDatabase,
-              $LessonProgressTable,
-              LessonProgressRow
-            >,
-          ),
+          (LessonProgressRow, BaseReferences<_$AppDatabase, $LessonProgressTable, LessonProgressRow>),
           LessonProgressRow,
           PrefetchHooks Function()
         > {
-  $$LessonProgressTableTableManager(
-    _$AppDatabase db,
-    $LessonProgressTable table,
-  ) : super(
+  $$LessonProgressTableTableManager(_$AppDatabase db, $LessonProgressTable table)
+    : super(
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$LessonProgressTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$LessonProgressTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$LessonProgressTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$LessonProgressTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$LessonProgressTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$LessonProgressTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> userId = const Value.absent(),
@@ -2079,11 +1727,7 @@ class $$LessonProgressTableTableManager
               .map(
                 (e) => (
                   e.readTable<$LessonProgressTable, LessonProgressRow>(table),
-                  BaseReferences<
-                    _$AppDatabase,
-                    $LessonProgressTable,
-                    LessonProgressRow
-                  >(db, table, e),
+                  BaseReferences<_$AppDatabase, $LessonProgressTable, LessonProgressRow>(db, table, e),
                 ),
               )
               .toList(),
@@ -2102,10 +1746,7 @@ typedef $$LessonProgressTableProcessedTableManager =
       $$LessonProgressTableAnnotationComposer,
       $$LessonProgressTableCreateCompanionBuilder,
       $$LessonProgressTableUpdateCompanionBuilder,
-      (
-        LessonProgressRow,
-        BaseReferences<_$AppDatabase, $LessonProgressTable, LessonProgressRow>,
-      ),
+      (LessonProgressRow, BaseReferences<_$AppDatabase, $LessonProgressTable, LessonProgressRow>),
       LessonProgressRow,
       PrefetchHooks Function()
     >;
@@ -2120,8 +1761,7 @@ typedef $$SyncStateTableUpdateCompanionBuilder = SyncStateCompanion Function({
   Value<int> rowid,
 });
 
-class $$SyncStateTableFilterComposer
-    extends Composer<_$AppDatabase, $SyncStateTable> {
+class $$SyncStateTableFilterComposer extends Composer<_$AppDatabase, $SyncStateTable> {
   $$SyncStateTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -2129,19 +1769,13 @@ class $$SyncStateTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get key => $composableBuilder(
-    column: $table.key,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get key => $composableBuilder(column: $table.key, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get value => $composableBuilder(
-    column: $table.value,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => ColumnFilters(column));
 }
 
-class $$SyncStateTableOrderingComposer
-    extends Composer<_$AppDatabase, $SyncStateTable> {
+class $$SyncStateTableOrderingComposer extends Composer<_$AppDatabase, $SyncStateTable> {
   $$SyncStateTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -2149,19 +1783,14 @@ class $$SyncStateTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get key => $composableBuilder(
-    column: $table.key,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get value => $composableBuilder(
-    column: $table.value,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => ColumnOrderings(column));
 }
 
-class $$SyncStateTableAnnotationComposer
-    extends Composer<_$AppDatabase, $SyncStateTable> {
+class $$SyncStateTableAnnotationComposer extends Composer<_$AppDatabase, $SyncStateTable> {
   $$SyncStateTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -2169,11 +1798,9 @@ class $$SyncStateTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get key =>
-      $composableBuilder(column: $table.key, builder: (column) => column);
+  GeneratedColumn<String> get key => $composableBuilder(column: $table.key, builder: (column) => column);
 
-  GeneratedColumn<String> get value =>
-      $composableBuilder(column: $table.value, builder: (column) => column);
+  GeneratedColumn<String> get value => $composableBuilder(column: $table.value, builder: (column) => column);
 }
 
 class $$SyncStateTableTableManager
@@ -2187,10 +1814,7 @@ class $$SyncStateTableTableManager
           $$SyncStateTableAnnotationComposer,
           $$SyncStateTableCreateCompanionBuilder,
           $$SyncStateTableUpdateCompanionBuilder,
-          (
-            SyncStateRow,
-            BaseReferences<_$AppDatabase, $SyncStateTable, SyncStateRow>,
-          ),
+          (SyncStateRow, BaseReferences<_$AppDatabase, $SyncStateTable, SyncStateRow>),
           SyncStateRow,
           PrefetchHooks Function()
         > {
@@ -2199,12 +1823,9 @@ class $$SyncStateTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$SyncStateTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$SyncStateTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$SyncStateTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$SyncStateTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$SyncStateTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$SyncStateTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback: ({
             Value<String> key = const Value.absent(),
             Value<String> value = const Value.absent(),
@@ -2219,11 +1840,7 @@ class $$SyncStateTableTableManager
               .map(
                 (e) => (
                   e.readTable<$SyncStateTable, SyncStateRow>(table),
-                  BaseReferences<_$AppDatabase, $SyncStateTable, SyncStateRow>(
-                    db,
-                    table,
-                    e,
-                  ),
+                  BaseReferences<_$AppDatabase, $SyncStateTable, SyncStateRow>(db, table, e),
                 ),
               )
               .toList(),
@@ -2242,32 +1859,26 @@ typedef $$SyncStateTableProcessedTableManager =
       $$SyncStateTableAnnotationComposer,
       $$SyncStateTableCreateCompanionBuilder,
       $$SyncStateTableUpdateCompanionBuilder,
-      (
-        SyncStateRow,
-        BaseReferences<_$AppDatabase, $SyncStateTable, SyncStateRow>,
-      ),
+      (SyncStateRow, BaseReferences<_$AppDatabase, $SyncStateTable, SyncStateRow>),
       SyncStateRow,
       PrefetchHooks Function()
     >;
-typedef $$CachedResponsesTableCreateCompanionBuilder =
-    CachedResponsesCompanion Function({
-      required String key,
-      required String body,
-      required DateTime fetchedAt,
-      required DateTime usedAt,
-      Value<int> rowid,
-    });
-typedef $$CachedResponsesTableUpdateCompanionBuilder =
-    CachedResponsesCompanion Function({
-      Value<String> key,
-      Value<String> body,
-      Value<DateTime> fetchedAt,
-      Value<DateTime> usedAt,
-      Value<int> rowid,
-    });
+typedef $$CachedResponsesTableCreateCompanionBuilder = CachedResponsesCompanion Function({
+  required String key,
+  required String body,
+  required DateTime fetchedAt,
+  required DateTime usedAt,
+  Value<int> rowid,
+});
+typedef $$CachedResponsesTableUpdateCompanionBuilder = CachedResponsesCompanion Function({
+  Value<String> key,
+  Value<String> body,
+  Value<DateTime> fetchedAt,
+  Value<DateTime> usedAt,
+  Value<int> rowid,
+});
 
-class $$CachedResponsesTableFilterComposer
-    extends Composer<_$AppDatabase, $CachedResponsesTable> {
+class $$CachedResponsesTableFilterComposer extends Composer<_$AppDatabase, $CachedResponsesTable> {
   $$CachedResponsesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -2275,29 +1886,18 @@ class $$CachedResponsesTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get key => $composableBuilder(
-    column: $table.key,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get key => $composableBuilder(column: $table.key, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get body => $composableBuilder(
-    column: $table.body,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get body => $composableBuilder(column: $table.body, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get fetchedAt => $composableBuilder(
-    column: $table.fetchedAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get fetchedAt =>
+      $composableBuilder(column: $table.fetchedAt, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get usedAt => $composableBuilder(
-    column: $table.usedAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get usedAt =>
+      $composableBuilder(column: $table.usedAt, builder: (column) => ColumnFilters(column));
 }
 
-class $$CachedResponsesTableOrderingComposer
-    extends Composer<_$AppDatabase, $CachedResponsesTable> {
+class $$CachedResponsesTableOrderingComposer extends Composer<_$AppDatabase, $CachedResponsesTable> {
   $$CachedResponsesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -2305,29 +1905,20 @@ class $$CachedResponsesTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get key => $composableBuilder(
-    column: $table.key,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get body => $composableBuilder(
-    column: $table.body,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get body =>
+      $composableBuilder(column: $table.body, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get fetchedAt => $composableBuilder(
-    column: $table.fetchedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get fetchedAt =>
+      $composableBuilder(column: $table.fetchedAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get usedAt => $composableBuilder(
-    column: $table.usedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get usedAt =>
+      $composableBuilder(column: $table.usedAt, builder: (column) => ColumnOrderings(column));
 }
 
-class $$CachedResponsesTableAnnotationComposer
-    extends Composer<_$AppDatabase, $CachedResponsesTable> {
+class $$CachedResponsesTableAnnotationComposer extends Composer<_$AppDatabase, $CachedResponsesTable> {
   $$CachedResponsesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -2335,17 +1926,13 @@ class $$CachedResponsesTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get key =>
-      $composableBuilder(column: $table.key, builder: (column) => column);
+  GeneratedColumn<String> get key => $composableBuilder(column: $table.key, builder: (column) => column);
 
-  GeneratedColumn<String> get body =>
-      $composableBuilder(column: $table.body, builder: (column) => column);
+  GeneratedColumn<String> get body => $composableBuilder(column: $table.body, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get fetchedAt =>
-      $composableBuilder(column: $table.fetchedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get fetchedAt => $composableBuilder(column: $table.fetchedAt, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get usedAt =>
-      $composableBuilder(column: $table.usedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get usedAt => $composableBuilder(column: $table.usedAt, builder: (column) => column);
 }
 
 class $$CachedResponsesTableTableManager
@@ -2359,44 +1946,25 @@ class $$CachedResponsesTableTableManager
           $$CachedResponsesTableAnnotationComposer,
           $$CachedResponsesTableCreateCompanionBuilder,
           $$CachedResponsesTableUpdateCompanionBuilder,
-          (
-            CachedResponseRow,
-            BaseReferences<
-              _$AppDatabase,
-              $CachedResponsesTable,
-              CachedResponseRow
-            >,
-          ),
+          (CachedResponseRow, BaseReferences<_$AppDatabase, $CachedResponsesTable, CachedResponseRow>),
           CachedResponseRow,
           PrefetchHooks Function()
         > {
-  $$CachedResponsesTableTableManager(
-    _$AppDatabase db,
-    $CachedResponsesTable table,
-  ) : super(
+  $$CachedResponsesTableTableManager(_$AppDatabase db, $CachedResponsesTable table)
+    : super(
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$CachedResponsesTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$CachedResponsesTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$CachedResponsesTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<String> key = const Value.absent(),
-                Value<String> body = const Value.absent(),
-                Value<DateTime> fetchedAt = const Value.absent(),
-                Value<DateTime> usedAt = const Value.absent(),
-                Value<int> rowid = const Value.absent(),
-              }) => CachedResponsesCompanion(
-                key: key,
-                body: body,
-                fetchedAt: fetchedAt,
-                usedAt: usedAt,
-                rowid: rowid,
-              ),
+          createFilteringComposer: () => $$CachedResponsesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$CachedResponsesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$CachedResponsesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> key = const Value.absent(),
+            Value<String> body = const Value.absent(),
+            Value<DateTime> fetchedAt = const Value.absent(),
+            Value<DateTime> usedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => CachedResponsesCompanion(key: key, body: body, fetchedAt: fetchedAt, usedAt: usedAt, rowid: rowid),
           createCompanionCallback:
               ({
                 required String key,
@@ -2415,11 +1983,7 @@ class $$CachedResponsesTableTableManager
               .map(
                 (e) => (
                   e.readTable<$CachedResponsesTable, CachedResponseRow>(table),
-                  BaseReferences<
-                    _$AppDatabase,
-                    $CachedResponsesTable,
-                    CachedResponseRow
-                  >(db, table, e),
+                  BaseReferences<_$AppDatabase, $CachedResponsesTable, CachedResponseRow>(db, table, e),
                 ),
               )
               .toList(),
@@ -2438,10 +2002,7 @@ typedef $$CachedResponsesTableProcessedTableManager =
       $$CachedResponsesTableAnnotationComposer,
       $$CachedResponsesTableCreateCompanionBuilder,
       $$CachedResponsesTableUpdateCompanionBuilder,
-      (
-        CachedResponseRow,
-        BaseReferences<_$AppDatabase, $CachedResponsesTable, CachedResponseRow>,
-      ),
+      (CachedResponseRow, BaseReferences<_$AppDatabase, $CachedResponsesTable, CachedResponseRow>),
       CachedResponseRow,
       PrefetchHooks Function()
     >;
@@ -2449,12 +2010,9 @@ typedef $$CachedResponsesTableProcessedTableManager =
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
-  $$OutboxTableTableManager get outbox =>
-      $$OutboxTableTableManager(_db, _db.outbox);
-  $$LessonProgressTableTableManager get lessonProgress =>
-      $$LessonProgressTableTableManager(_db, _db.lessonProgress);
-  $$SyncStateTableTableManager get syncState =>
-      $$SyncStateTableTableManager(_db, _db.syncState);
+  $$OutboxTableTableManager get outbox => $$OutboxTableTableManager(_db, _db.outbox);
+  $$LessonProgressTableTableManager get lessonProgress => $$LessonProgressTableTableManager(_db, _db.lessonProgress);
+  $$SyncStateTableTableManager get syncState => $$SyncStateTableTableManager(_db, _db.syncState);
   $$CachedResponsesTableTableManager get cachedResponses =>
       $$CachedResponsesTableTableManager(_db, _db.cachedResponses);
 }

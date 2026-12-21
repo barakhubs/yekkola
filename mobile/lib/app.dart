@@ -4,9 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/i18n/locale_controller.dart';
+import 'core/notifications/notifications_coordinator.dart';
 import 'core/router/app_router.dart';
 import 'core/sync/sync_providers.dart';
 import 'core/theme/app_theme.dart';
+import 'features/app_update/presentation/app_update_controller.dart';
+import 'features/app_update/presentation/update_required_screen.dart';
 import 'features/auth/domain/auth_state.dart';
 import 'features/auth/presentation/auth_controller.dart';
 import 'features/learning/presentation/document_screen.dart';
@@ -21,11 +24,23 @@ class YekkolaApp extends ConsumerStatefulWidget {
 }
 
 class _YekkolaAppState extends ConsumerState<YekkolaApp> {
+  late final AppLifecycleListener _lifecycle;
+
   @override
   void initState() {
     super.initState();
     // Picks up a suspension, a name change or a revoked token; offline, the cached user stays.
     Future.microtask(() => ref.read(authControllerProvider.notifier).refreshUser());
+    // Pushes, notification taps, download notices (PRD-10).
+    Future.microtask(() => ref.read(notificationsCoordinatorProvider).start());
+    // Back in the foreground: staff may have raised the minimum version meanwhile.
+    _lifecycle = AppLifecycleListener(onResume: () => ref.read(appUpdateControllerProvider.notifier).check());
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
   }
 
   @override
@@ -42,6 +57,7 @@ class _YekkolaAppState extends ConsumerState<YekkolaApp> {
     // Starts the sync engine (outbox → API) for the app's lifetime.
     ref.watch(syncSchedulerProvider);
     final router = ref.watch(routerProvider);
+    final update = ref.watch(appUpdateControllerProvider);
 
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
@@ -52,6 +68,8 @@ class _YekkolaAppState extends ConsumerState<YekkolaApp> {
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       routerConfig: router,
+      // Too old for the platform: only the update screen (architecture §9).
+      builder: (context, child) => update.required ? UpdateRequiredScreen(status: update) : child!,
     );
   }
 }

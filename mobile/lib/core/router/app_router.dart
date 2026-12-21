@@ -29,6 +29,7 @@ import '../../features/learning/presentation/quiz_screen.dart';
 import '../../features/media/presentation/downloads_screen.dart';
 import '../../features/media/presentation/offline_player_screen.dart';
 import '../api/generated/yekkola_api.dart';
+import 'deep_links.dart';
 
 abstract final class Routes {
   static const signIn = '/sign-in';
@@ -87,7 +88,8 @@ final routerProvider = Provider<GoRouter>((ref) {
     navigatorKey: _rootKey,
     initialLocation: Routes.explore,
     refreshListenable: refresh,
-    redirect: (context, state) => authRedirect(refresh.value, state.matchedLocation),
+    // Website links (App Links) first become app locations, then the session decides.
+    redirect: (context, state) => webPathRedirect(state.uri.path) ?? authRedirect(refresh.value, state.matchedLocation),
     routes: [
       GoRoute(path: Routes.signIn, builder: (_, _) => const PhoneScreen()),
       GoRoute(path: Routes.signInCode, builder: (_, _) => const CodeScreen()),
