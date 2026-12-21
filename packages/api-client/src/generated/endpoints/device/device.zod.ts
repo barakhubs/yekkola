@@ -24,6 +24,33 @@ export const MeDevicesIndexResponse = zod.object({
 });
 
 /**
+ * @summary This phone's push token and app version (PRD-10 FR-04). Only the registered device signed in on this install
+(`X-Device-Id`) can change; web sessions and copied tokens get `offline.device_required`
+ */
+export const meDevicesCurrentUpdateBodyPushTokenMax = 4096;
+
+export const meDevicesCurrentUpdateBodyAppVersionMax = 32;
+
+export const MeDevicesCurrentUpdateBody = zod
+  .object({
+    push_token: zod.string().max(meDevicesCurrentUpdateBodyPushTokenMax).nullable(),
+    app_version: zod.string().max(meDevicesCurrentUpdateBodyAppVersionMax).nullish(),
+  })
+  .describe("This phone's push token (null: no pushes) and, optionally, its app version.");
+
+export const MeDevicesCurrentUpdateResponse = zod.object({
+  data: zod.object({
+    id: zod.string(),
+    platform: zod.string(),
+    name: zod.string().nullable(),
+    app_version: zod.string().nullable(),
+    registered_at: zod.string(),
+    last_active_at: zod.string().nullable(),
+    is_current: zod.boolean(),
+  }),
+});
+
+/**
  * @summary Remove a device: it is signed out and its downloads stop being renewed
  */
 export const MeDevicesDestroyParams = zod.object({

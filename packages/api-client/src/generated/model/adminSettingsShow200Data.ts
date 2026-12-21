@@ -4,6 +4,7 @@
  * Yekkola
  * OpenAPI spec version: 1.0.0
  */
+import type { AdminSettingsShow200DataApp } from "./adminSettingsShow200DataApp";
 import type { AdminSettingsShow200DataCatalog } from "./adminSettingsShow200DataCatalog";
 import type { AdminSettingsShow200DataCommerce } from "./adminSettingsShow200DataCommerce";
 import type { AdminSettingsShow200DataLearning } from "./adminSettingsShow200DataLearning";
@@ -18,4 +19,5 @@ export type AdminSettingsShow200Data = {
   catalog: AdminSettingsShow200DataCatalog;
   learning: AdminSettingsShow200DataLearning;
   moderation: AdminSettingsShow200DataModeration;
+  app: AdminSettingsShow200DataApp;
 };

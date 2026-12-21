@@ -2025,6 +2025,7 @@
         "catalog": "Catalogue and uploads",
         "learning": "Learning",
         "moderation": "Moderation",
+        "app": "Mobile app",
         "branding": "Branding"
       },
       "rails": {
@@ -2088,6 +2089,15 @@
         "course_review_sla_hours": "Course review target (hours)",
         "application_review_sla_hours": "Application review target (hours)",
         "application_reapply_cooldown_days": "Wait before reapplying (days)"
+      },
+      "app": {
+        "intro": "Apps older than the minimum version show an “Update” screen and no longer open. Raise it only once the new version is available in the store.",
+        "min_android_version": "Minimum Android version",
+        "min_ios_version": "Minimum iOS version",
+        "version_hint": "Three numbers, e.g. 1.4.0. 0.0.0 lets every version in.",
+        "android_store_url": "Google Play link",
+        "ios_store_url": "App Store link",
+        "store_url_hint": "Opened by the “Update” button. Leave empty until the app is published."
       },
       "tabs": "Settings groups",
       "branding": {

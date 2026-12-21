@@ -28,7 +28,16 @@ type Group = keyof Settings;
 
 const CURRENCIES = ["USD", "CDF"] as const;
 const RAILS = ["orange", "airtel", "mpesa"] as const;
-const TABS = ["commerce", "payouts", "protection", "catalog", "learning", "moderation", "branding"] as const;
+const TABS = [
+  "commerce",
+  "payouts",
+  "protection",
+  "catalog",
+  "learning",
+  "moderation",
+  "app",
+  "branding",
+] as const;
 type Tab = (typeof TABS)[number];
 
 /**
@@ -110,6 +119,7 @@ export function SettingsPage() {
           {id === "protection" || id === "moderation" ? <NumbersSection group={id} settings={s} /> : null}
           {id === "catalog" ? <CatalogSection settings={s} /> : null}
           {id === "learning" ? <LearningSection settings={s} /> : null}
+          {id === "app" ? <AppSection settings={s} /> : null}
           {id === "branding" ? <BrandingSection /> : null}
         </div>
       ))}
@@ -658,6 +668,63 @@ function LearningSection({ settings }: { settings: Settings }) {
           onChange={(on) => setV({ ...v, certificate_requires_quizzes_passed: on })}
         />
       </Field>
+    </Section>
+  );
+}
+
+/** Mobile app versions: apps older than the minimum show a forced-update screen that opens the store link. */
+function AppSection({ settings }: { settings: Settings }) {
+  const t = useTranslations("admin.settings");
+  const { save, errorOf, hasFieldErrors } = useSaveGroup("app");
+  const [v, setV] = useState(settings.app);
+  const versions = ["min_android_version", "min_ios_version"] as const;
+  const stores = ["android_store_url", "ios_store_url"] as const;
+
+  return (
+    <Section
+      group="app"
+      title={t("groups.app")}
+      save={save}
+      hasFieldErrors={hasFieldErrors}
+      onSubmit={() => save.mutate(v)}
+    >
+      <p className="text-sm text-muted-foreground sm:col-span-2">{t("app.intro")}</p>
+      {versions.map((key) => (
+        <Field
+          key={key}
+          id={`app-${key}`}
+          label={t(`app.${key}`)}
+          hint={t("app.version_hint")}
+          error={errorOf(key)}
+        >
+          <Input
+            id={`app-${key}`}
+            inputMode="decimal"
+            autoComplete="off"
+            value={v[key]}
+            onChange={(e) => setV({ ...v, [key]: e.target.value.trim() })}
+          />
+        </Field>
+      ))}
+      {stores.map((key) => (
+        <Field
+          key={key}
+          id={`app-${key}`}
+          label={t(`app.${key}`)}
+          hint={t("app.store_url_hint")}
+          error={errorOf(key)}
+        >
+          <Input
+            id={`app-${key}`}
+            type="url"
+            autoComplete="off"
+            value={v[key] ?? ""}
+            onChange={(e) =>
+              setV({ ...v, [key]: e.target.value.trim() === "" ? null : e.target.value.trim() })
+            }
+          />
+        </Field>
+      ))}
     </Section>
   );
 }

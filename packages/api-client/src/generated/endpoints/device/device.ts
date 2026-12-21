@@ -17,10 +17,15 @@ import type {
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { MeDevicesIndex200 } from "../../model";
+import type {
+  MeDevicesCurrentUpdate200,
+  MeDevicesIndex200,
+  UpdateCurrentDeviceRequest,
+  ValidationExceptionResponse,
+} from "../../model";
 
 import { apiFetch } from "../../../fetcher";
-import type { ErrorType } from "../../../fetcher";
+import type { ErrorType, BodyType } from "../../../fetcher";
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
@@ -154,6 +159,171 @@ export function useMeDevicesIndex<
   queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
   const queryOptions = getMeDevicesIndexQueryOptions(options);
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>;
+  };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+export type meDevicesCurrentUpdateResponse200 = {
+  data: MeDevicesCurrentUpdate200;
+  status: 200;
+};
+
+export type meDevicesCurrentUpdateResponse422 = {
+  data: ValidationExceptionResponse;
+  status: 422;
+};
+
+export type meDevicesCurrentUpdateResponseSuccess = meDevicesCurrentUpdateResponse200 & {
+  headers: Headers;
+};
+export type meDevicesCurrentUpdateResponseError = meDevicesCurrentUpdateResponse422 & {
+  headers: Headers;
+};
+
+export type meDevicesCurrentUpdateResponse =
+  meDevicesCurrentUpdateResponseSuccess | meDevicesCurrentUpdateResponseError;
+
+export const getMeDevicesCurrentUpdateUrl = () => {
+  return `/me/devices/current`;
+};
+
+/**
+ * @summary This phone's push token and app version (PRD-10 FR-04). Only the registered device signed in on this install
+(`X-Device-Id`) can change; web sessions and copied tokens get `offline.device_required`
+ */
+export const meDevicesCurrentUpdate = async (
+  updateCurrentDeviceRequest: UpdateCurrentDeviceRequest,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<meDevicesCurrentUpdateResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit["headers"]>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  return apiFetch<meDevicesCurrentUpdateResponse>(getMeDevicesCurrentUpdateUrl(), {
+    ...options,
+    method: "PUT",
+    headers: { "Content-Type": "application/json", ...getHeaders(options?.headers) },
+    body: JSON.stringify(updateCurrentDeviceRequest),
+  });
+};
+
+export const getMeDevicesCurrentUpdateQueryKey = (
+  updateCurrentDeviceRequest?: BodyType<UpdateCurrentDeviceRequest>,
+) => {
+  return ["PUT", `/me/devices/current`, updateCurrentDeviceRequest] as const;
+};
+
+export const getMeDevicesCurrentUpdateQueryOptions = <
+  TData = Awaited<ReturnType<typeof meDevicesCurrentUpdate>>,
+  TError = ErrorType<ValidationExceptionResponse>,
+>(
+  updateCurrentDeviceRequest: BodyType<UpdateCurrentDeviceRequest>,
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof meDevicesCurrentUpdate>>, TError, TData>>;
+    request?: SecondParameter<typeof apiFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getMeDevicesCurrentUpdateQueryKey(updateCurrentDeviceRequest);
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof meDevicesCurrentUpdate>>> = ({ signal }) =>
+    meDevicesCurrentUpdate(updateCurrentDeviceRequest, { signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof meDevicesCurrentUpdate>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type MeDevicesCurrentUpdateQueryResult = NonNullable<
+  Awaited<ReturnType<typeof meDevicesCurrentUpdate>>
+>;
+export type MeDevicesCurrentUpdateQueryError = ErrorType<ValidationExceptionResponse>;
+
+export function useMeDevicesCurrentUpdate<
+  TData = Awaited<ReturnType<typeof meDevicesCurrentUpdate>>,
+  TError = ErrorType<ValidationExceptionResponse>,
+>(
+  updateCurrentDeviceRequest: BodyType<UpdateCurrentDeviceRequest>,
+  options: {
+    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof meDevicesCurrentUpdate>>, TError, TData>> &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof meDevicesCurrentUpdate>>,
+          TError,
+          Awaited<ReturnType<typeof meDevicesCurrentUpdate>>
+        >,
+        "initialData"
+      >;
+    request?: SecondParameter<typeof apiFetch>;
+  },
+  queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useMeDevicesCurrentUpdate<
+  TData = Awaited<ReturnType<typeof meDevicesCurrentUpdate>>,
+  TError = ErrorType<ValidationExceptionResponse>,
+>(
+  updateCurrentDeviceRequest: BodyType<UpdateCurrentDeviceRequest>,
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof meDevicesCurrentUpdate>>, TError, TData>> &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof meDevicesCurrentUpdate>>,
+          TError,
+          Awaited<ReturnType<typeof meDevicesCurrentUpdate>>
+        >,
+        "initialData"
+      >;
+    request?: SecondParameter<typeof apiFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+export function useMeDevicesCurrentUpdate<
+  TData = Awaited<ReturnType<typeof meDevicesCurrentUpdate>>,
+  TError = ErrorType<ValidationExceptionResponse>,
+>(
+  updateCurrentDeviceRequest: BodyType<UpdateCurrentDeviceRequest>,
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof meDevicesCurrentUpdate>>, TError, TData>>;
+    request?: SecondParameter<typeof apiFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+/**
+ * @summary This phone's push token and app version (PRD-10 FR-04). Only the registered device signed in on this install
+(`X-Device-Id`) can change; web sessions and copied tokens get `offline.device_required`
+ */
+
+export function useMeDevicesCurrentUpdate<
+  TData = Awaited<ReturnType<typeof meDevicesCurrentUpdate>>,
+  TError = ErrorType<ValidationExceptionResponse>,
+>(
+  updateCurrentDeviceRequest: BodyType<UpdateCurrentDeviceRequest>,
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof meDevicesCurrentUpdate>>, TError, TData>>;
+    request?: SecondParameter<typeof apiFetch>;
+  },
+  queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+  const queryOptions = getMeDevicesCurrentUpdateQueryOptions(updateCurrentDeviceRequest, options);
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
     queryKey: DataTag<QueryKey, TData, TError>;

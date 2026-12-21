@@ -4,6 +4,7 @@
  * Yekkola
  * OpenAPI spec version: 1.0.0
  */
+import type { UpdateSettingsRequestApp } from "./updateSettingsRequestApp";
 import type { UpdateSettingsRequestCatalog } from "./updateSettingsRequestCatalog";
 import type { UpdateSettingsRequestCommerce } from "./updateSettingsRequestCommerce";
 import type { UpdateSettingsRequestLearning } from "./updateSettingsRequestLearning";
@@ -12,7 +13,7 @@ import type { UpdateSettingsRequestPayouts } from "./updateSettingsRequestPayout
 import type { UpdateSettingsRequestProtection } from "./updateSettingsRequestProtection";
 
 /**
- * Any of the six settings groups, each sent whole (the back office saves one section at a time). Rules spanning
+ * Any of the settings groups, each sent whole (the back office saves one section at a time). Rules spanning
  * groups are checked by UpdateSettings.
  */
 export interface UpdateSettingsRequest {
@@ -22,4 +23,5 @@ export interface UpdateSettingsRequest {
   catalog?: UpdateSettingsRequestCatalog;
   learning?: UpdateSettingsRequestLearning;
   moderation?: UpdateSettingsRequestModeration;
+  app?: UpdateSettingsRequestApp;
 }
