@@ -57,6 +57,8 @@ class ExploreScreen extends ConsumerWidget {
                           // Guests browse freely; signing in is one tap away.
                           if (auth is SignedOut)
                             FilledButton.tonal(
+                              // The theme's full-width buttons have no width limit in a Row.
+                              style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
                               onPressed: () => context.push(Routes.signIn),
                               child: Text(l10n.authSignIn),
                             ),

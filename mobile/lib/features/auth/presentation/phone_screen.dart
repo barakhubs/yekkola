@@ -48,42 +48,54 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
     final auth = ref.watch(authControllerProvider);
     final expired = auth is SignedOut && auth.sessionExpired;
 
-    return AuthScaffold(
-      title: l10n.authTitle,
-      subtitle: l10n.authSubtitle,
-      children: [
-        if (expired) ...[
-          Card(
-            child: Padding(padding: const EdgeInsets.all(16), child: Text(l10n.authSessionExpired)),
+    // Reached by a redirect (a guest tapped an account-only tab or link), there is nothing to go back to:
+    // Back returns to the catalogue instead of closing the app.
+    final canPop = context.canPop();
+    return PopScope(
+      canPop: canPop,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && !canPop) context.go(Routes.explore);
+      },
+      child: AuthScaffold(
+        title: l10n.authTitle,
+        subtitle: l10n.authSubtitle,
+        children: [
+          if (expired) ...[
+            Card(
+              child: Padding(padding: const EdgeInsets.all(16), child: Text(l10n.authSessionExpired)),
+            ),
+            const SizedBox(height: 16),
+          ],
+          TextField(
+            controller: _phone,
+            enabled: !flow.busy,
+            keyboardType: TextInputType.phone,
+            autofillHints: const [AutofillHints.telephoneNumber],
+            inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9+ \-]'))],
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => _submit(),
+            decoration: InputDecoration(
+              labelText: l10n.authPhoneLabel,
+              helperText: l10n.authPhoneHint,
+              prefixIcon: const Icon(Icons.phone_outlined),
+            ),
           ),
           const SizedBox(height: 16),
-        ],
-        TextField(
-          controller: _phone,
-          enabled: !flow.busy,
-          keyboardType: TextInputType.phone,
-          autofillHints: const [AutofillHints.telephoneNumber],
-          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9+ \-]'))],
-          textInputAction: TextInputAction.done,
-          onSubmitted: (_) => _submit(),
-          decoration: InputDecoration(
-            labelText: l10n.authPhoneLabel,
-            helperText: l10n.authPhoneHint,
-            prefixIcon: const Icon(Icons.phone_outlined),
+          if (flow.error != null) FormError(apiErrorText(l10n, flow.error!)),
+          FilledButton(
+            onPressed: flow.busy ? null : _submit,
+            child: flow.busy
+                ? const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.5))
+                : Text(l10n.authSendCode),
           ),
-        ),
-        const SizedBox(height: 16),
-        if (flow.error != null) FormError(apiErrorText(l10n, flow.error!)),
-        FilledButton(
-          onPressed: flow.busy ? null : _submit,
-          child: flow.busy
-              ? const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.5))
-              : Text(l10n.authSendCode),
-        ),
-        const SizedBox(height: 8),
-        // Browsing needs no account: back to the catalogue.
-        TextButton(onPressed: flow.busy ? null : () => context.go(Routes.explore), child: Text(l10n.authKeepBrowsing)),
-      ],
+          const SizedBox(height: 8),
+          // Browsing needs no account: back to the catalogue.
+          TextButton(
+            onPressed: flow.busy ? null : () => context.go(Routes.explore),
+            child: Text(l10n.authKeepBrowsing),
+          ),
+        ],
+      ),
     );
   }
 }
