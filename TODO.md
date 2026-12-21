@@ -1,11 +1,11 @@
 # Yekkola — Project TODO
 
 > Single list of everything from start to launch. **Update it in the same PR as the work** (see _How to update_).
-> Last updated: 2026-12-20
+> Last updated: 2026-12-21
 
 ## Now
 
-- **Current branch:** `fix/cloud-build-hang` — web/admin Cloud builds hung on a second `pnpm install`
+- **Current branch:** `fix/web-security-advisories` — Next.js, Vite and transitive packages patched for the December advisories (CI audit was failing on main)
 - **Next up:** push notifications and the forced-update screen; owner: `VIDEO_DRIVER=r2` on staging and the low-end phone test
 
 ## Legend
@@ -368,7 +368,7 @@ Needs from the owner for a hosted demo: Cloudflare R2 buckets (real playback) an
 - [x] CI: `web.yml` (lint, typecheck, tests, build, audit) + `contract.yml` (client drift check) — #16
 - [x] `apps/web` and `apps/admin` shells: locale routing (fr default at `/`), Nunito, providers, static home pages — #16
 - [ ] Local Node is 22.11; Vite 8 / Rolldown need ≥ 22.12 (tests pin Vite 7) — upgrade Node, then drop the pin
-- [~] Laravel Cloud apps `yekkola-web` and `yekkola-admin` + staging deploys — standalone builds + lockfile links so both deploy from their folders (#47); settings in `docs/runbooks/deploy-laravel-cloud.md`; `/up` health check (#48); servers listen on IPv4 + IPv6 for Cloud's probes (#49); web build times out API calls after 10 s instead of hanging (#50); empty `API_INTERNAL_URL` / site URL treated as unset; per-app lockfiles generated from the root one (`pnpm lockfiles`, CI check) since Cloud now rejects the symlinks (#93); build command no longer reinstalls after Cloud's own install (it hung at pnpm's hidden prompt), pnpm pinned in each app's `package.json`
+- [~] Laravel Cloud apps `yekkola-web` and `yekkola-admin` + staging deploys — standalone builds + lockfile links so both deploy from their folders (#47); settings in `docs/runbooks/deploy-laravel-cloud.md`; `/up` health check (#48); servers listen on IPv4 + IPv6 for Cloud's probes (#49); web build times out API calls after 10 s instead of hanging (#50); empty `API_INTERNAL_URL` / site URL treated as unset; per-app lockfiles generated from the root one (`pnpm lockfiles`, CI check) since Cloud now rejects the symlinks (#93); build command no longer reinstalls after Cloud's own install (it hung at pnpm's hidden prompt), pnpm pinned in each app's `package.json` (#94); Next 16.5, Vite 7.3.8 and patched cross-spawn/undici/semver for new advisories
 - [ ] Shared Next.js cache handler (Valkey) before running several web replicas
 
 ### 2.2 Back office (apps/admin) — PRD-09 (before the student web app)
