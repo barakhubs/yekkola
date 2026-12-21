@@ -69,6 +69,8 @@ dev_dependencies:
   swagger_parser: ^2.0.0
   drift_dev: ^2.35.3
   build_runner: ^2.17.1
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.7
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -80,6 +82,9 @@ flutter:
   default-flavor: staging
   # Translations from lib/l10n/*.arb (config: l10n.yaml) are generated on `flutter pub get`.
   generate: true
+  assets:
+    - assets/logo.png
+    - assets/dark-logo.png
 
   # Nunito (SIL OFL 1.1, assets/fonts/OFL.txt), bundled so text never depends on the network.
   # Static weights cut from the Google Fonts variable font: 400 body, 600 labels, 700 headings, 800 display.
@@ -94,3 +99,30 @@ flutter:
           weight: 700
         - asset: assets/fonts/Nunito-ExtraBold.ttf
           weight: 800
+
+# App icon from the brand mark (assets/favicon.png → padded copies in branding/, see mobile/CLAUDE.md).
+# Regenerate: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: branding/icon.png
+  remove_alpha_ios: true
+  background_color_ios: "#ffffff"
+  min_sdk_android: 26
+  adaptive_icon_background: "#ffffff"
+  adaptive_icon_foreground: branding/icon_foreground.png
+  adaptive_icon_foreground_inset: 0
+  adaptive_icon_monochrome: branding/icon_foreground.png
+
+# Native splash: the brand mark on the app background, light and dark.
+# Regenerate: dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#ffffff"
+  color_dark: "#0f172a"
+  image: branding/splash.png
+  image_dark: branding/splash_dark.png
+  android_12:
+    color: "#ffffff"
+    color_dark: "#0f172a"
+    image: branding/splash_android12.png
+    image_dark: branding/splash_android12_dark.png
