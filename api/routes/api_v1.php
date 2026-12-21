@@ -69,6 +69,7 @@ use App\Http\Controllers\Api\V1\Protection\PlaybackController;
 use App\Http\Controllers\Api\V1\Public\BrandingController;
 use App\Http\Controllers\Api\V1\Public\BundleController;
 use App\Http\Controllers\Api\V1\Public\CategoryController;
+use App\Http\Controllers\Api\V1\Public\ConfigController;
 use App\Http\Controllers\Api\V1\Public\CourseController as PublicCourseController;
 use App\Http\Controllers\Api\V1\Public\ProfessorController;
 use App\Http\Controllers\Api\V1\Public\ProvinceController;
@@ -139,6 +140,7 @@ Route::middleware('signed-in')->group(function () {
 // Public catalogue (PRD-04)
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
 Route::get('/branding', [BrandingController::class, 'show'])->name('branding.show');
+Route::get('/config', [ConfigController::class, 'show'])->name('config.show');
 Route::get('/courses', [PublicCourseController::class, 'index'])->middleware('throttle:catalogue')->name('courses.index');
 Route::get('/courses/{slug}', [PublicCourseController::class, 'show'])->name('courses.show');
 Route::get('/courses/{slug}/reviews', [ReviewController::class, 'index'])->middleware('throttle:catalogue')->name('courses.reviews.index');
@@ -179,6 +181,7 @@ Route::middleware('signed-in')->prefix('me')->name('me.')->group(function () {
     Route::delete('/deletion', [ProfileController::class, 'cancelDeletion'])->middleware('throttle:account-deletion')->name('deletion.cancel');
 
     Route::get('/devices', [DeviceController::class, 'index'])->name('devices.index');
+    Route::put('/devices/current', [DeviceController::class, 'updateCurrent'])->middleware('throttle:profile-update')->name('devices.current.update');
     Route::delete('/devices/{device}', [DeviceController::class, 'destroy'])->name('devices.destroy');
 
     Route::post('/phone/otp', [PhoneController::class, 'requestOtp'])->middleware('throttle:otp-verify')->name('phone.otp');

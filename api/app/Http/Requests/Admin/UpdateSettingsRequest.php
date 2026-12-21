@@ -10,7 +10,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 /**
- * Any of the six settings groups, each sent whole (the back office saves one section at a time). Rules spanning
+ * Any of the settings groups, each sent whole (the back office saves one section at a time). Rules spanning
  * groups are checked by UpdateSettings.
  */
 final class UpdateSettingsRequest extends FormRequest
@@ -71,6 +71,12 @@ final class UpdateSettingsRequest extends FormRequest
             'moderation.course_review_sla_hours' => ['required_with:moderation', 'integer', 'between:1,720'],
             'moderation.application_review_sla_hours' => ['required_with:moderation', 'integer', 'between:1,720'],
             'moderation.application_reapply_cooldown_days' => ['required_with:moderation', 'integer', 'between:0,365'],
+
+            'app' => ['sometimes', 'array'],
+            'app.min_android_version' => ['required_with:app', 'string', 'regex:/^\d{1,4}\.\d{1,4}\.\d{1,4}$/'],
+            'app.min_ios_version' => ['required_with:app', 'string', 'regex:/^\d{1,4}\.\d{1,4}\.\d{1,4}$/'],
+            'app.android_store_url' => ['present_with:app', 'nullable', 'url:https', 'max:500'],
+            'app.ios_store_url' => ['present_with:app', 'nullable', 'url:https', 'max:500'],
         ];
     }
 

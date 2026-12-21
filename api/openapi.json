@@ -3021,6 +3021,84 @@
                 }
             }
         },
+        "/config": {
+            "get": {
+                "operationId": "config.show",
+                "tags": [
+                    "Config"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "app": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "android": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "min_version": {
+                                                                    "type": "string"
+                                                                },
+                                                                "store_url": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "min_version",
+                                                                "store_url"
+                                                            ]
+                                                        },
+                                                        "ios": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "min_version": {
+                                                                    "type": "string"
+                                                                },
+                                                                "store_url": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "min_version",
+                                                                "store_url"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "android",
+                                                        "ios"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "app"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/professor/coupons": {
             "get": {
                 "operationId": "professor.coupons.index",
@@ -6043,6 +6121,48 @@
                                 }
                             }
                         }
+                    }
+                }
+            }
+        },
+        "/me/devices/current": {
+            "put": {
+                "operationId": "me.devices.current.update",
+                "summary": "This phone's push token and app version (PRD-10 FR-04). Only the registered device signed in on this install\n(`X-Device-Id`) can change; web sessions and copied tokens get `offline.device_required`",
+                "tags": [
+                    "Device"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateCurrentDeviceRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`DeviceResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/DeviceResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
                     }
                 }
             }
@@ -16210,6 +16330,35 @@
                                                         "application_review_sla_hours",
                                                         "application_reapply_cooldown_days"
                                                     ]
+                                                },
+                                                "app": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "min_android_version": {
+                                                            "type": "string"
+                                                        },
+                                                        "min_ios_version": {
+                                                            "type": "string"
+                                                        },
+                                                        "android_store_url": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "ios_store_url": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "min_android_version",
+                                                        "min_ios_version",
+                                                        "android_store_url",
+                                                        "ios_store_url"
+                                                    ]
                                                 }
                                             },
                                             "required": [
@@ -16218,7 +16367,8 @@
                                                 "protection",
                                                 "catalog",
                                                 "learning",
-                                                "moderation"
+                                                "moderation",
+                                                "app"
                                             ]
                                         }
                                     },
@@ -16458,6 +16608,35 @@
                                                         "application_review_sla_hours",
                                                         "application_reapply_cooldown_days"
                                                     ]
+                                                },
+                                                "app": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "min_android_version": {
+                                                            "type": "string"
+                                                        },
+                                                        "min_ios_version": {
+                                                            "type": "string"
+                                                        },
+                                                        "android_store_url": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "ios_store_url": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "min_android_version",
+                                                        "min_ios_version",
+                                                        "android_store_url",
+                                                        "ios_store_url"
+                                                    ]
                                                 }
                                             },
                                             "required": [
@@ -16466,7 +16645,8 @@
                                                 "protection",
                                                 "catalog",
                                                 "learning",
-                                                "moderation"
+                                                "moderation",
+                                                "app"
                                             ]
                                         }
                                     },
@@ -26491,6 +26671,30 @@
                 },
                 "title": "UpdateCourseSettingsRequest"
             },
+            "UpdateCurrentDeviceRequest": {
+                "type": "object",
+                "description": "This phone's push token (null: no pushes) and, optionally, its app version.",
+                "properties": {
+                    "push_token": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 4096
+                    },
+                    "app_version": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 32
+                    }
+                },
+                "required": [
+                    "push_token"
+                ],
+                "title": "UpdateCurrentDeviceRequest"
+            },
             "UpdateDraftRequest": {
                 "type": "object",
                 "description": "Draft details (PRD-03 FR-02). Completeness is checked on submit.",
@@ -26697,7 +26901,7 @@
             },
             "UpdateSettingsRequest": {
                 "type": "object",
-                "description": "Any of the six settings groups, each sent whole (the back office saves one section at a time). Rules spanning\ngroups are checked by UpdateSettings.",
+                "description": "Any of the settings groups, each sent whole (the back office saves one section at a time). Rules spanning\ngroups are checked by UpdateSettings.",
                 "properties": {
                     "commerce": {
                         "type": "object",
@@ -26909,6 +27113,35 @@
                                 "type": "integer",
                                 "minimum": 0,
                                 "maximum": 365
+                            }
+                        }
+                    },
+                    "app": {
+                        "type": "object",
+                        "properties": {
+                            "min_android_version": {
+                                "type": "string",
+                                "pattern": "^\\d{1,4}\\.\\d{1,4}\\.\\d{1,4}$"
+                            },
+                            "min_ios_version": {
+                                "type": "string",
+                                "pattern": "^\\d{1,4}\\.\\d{1,4}\\.\\d{1,4}$"
+                            },
+                            "android_store_url": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "uri",
+                                "maxLength": 500
+                            },
+                            "ios_store_url": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "uri",
+                                "maxLength": 500
                             }
                         }
                     }
