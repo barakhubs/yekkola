@@ -46,9 +46,21 @@ class ExploreScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        firstName.isEmpty ? l10n.navHome : l10n.exploreGreeting(firstName),
-                        style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              firstName.isEmpty ? l10n.navHome : l10n.exploreGreeting(firstName),
+                              style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
+                            ),
+                          ),
+                          // Guests browse freely; signing in is one tap away.
+                          if (auth is SignedOut)
+                            FilledButton.tonal(
+                              onPressed: () => context.push(Routes.signIn),
+                              child: Text(l10n.authSignIn),
+                            ),
+                        ],
                       ),
                       const SizedBox(height: 2),
                       Text(

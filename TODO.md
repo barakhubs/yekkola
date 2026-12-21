@@ -5,7 +5,7 @@
 
 ## Now
 
-- **Current branch:** `feature/mobile-push-deep-links` — push (FCM), local notifications, deep links / App Links, forced-update screen
+- **Current branch:** `feature/mobile-push-deep-links` — push (FCM), local notifications, deep links / App Links, forced-update screen, guest browsing (PR #96)
 - **Next up:** wishlist and catalogue gaps in the app, then orders/receipts/refunds; owner: `VIDEO_DRIVER=r2` on staging and the low-end phone test
 
 ## Legend
@@ -501,6 +501,7 @@ Needs from the owner for a hosted demo: Cloudflare R2 buckets (real playback) an
 - [ ] Release an offline license when the app deletes a download (or stop listing revoked/expired licenses after N days), so `GET /me/entitlements` doesn't grow with every lesson a device ever downloaded
 - [ ] iOS: hide content on screen capture (PRD-07 FR-13) and check AVPlayer with the loopback server **(needs: a Mac + iPhone)**
 - [x] Modern app look: theme (rounded cards, pill chips and search, floating snackbars, bottom sheets), five tabs (Home, Search, My courses, Downloads, Account), home with greeting, banner, "continue learning" and larger course cards with stars, search tab with category browsing, course page with a dark header and fixed buy bar, my courses and learning view as cards, account tab replacing the pop-up menu — #91
+- [x] Guests browse without an account: Explore, search, course and professor pages are public in the app; sign-in only when needed (enrol, buy, my courses, downloads, account), then back to where the guest was — #96
 - [ ] Wishlist in the app (PRD-04): heart on course cards and course page, wishlist list (API `me/wishlist` exists)
 - [x] Sign-in + device limit flow (PRD-01 FR-01–04, FR-07, FR-08, FR-15): phone, code, device choice, first-sign-in name, suspended screen, device list — #78
 - [ ] Try sign-in end to end on a real Android phone against staging

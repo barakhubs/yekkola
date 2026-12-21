@@ -80,6 +80,9 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
               ? const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.5))
               : Text(l10n.authSendCode),
         ),
+        const SizedBox(height: 8),
+        // Browsing needs no account: back to the catalogue.
+        TextButton(onPressed: flow.busy ? null : () => context.go(Routes.explore), child: Text(l10n.authKeepBrowsing)),
       ],
     );
   }

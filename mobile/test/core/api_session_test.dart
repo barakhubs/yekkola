@@ -136,10 +136,23 @@ void main() {
   });
 
   group('authRedirect', () {
-    test('signed out: only the sign-in screens', () {
-      expect(authRedirect(const SignedOut(), Routes.home), Routes.signIn);
-      expect(authRedirect(const SignedOut(), Routes.devices), Routes.signIn);
+    test('guests browse the catalogue; anything else asks them to sign in, remembering where they were', () {
+      for (final page in [Routes.explore, Routes.searchTab, Routes.search, Routes.course('x'), Routes.professor('p')]) {
+        expect(authRedirect(const SignedOut(), page), isNull, reason: page);
+      }
       expect(authRedirect(const SignedOut(), Routes.signInCode), isNull);
+      expect(authRedirect(const SignedOut(), Routes.home), signInFrom(Routes.home));
+      expect(authRedirect(const SignedOut(), Routes.checkout('c1')), '/sign-in?from=%2Fcheckout%2Fc1');
+    });
+
+    test('after signing in, back to where the guest was', () {
+      final active = SignedIn(user: _user(), token: 't');
+      expect(authRedirect(active, Routes.signInCode, returnTo: Routes.checkout('c1')), Routes.checkout('c1'));
+      expect(authRedirect(active, Routes.welcome, returnTo: Routes.course('x')), Routes.course('x'));
+      expect(safeReturn('/checkout/c1'), '/checkout/c1');
+      expect(safeReturn('//evil.example'), isNull);
+      expect(safeReturn('https://evil.example'), isNull);
+      expect(safeReturn('/sign-in?from=/x'), isNull);
     });
 
     test('suspended accounts only see the explanation (PRD-01 FR-15)', () {

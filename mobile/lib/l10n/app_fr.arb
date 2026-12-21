@@ -776,5 +776,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "authKeepBrowsing": "Continuer sans compte",
+  "authSignIn": "Se connecter"
 }

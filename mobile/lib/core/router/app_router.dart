@@ -65,15 +65,33 @@ abstract final class Routes {
   static String offlinePlayer(String lessonUid) => '/downloads/$lessonUid';
 }
 
+/// Pages anyone may open, signed in or not: browsing the catalogue needs no account.
+bool isPublicLocation(String path) =>
+    path == Routes.explore ||
+    path == Routes.search ||
+    path == Routes.searchTab ||
+    path.startsWith('/courses/') ||
+    path.startsWith('/professors/');
+
+/// The sign-in screen, remembering where to come back to.
+String signInFrom(String location) => Uri(path: Routes.signIn, queryParameters: {'from': location}).toString();
+
+/// Where to go after signing in: an app location from `?from=` (never another site), else the landing tab.
+String? safeReturn(String? from) =>
+    from != null && from.startsWith('/') && !from.startsWith('//') && !from.startsWith(Routes.signIn) ? from : null;
+
 /// Where the session says the user must be, or null to stay. Pure, so it is easy to reason about.
-String? authRedirect(AuthState auth, String location) {
-  final inSignIn = location.startsWith(Routes.signIn);
+/// [location] is the full location (path and query); [returnTo] is where a guest was when asked to sign in.
+String? authRedirect(AuthState auth, String location, {String? returnTo}) {
+  final path = Uri.parse(location).path;
+  final inSignIn = path.startsWith(Routes.signIn);
 
   return switch (auth) {
-    SignedOut() => inSignIn ? null : Routes.signIn,
-    SignedIn(:final user) when user.isSuspended => location == Routes.suspended ? null : Routes.suspended,
-    SignedIn(:final user) when user.needsProfile => location == Routes.welcome ? null : Routes.welcome,
-    SignedIn() => inSignIn || location == Routes.welcome || location == Routes.suspended ? Routes.explore : null,
+    // Guests browse freely; anything else asks them to sign in first, then comes back.
+    SignedOut() => inSignIn || isPublicLocation(path) ? null : signInFrom(location),
+    SignedIn(:final user) when user.isSuspended => path == Routes.suspended ? null : Routes.suspended,
+    SignedIn(:final user) when user.needsProfile => path == Routes.welcome ? null : Routes.welcome,
+    SignedIn() => inSignIn || path == Routes.welcome || path == Routes.suspended ? (returnTo ?? Routes.explore) : null,
   };
 }
 
@@ -84,12 +102,23 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.listen(authControllerProvider, (_, next) => refresh.value = next);
   ref.onDispose(refresh.dispose);
 
+  // Where a guest was when asked to sign in (also across the code and name steps).
+  String? returnTo;
+
   final router = GoRouter(
     navigatorKey: _rootKey,
     initialLocation: Routes.explore,
     refreshListenable: refresh,
     // Website links (App Links) first become app locations, then the session decides.
-    redirect: (context, state) => webPathRedirect(state.uri.path) ?? authRedirect(refresh.value, state.matchedLocation),
+    redirect: (context, state) {
+      final web = webPathRedirect(state.uri.path);
+      if (web != null) return web;
+      // Opening the sign-in screen sets (or clears) where to come back to.
+      if (state.uri.path == Routes.signIn) returnTo = safeReturn(state.uri.queryParameters['from']);
+      final target = authRedirect(refresh.value, state.uri.toString(), returnTo: returnTo);
+      if (refresh.value is SignedIn && target == returnTo) returnTo = null;
+      return target;
+    },
     // A link to a page the app doesn't have: the landing tab rather than an error page.
     onException: (_, _, router) => router.go(Routes.explore),
     routes: [

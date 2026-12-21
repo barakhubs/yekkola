@@ -77,9 +77,10 @@ class NotificationsCoordinator {
   /// The tab roots: opened by switching tab, never stacked.
   static const _tabs = {Routes.explore, Routes.searchTab, Routes.home, Routes.downloads, Routes.account};
 
-  /// A notification target (`app:/route`, `web:<type>:/path`). Signed out, a tap just opens the app.
+  /// A notification target (`app:/route`, `web:<type>:/path`). Guests reach public pages; anything else goes
+  /// through sign-in and comes back (the router's redirect).
   void open(String target) {
-    if (_ref.read(authControllerProvider) is! SignedIn) return;
+    final signedIn = _ref.read(authControllerProvider) is SignedIn;
     final String? location;
     if (target.startsWith('app:')) {
       location = target.substring(4).split('#').first;
@@ -95,7 +96,9 @@ class NotificationsCoordinator {
     // After the first frame: the router may not be showing anything yet when a tap starts the app.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final router = _ref.read(routerProvider);
-      _tabs.contains(location) ? router.go(location!) : router.push(location!);
+      // Tab roots and sign-in detours replace the stack; anything else stacks on what was open.
+      final stack = !_tabs.contains(location) && (signedIn || isPublicLocation(location!));
+      stack ? router.push(location!) : router.go(location!);
     });
   }
 

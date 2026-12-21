@@ -343,5 +343,7 @@
   "notificationDownloadDoneTitle": "Download finished",
   "notificationDownloadDoneBody": "“{lesson}” is ready to watch offline.",
   "notificationDownloadExpiringTitle": "Download expiring soon",
-  "notificationDownloadExpiringBody": "“{lesson}” will stop playing offline in 2 days. Go online to keep it."
+  "notificationDownloadExpiringBody": "“{lesson}” will stop playing offline in 2 days. Go online to keep it.",
+  "authKeepBrowsing": "Continue without an account",
+  "authSignIn": "Sign in"
 }
