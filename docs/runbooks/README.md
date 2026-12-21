@@ -10,6 +10,7 @@ What to do when something breaks in production. Each runbook: **symptoms → imp
 | [SMS outage](sms-outage.md) | OTP codes not arriving |
 | [Compromised admin account](compromised-admin.md) | Suspicious admin activity |
 | [Deploying the Next.js apps](deploy-laravel-cloud.md) | Setting up or fixing the web / back-office apps on Laravel Cloud |
+| [Mobile app: push, app links, forced updates](mobile-release.md) | Firebase for push, Android App Links, raising the minimum app version |
 
 General rules:
 - Post status in the team channel first; note start time.

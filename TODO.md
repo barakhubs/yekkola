@@ -5,8 +5,8 @@
 
 ## Now
 
-- **Current branch:** `fix/web-security-advisories` — Next.js, Vite and transitive packages patched for the December advisories (CI audit was failing on main)
-- **Next up:** push notifications and the forced-update screen; owner: `VIDEO_DRIVER=r2` on staging and the low-end phone test
+- **Current branch:** `feature/mobile-push-deep-links` — push (FCM), local notifications, deep links / App Links, forced-update screen
+- **Next up:** wishlist and catalogue gaps in the app, then orders/receipts/refunds; owner: `VIDEO_DRIVER=r2` on staging and the low-end phone test
 
 ## Legend
 
@@ -524,8 +524,13 @@ Needs from the owner for a hosted demo: Cloudflare R2 buckets (real playback) an
 - [ ] Upgrade Scramble past 0.13.49 (pinned in #92: 0.13.47 hangs on Laravel 13.40+; 0.13.51+ types many fields as enums/unions, which needs a web and mobile client refactor)
 - [ ] API: accept a client key on `POST /lessons/{uid}/threads` and `POST /threads/{id}/replies` so an offline post retried after a lost response isn't posted twice
 - [ ] Certificate: share the verification link (needs a share plugin) and try the PDF on a real finished course
-- [ ] Push (FCM) + local notifications, deep links
-- [ ] Forced-update screen (`min_supported_version`)
+- [x] Push (FCM) + local notifications, deep links (PRD-10 FR-03, FR-04, FR-08): `PUT /me/devices/current` (push token + app version, this install only); FCM from `--dart-define=FIREBASE_*` (off without them); pushes shown while the app is open, taps open the linked screen; "download finished" and a reminder 2 days before a download expires; web links → app screens, Android App Links for `yekkola.com` + `/.well-known/assetlinks.json` on the web app
+- [x] Forced-update screen: `GET /config` (`app.android|ios.min_version`, `store_url`) from the new `app` settings group (back office → Settings → Mobile app); checked at launch and on resume, last answer kept for offline launches
+- [ ] Create the Firebase project (Android apps `com.yekkola.app` + `.staging`), set the API's `PUSH_DRIVER=fcm` + `FCM_*` and the app's `FIREBASE_*` build values (CI secrets); steps in `docs/runbooks/mobile-release.md` **(needs: owner, Firebase account)**
+- [ ] Set `ANDROID_APP_FINGERPRINTS` on the web app once the Play signing keys exist (App Links verification) **(needs: owner, Play Console)**
+- [ ] Back to `flutter_local_notifications` 23.x once the Android Gradle Plugin finds SDK 37 when it is installed as `android-37.0` (pinned to 22.x)
+- [ ] FCM: move from registration tokens (`getToken`, deprecated) to installation-ID registration (`register()` / `onRegistered`) — the API's FCM sender must send by FID first
+- [ ] iOS push: APNs key in Firebase, push capability and `FirebaseOptions` for iOS **(needs: a Mac + Apple account)**
 - [ ] Testing on low-end Android (2 GB RAM) + iOS
 - [ ] Store listings (FR/EN), privacy labels, submissions
 
