@@ -30,7 +30,7 @@ class AuthScaffold extends StatelessWidget {
       appBar: AppBar(
         automaticallyImplyLeading: false,
         leading: showBack ? BackButton(onPressed: onBack) : null,
-        actions: const [_LanguageMenu()],
+        actions: const [LanguageMenu()],
       ),
       body: SafeArea(
         child: ListView(
@@ -50,8 +50,9 @@ class AuthScaffold extends StatelessWidget {
   }
 }
 
-class _LanguageMenu extends ConsumerWidget {
-  const _LanguageMenu();
+/// Language switch (FR/EN), usable before there is an account.
+class LanguageMenu extends ConsumerWidget {
+  const LanguageMenu({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

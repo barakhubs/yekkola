@@ -28,6 +28,8 @@ import '../../features/learning/presentation/my_courses_screen.dart';
 import '../../features/learning/presentation/quiz_screen.dart';
 import '../../features/media/presentation/downloads_screen.dart';
 import '../../features/media/presentation/offline_player_screen.dart';
+import '../../features/onboarding/presentation/onboarding_controller.dart';
+import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../api/generated/yekkola_api.dart';
 import 'deep_links.dart';
 
@@ -37,6 +39,9 @@ abstract final class Routes {
   static const signInDevices = '/sign-in/devices';
   static const welcome = '/welcome';
   static const suspended = '/suspended';
+
+  /// Welcome pages, once per install.
+  static const onboarding = '/onboarding';
 
   /// Landing after sign-in: discovery.
   static const explore = '/explore';
@@ -80,6 +85,12 @@ String signInFrom(String location) => Uri(path: Routes.signIn, queryParameters: 
 String? safeReturn(String? from) =>
     from != null && from.startsWith('/') && !from.startsWith('//') && !from.startsWith(Routes.signIn) ? from : null;
 
+/// A new install sees the welcome pages first, then goes on to where it was opened for.
+String? onboardingRedirect({required bool done, required String location}) {
+  if (done || Uri.parse(location).path == Routes.onboarding) return null;
+  return Uri(path: Routes.onboarding, queryParameters: {'from': location}).toString();
+}
+
 /// Where the session says the user must be, or null to stay. Pure, so it is easy to reason about.
 /// [location] is the full location (path and query); [returnTo] is where a guest was when asked to sign in.
 String? authRedirect(AuthState auth, String location, {String? returnTo}) {
@@ -113,6 +124,9 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final web = webPathRedirect(state.uri.path);
       if (web != null) return web;
+      final welcome = onboardingRedirect(done: ref.read(onboardingControllerProvider), location: state.uri.toString());
+      if (welcome != null) return welcome;
+      if (state.uri.path == Routes.onboarding) return null;
       // Opening the sign-in screen sets (or clears) where to come back to.
       if (state.uri.path == Routes.signIn) returnTo = safeReturn(state.uri.queryParameters['from']);
       final target = authRedirect(refresh.value, state.uri.toString(), returnTo: returnTo);
@@ -122,6 +136,10 @@ final routerProvider = Provider<GoRouter>((ref) {
     // A link to a page the app doesn't have: the landing tab rather than an error page.
     onException: (_, _, router) => router.go(Routes.explore),
     routes: [
+      GoRoute(
+        path: Routes.onboarding,
+        builder: (_, state) => OnboardingScreen(from: state.uri.queryParameters['from']),
+      ),
       GoRoute(path: Routes.signIn, builder: (_, _) => const PhoneScreen()),
       GoRoute(path: Routes.signInCode, builder: (_, _) => const CodeScreen()),
       GoRoute(path: Routes.signInDevices, builder: (_, _) => const DeviceLimitScreen()),

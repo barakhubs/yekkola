@@ -173,4 +173,13 @@ void main() {
       expect(authRedirect(active, Routes.devices), isNull);
     });
   });
+
+  group('onboardingRedirect', () {
+    test('a new install sees the welcome pages first, then goes where it was opened for', () {
+      expect(onboardingRedirect(done: false, location: '/explore'), '/onboarding?from=%2Fexplore');
+      expect(onboardingRedirect(done: false, location: '/courses/maths'), '/onboarding?from=%2Fcourses%2Fmaths');
+      expect(onboardingRedirect(done: false, location: '/onboarding?from=%2Fexplore'), isNull);
+      expect(onboardingRedirect(done: true, location: '/explore'), isNull);
+    });
+  });
 }

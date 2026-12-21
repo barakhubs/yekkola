@@ -778,5 +778,16 @@
     }
   },
   "authKeepBrowsing": "Continuer sans compte",
-  "authSignIn": "Se connecter"
+  "authSignIn": "Se connecter",
+  "onboardingSkip": "Passer",
+  "onboardingNext": "Suivant",
+  "onboardingStart": "Commencer",
+  "onboardingHaveAccount": "J'ai déjà un compte",
+  "onboardingTeachersBody": "Des cours de professeurs vérifiés, où que tu sois : Examen d'État, secondaire, université et métiers.",
+  "onboardingOfflineTitle": "Télécharge, puis apprends sans connexion",
+  "onboardingOfflineBody": "Télécharge tes leçons une fois et regarde-les sans data. Les leçons audio et les documents consomment encore moins.",
+  "onboardingPayTitle": "Paie par mobile money",
+  "onboardingPayBody": "Orange Money, Airtel Money ou M-Pesa. Ou commence tout de suite par un cours gratuit.",
+  "onboardingPage": "Page {page} sur {count}",
+  "@onboardingPage": {"placeholders": {"page": {"type": "int"}, "count": {"type": "int"}}}
 }

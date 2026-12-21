@@ -20,7 +20,7 @@ Student app. Download-then-watch is the primary pattern — never design streami
 - `lib/features/<feature>/{data,domain,presentation}`: `auth` (sign-in, session), `account` (account tab, devices), `home` (tabs shell: home, search, my courses, downloads, account), `catalog` (explore, search, course and professor pages), `learning` (my courses, course view, streaming, progress, documents, quizzes, certificates), `community` (reviews, lesson Q&A with offline posting through the outbox, reports), `media` (offline license, segment downloader, key vault, loopback server, offline player, staging-only lab screen).
 - `lib/core/db/` (drift: outbox, lesson progress, sync state) and `lib/core/sync/` (outbox store, `SyncEngine`, `SyncScheduler`, providers).
 - `lib/core/platform/`: platform channels (`SecureScreen` → `FLAG_SECURE` in `MainActivity.kt`).
-- `lib/core/notifications/`: FCM (`PushService`, off without `--dart-define=FIREBASE_*`), local notifications (`NotificationService`, download notices and expiry reminders), `NotificationsCoordinator` (token upload, taps → screens). `lib/core/router/deep_links.dart`: web links → app routes. `lib/features/app_update/`: forced-update check (`GET /config`). Setup: `docs/runbooks/mobile-release.md`.
+- `lib/core/notifications/`: FCM (`PushService`, off without `--dart-define=FIREBASE_*`), local notifications (`NotificationService`, download notices and expiry reminders), `NotificationsCoordinator` (token upload, taps → screens). `lib/core/router/deep_links.dart`: web links → app routes. `lib/features/app_update/`: forced-update check (`GET /config`). `lib/features/onboarding/`: welcome pages on a new install. Setup: `docs/runbooks/mobile-release.md`.
 
 ## Commands (run in `mobile/`)
 
@@ -30,4 +30,5 @@ Student app. Download-then-watch is the primary pattern — never design streami
 - Database (drift, `lib/core/db/app_database.dart`): after changing tables run `dart run build_runner build` and commit `app_database.g.dart` (CI checks it); bump `schemaVersion` with a migration.
 - Money and dates only through `core/i18n/formatters.dart` (`money` matches the web's `formatMoney`).
 - Translations: edit `lib/l10n/app_fr.arb` (template, French first) and `app_en.arb`; `flutter pub get` regenerates.
+- Icon and splash: sources in `branding/` (padded copies of `assets/favicon.png`), config at the end of `pubspec.yaml`. After changing them: `dart run flutter_launcher_icons` and `dart run flutter_native_splash:create`, then revert their edits to `ios/Runner.xcodeproj/project.pbxproj` and `ios/Runner/Info.plist` (the icon tool sets a wrong Xcode setting; the splash tool only reformats the plist).
 - Build: `flutter build apk --flavor staging`. Flavors exist on Android only so far; iOS schemes are a TODO (needs a Mac).
