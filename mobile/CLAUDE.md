@@ -24,7 +24,7 @@ Student app. Download-then-watch is the primary pattern — never design streami
 
 ## Commands (run in `mobile/`)
 
-- Run: `flutter run --flavor staging` (or `production`). Local API from the emulator: add `--dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1`.
+- Run: `flutter run` (staging is the default flavor; `--flavor production` for production). Local API from the emulator: add `--dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1`.
 - Checks: `flutter analyze`, `flutter test` (if drive C: is short on space, set `TEMP`/`TMP` to a folder on another drive, e.g. `mobile/build/tmp`), format only hand-written files, as CI does: `dart format -l 120 $(find lib test tool -name '*.dart' -not -path '*/generated/*' -not -name '*.g.dart')` (a plain `dart format lib` also rewrites the generated client, and the client check then fails).
 - API client: `dart run tool/generate_api_client.dart` after `composer openapi` in `api/`. It cuts the spec to student-facing operations (no admin/professor/staff/webhooks) and runs swagger_parser (plain Dio + plain codecs, no build_runner). `--check` fails if stale (CI).
 - Database (drift, `lib/core/db/app_database.dart`): after changing tables run `dart run build_runner build` and commit `app_database.g.dart` (CI checks it); bump `schemaVersion` with a migration.

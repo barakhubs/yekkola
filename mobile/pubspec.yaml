@@ -76,6 +76,8 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   uses-material-design: true
+  # `flutter run` / `flutter build` without --flavor (Android flavors: staging, production).
+  default-flavor: staging
   # Translations from lib/l10n/*.arb (config: l10n.yaml) are generated on `flutter pub get`.
   generate: true
 
