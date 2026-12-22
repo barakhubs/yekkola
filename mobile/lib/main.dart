@@ -12,7 +12,9 @@ import 'core/providers.dart';
 import 'core/storage/secure_store.dart';
 import 'features/auth/data/session_storage.dart';
 import 'features/auth/presentation/auth_controller.dart';
+import 'features/auth/domain/auth_state.dart';
 import 'features/media/presentation/downloads_controller.dart';
+import 'features/onboarding/presentation/onboarding_controller.dart';
 
 /// Reads what the first frame needs (install ID, session, language) from secure storage, so the
 /// app opens straight onto the right screen — offline too.
@@ -21,10 +23,11 @@ Future<void> main() async {
 
   const store = FlutterSecureStore();
   final config = AppConfig.fromEnvironment();
-  final (device, session, language, support) = await (
+  final (device, session, language, onboarded, support) = await (
     DeviceIdentity.load(store),
     const SessionStorage(store).load(),
     store.read(LocaleController.storageKey),
+    store.read(OnboardingController.storageKey),
     getApplicationSupportDirectory(),
   ).wait;
 
@@ -36,6 +39,9 @@ Future<void> main() async {
         deviceIdentityProvider.overrideWithValue(device),
         initialAuthStateProvider.overrideWithValue(session),
         initialLocaleProvider.overrideWithValue(LocaleController.resolve(language)),
+        initialOnboardedProvider.overrideWithValue(
+          OnboardingController.resolve(onboarded, signedIn: session is SignedIn),
+        ),
         // App-private, excluded from backups (AndroidManifest).
         downloadsRootProvider.overrideWithValue(Directory('${support.path}/downloads')),
       ],

@@ -5,8 +5,8 @@
 
 ## Now
 
-- **Current branch:** `fix/web-security-advisories` — Next.js, Vite and transitive packages patched for the December advisories (CI audit was failing on main)
-- **Next up:** push notifications and the forced-update screen; owner: `VIDEO_DRIVER=r2` on staging and the low-end phone test
+- **Current branch:** `feature/mobile-push-deep-links` — push (FCM), local notifications, deep links / App Links, forced-update screen, guest browsing, app icon, splash, onboarding (PR #96)
+- **Next up:** wishlist and catalogue gaps in the app, then orders/receipts/refunds; owner: `VIDEO_DRIVER=r2` on staging and the low-end phone test
 
 ## Legend
 
@@ -501,6 +501,8 @@ Needs from the owner for a hosted demo: Cloudflare R2 buckets (real playback) an
 - [ ] Release an offline license when the app deletes a download (or stop listing revoked/expired licenses after N days), so `GET /me/entitlements` doesn't grow with every lesson a device ever downloaded
 - [ ] iOS: hide content on screen capture (PRD-07 FR-13) and check AVPlayer with the loopback server **(needs: a Mac + iPhone)**
 - [x] Modern app look: theme (rounded cards, pill chips and search, floating snackbars, bottom sheets), five tabs (Home, Search, My courses, Downloads, Account), home with greeting, banner, "continue learning" and larger course cards with stars, search tab with category browsing, course page with a dark header and fixed buy bar, my courses and learning view as cards, account tab replacing the pop-up menu — #91
+- [x] Guests browse without an account: Explore, search, course and professor pages are public in the app; sign-in only when needed (enrol, buy, my courses, downloads, account), then back to where the guest was — #96
+- [x] App icon (adaptive + themed, iOS) and native splash (light/dark, Android 12+) from the brand mark; onboarding pages on a new install (skippable, language switch, back to the opened link) — #96
 - [ ] Wishlist in the app (PRD-04): heart on course cards and course page, wishlist list (API `me/wishlist` exists)
 - [x] Sign-in + device limit flow (PRD-01 FR-01–04, FR-07, FR-08, FR-15): phone, code, device choice, first-sign-in name, suspended screen, device list — #78
 - [ ] Try sign-in end to end on a real Android phone against staging
@@ -524,8 +526,13 @@ Needs from the owner for a hosted demo: Cloudflare R2 buckets (real playback) an
 - [ ] Upgrade Scramble past 0.13.49 (pinned in #92: 0.13.47 hangs on Laravel 13.40+; 0.13.51+ types many fields as enums/unions, which needs a web and mobile client refactor)
 - [ ] API: accept a client key on `POST /lessons/{uid}/threads` and `POST /threads/{id}/replies` so an offline post retried after a lost response isn't posted twice
 - [ ] Certificate: share the verification link (needs a share plugin) and try the PDF on a real finished course
-- [ ] Push (FCM) + local notifications, deep links
-- [ ] Forced-update screen (`min_supported_version`)
+- [x] Push (FCM) + local notifications, deep links (PRD-10 FR-03, FR-04, FR-08): `PUT /me/devices/current` (push token + app version, this install only); FCM from `--dart-define=FIREBASE_*` (off without them); pushes shown while the app is open, taps open the linked screen; "download finished" and a reminder 2 days before a download expires; web links → app screens, Android App Links for `yekkola.com` + `/.well-known/assetlinks.json` on the web app
+- [x] Forced-update screen: `GET /config` (`app.android|ios.min_version`, `store_url`) from the new `app` settings group (back office → Settings → Mobile app); checked at launch and on resume; only an online answer shows the screen, so offline students keep their downloads
+- [ ] Create the Firebase project (Android apps `com.yekkola.app` + `.staging`), set the API's `PUSH_DRIVER=fcm` + `FCM_*` and the app's `FIREBASE_*` build values (CI secrets); steps in `docs/runbooks/mobile-release.md` **(needs: owner, Firebase account)**
+- [ ] Set `ANDROID_APP_FINGERPRINTS` on the web app once the Play signing keys exist (App Links verification) **(needs: owner, Play Console)**
+- [ ] Back to `flutter_local_notifications` 23.x once the Android Gradle Plugin finds SDK 37 when it is installed as `android-37.0` (pinned to 22.x)
+- [ ] FCM: move from registration tokens (`getToken`, deprecated) to installation-ID registration (`register()` / `onRegistered`) — the API's FCM sender must send by FID first
+- [ ] iOS push: APNs key in Firebase, push capability and `FirebaseOptions` for iOS **(needs: a Mac + Apple account)**
 - [ ] Testing on low-end Android (2 GB RAM) + iOS
 - [ ] Store listings (FR/EN), privacy labels, submissions
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1\Admin;
 
 use App\Domain\Platform\Actions\UpdateSettings;
+use App\Domain\Platform\Settings\AppSettings;
 use App\Domain\Platform\Settings\CatalogSettings;
 use App\Domain\Platform\Settings\CommerceSettings;
 use App\Domain\Platform\Settings\LearningSettings;
@@ -21,7 +22,7 @@ use App\Http\Requests\Admin\UpdateSettingsRequest;
 final class SettingsController extends Controller
 {
     /**
-     * @return array{data: array{commerce: array{enabled_currencies: list<string>, default_currency: string, default_revenue_share_bps: int, enabled_gateways: list<string>, enabled_rails: list<string>, price_limits_minor: array<string, array{min: int, max: int}>, order_payment_timeout_minutes: int, refund_window_days: int, refund_max_progress_pct: int, separate_payer_enabled: bool}, payouts: array{earnings_hold_days: int, schedule: string, minimum_minor: array<string, int>, platform_pays_disbursement_fees: bool, payout_method_change_hold_hours: int}, protection: array{registered_device_limit: int, concurrent_web_streams: int, offline_license_days: int, playback_token_ttl_minutes: int}, catalog: array{free_course_limit: int|null, free_media_hours_limit: int|null, max_preview_lessons: int, max_video_upload_mb: int, max_audio_upload_mb: int, max_document_upload_mb: int}, learning: array{certificate_min_completion_pct: int, certificate_requires_quizzes_passed: bool, review_min_progress_pct: int}, moderation: array{course_review_sla_hours: int, application_review_sla_hours: int, application_reapply_cooldown_days: int}}}
+     * @return array{data: array{commerce: array{enabled_currencies: list<string>, default_currency: string, default_revenue_share_bps: int, enabled_gateways: list<string>, enabled_rails: list<string>, price_limits_minor: array<string, array{min: int, max: int}>, order_payment_timeout_minutes: int, refund_window_days: int, refund_max_progress_pct: int, separate_payer_enabled: bool}, payouts: array{earnings_hold_days: int, schedule: string, minimum_minor: array<string, int>, platform_pays_disbursement_fees: bool, payout_method_change_hold_hours: int}, protection: array{registered_device_limit: int, concurrent_web_streams: int, offline_license_days: int, playback_token_ttl_minutes: int}, catalog: array{free_course_limit: int|null, free_media_hours_limit: int|null, max_preview_lessons: int, max_video_upload_mb: int, max_audio_upload_mb: int, max_document_upload_mb: int}, learning: array{certificate_min_completion_pct: int, certificate_requires_quizzes_passed: bool, review_min_progress_pct: int}, moderation: array{course_review_sla_hours: int, application_review_sla_hours: int, application_reapply_cooldown_days: int}, app: array{min_android_version: string, min_ios_version: string, android_store_url: string|null, ios_store_url: string|null}}}
      */
     public function show(): array
     {
@@ -31,6 +32,7 @@ final class SettingsController extends Controller
         $catalog = app(CatalogSettings::class);
         $learning = app(LearningSettings::class);
         $moderation = app(ModerationSettings::class);
+        $app = app(AppSettings::class);
 
         return ['data' => [
             'commerce' => [
@@ -76,6 +78,12 @@ final class SettingsController extends Controller
                 'application_review_sla_hours' => $moderation->application_review_sla_hours,
                 'application_reapply_cooldown_days' => $moderation->application_reapply_cooldown_days,
             ],
+            'app' => [
+                'min_android_version' => $app->min_android_version,
+                'min_ios_version' => $app->min_ios_version,
+                'android_store_url' => $app->android_store_url,
+                'ios_store_url' => $app->ios_store_url,
+            ],
         ]];
     }
 
@@ -83,7 +91,7 @@ final class SettingsController extends Controller
      * Changes any of the groups (each sent whole) and answers with all settings as they now are. A 422 names the
      * setting at fault, including rules across groups (e.g. earnings held at least as long as the refund window).
      *
-     * @return array{data: array{commerce: array{enabled_currencies: list<string>, default_currency: string, default_revenue_share_bps: int, enabled_gateways: list<string>, enabled_rails: list<string>, price_limits_minor: array<string, array{min: int, max: int}>, order_payment_timeout_minutes: int, refund_window_days: int, refund_max_progress_pct: int, separate_payer_enabled: bool}, payouts: array{earnings_hold_days: int, schedule: string, minimum_minor: array<string, int>, platform_pays_disbursement_fees: bool, payout_method_change_hold_hours: int}, protection: array{registered_device_limit: int, concurrent_web_streams: int, offline_license_days: int, playback_token_ttl_minutes: int}, catalog: array{free_course_limit: int|null, free_media_hours_limit: int|null, max_preview_lessons: int, max_video_upload_mb: int, max_audio_upload_mb: int, max_document_upload_mb: int}, learning: array{certificate_min_completion_pct: int, certificate_requires_quizzes_passed: bool, review_min_progress_pct: int}, moderation: array{course_review_sla_hours: int, application_review_sla_hours: int, application_reapply_cooldown_days: int}}}
+     * @return array{data: array{commerce: array{enabled_currencies: list<string>, default_currency: string, default_revenue_share_bps: int, enabled_gateways: list<string>, enabled_rails: list<string>, price_limits_minor: array<string, array{min: int, max: int}>, order_payment_timeout_minutes: int, refund_window_days: int, refund_max_progress_pct: int, separate_payer_enabled: bool}, payouts: array{earnings_hold_days: int, schedule: string, minimum_minor: array<string, int>, platform_pays_disbursement_fees: bool, payout_method_change_hold_hours: int}, protection: array{registered_device_limit: int, concurrent_web_streams: int, offline_license_days: int, playback_token_ttl_minutes: int}, catalog: array{free_course_limit: int|null, free_media_hours_limit: int|null, max_preview_lessons: int, max_video_upload_mb: int, max_audio_upload_mb: int, max_document_upload_mb: int}, learning: array{certificate_min_completion_pct: int, certificate_requires_quizzes_passed: bool, review_min_progress_pct: int}, moderation: array{course_review_sla_hours: int, application_review_sla_hours: int, application_reapply_cooldown_days: int}, app: array{min_android_version: string, min_ios_version: string, android_store_url: string|null, ios_store_url: string|null}}}
      */
     public function update(UpdateSettingsRequest $request, UpdateSettings $update): array
     {

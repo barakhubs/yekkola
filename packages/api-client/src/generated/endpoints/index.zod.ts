@@ -7,6 +7,7 @@ export * from "./bundle/bundle.zod";
 export * from "./category/category.zod";
 export * from "./certificate/certificate.zod";
 export * from "./checkout/checkout.zod";
+export * from "./config/config.zod";
 export * from "./coupon/coupon.zod";
 export * from "./course/course.zod";
 export * from "./course-version/course-version.zod";

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +10,8 @@ import '../../../core/i18n/formatters.dart';
 import '../../../core/router/app_router.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../auth/presentation/api_error_text.dart';
+import '../../auth/domain/auth_state.dart';
+import '../../auth/presentation/auth_controller.dart';
 import 'checkout_providers.dart';
 
 /// The course page's action (PRD-05 FR-01, FR-02): open the course if enrolled, one tap for a free course, or
@@ -25,6 +29,11 @@ class _CourseActionBarState extends ConsumerState<CourseActionBar> {
   bool _busy = false;
 
   Future<void> _enroll() async {
+    // A guest signs in first and comes back to this course.
+    if (ref.read(authControllerProvider) is! SignedIn) {
+      unawaited(context.push(signInFrom(Routes.course(widget.course.slug))));
+      return;
+    }
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     setState(() => _busy = true);

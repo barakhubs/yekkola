@@ -57,6 +57,12 @@ export const AdminSettingsShowResponse = zod.object({
       application_review_sla_hours: zod.int(),
       application_reapply_cooldown_days: zod.int(),
     }),
+    app: zod.object({
+      min_android_version: zod.string(),
+      min_ios_version: zod.string(),
+      android_store_url: zod.string().nullable(),
+      ios_store_url: zod.string().nullable(),
+    }),
   }),
 });
 
@@ -117,6 +123,14 @@ export const adminSettingsUpdateBodyModerationApplicationReviewSlaHoursMax = 720
 
 export const adminSettingsUpdateBodyModerationApplicationReapplyCooldownDaysMin = 0;
 export const adminSettingsUpdateBodyModerationApplicationReapplyCooldownDaysMax = 365;
+
+export const adminSettingsUpdateBodyAppMinAndroidVersionRegExp = new RegExp(
+  "^\\d{1,4}\\.\\d{1,4}\\.\\d{1,4}$",
+);
+export const adminSettingsUpdateBodyAppMinIosVersionRegExp = new RegExp("^\\d{1,4}\\.\\d{1,4}\\.\\d{1,4}$");
+export const adminSettingsUpdateBodyAppAndroidStoreUrlMax = 500;
+
+export const adminSettingsUpdateBodyAppIosStoreUrlMax = 500;
 
 export const AdminSettingsUpdateBody = zod
   .object({
@@ -269,9 +283,17 @@ export const AdminSettingsUpdateBody = zod
           .optional(),
       })
       .optional(),
+    app: zod
+      .object({
+        min_android_version: zod.string().regex(adminSettingsUpdateBodyAppMinAndroidVersionRegExp).optional(),
+        min_ios_version: zod.string().regex(adminSettingsUpdateBodyAppMinIosVersionRegExp).optional(),
+        android_store_url: zod.url().max(adminSettingsUpdateBodyAppAndroidStoreUrlMax).nullish(),
+        ios_store_url: zod.url().max(adminSettingsUpdateBodyAppIosStoreUrlMax).nullish(),
+      })
+      .optional(),
   })
   .describe(
-    "Any of the six settings groups, each sent whole (the back office saves one section at a time). Rules spanning\ngroups are checked by UpdateSettings.",
+    "Any of the settings groups, each sent whole (the back office saves one section at a time). Rules spanning\ngroups are checked by UpdateSettings.",
   );
 
 export const AdminSettingsUpdateResponse = zod.object({
@@ -324,6 +346,12 @@ export const AdminSettingsUpdateResponse = zod.object({
       course_review_sla_hours: zod.int(),
       application_review_sla_hours: zod.int(),
       application_reapply_cooldown_days: zod.int(),
+    }),
+    app: zod.object({
+      min_android_version: zod.string(),
+      min_ios_version: zod.string(),
+      android_store_url: zod.string().nullable(),
+      ios_store_url: zod.string().nullable(),
     }),
   }),
 });

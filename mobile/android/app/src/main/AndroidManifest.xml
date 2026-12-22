@@ -1,5 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Push and local notifications (Android 13+ asks the student); reboot: re-arm "download expiring" reminders. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
 
     <!-- No cloud backup or device-to-device transfer: tokens, the install ID and (later) wrapped
          media keys are bound to this device's Keystore and must not be restored elsewhere. -->
@@ -32,7 +35,35 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- Links to the website's course, professor and learning pages open in the app (lib/core/router/deep_links.dart). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="${webHost}"/>
+                <data android:pathPrefix="/courses/"/>
+                <data android:pathPrefix="/professors/"/>
+                <data android:pathPrefix="/learn/"/>
+                <data android:pathPrefix="/my-courses"/>
+                <data android:pathPrefix="/en/courses/"/>
+                <data android:pathPrefix="/en/professors/"/>
+                <data android:pathPrefix="/en/learn/"/>
+                <data android:pathPrefix="/en/my-courses"/>
+            </intent-filter>
         </activity>
+        <!-- flutter_local_notifications: scheduled reminders, re-armed after a reboot or an update. -->
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+        <!-- Pushes that arrive while the app is closed use this channel (created by NotificationService). -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="updates" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

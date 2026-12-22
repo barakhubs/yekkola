@@ -28,7 +28,10 @@ import '../../features/learning/presentation/my_courses_screen.dart';
 import '../../features/learning/presentation/quiz_screen.dart';
 import '../../features/media/presentation/downloads_screen.dart';
 import '../../features/media/presentation/offline_player_screen.dart';
+import '../../features/onboarding/presentation/onboarding_controller.dart';
+import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../api/generated/yekkola_api.dart';
+import 'deep_links.dart';
 
 abstract final class Routes {
   static const signIn = '/sign-in';
@@ -36,6 +39,9 @@ abstract final class Routes {
   static const signInDevices = '/sign-in/devices';
   static const welcome = '/welcome';
   static const suspended = '/suspended';
+
+  /// Welcome pages, once per install.
+  static const onboarding = '/onboarding';
 
   /// Landing after sign-in: discovery.
   static const explore = '/explore';
@@ -64,15 +70,39 @@ abstract final class Routes {
   static String offlinePlayer(String lessonUid) => '/downloads/$lessonUid';
 }
 
+/// Pages anyone may open, signed in or not: browsing the catalogue needs no account.
+bool isPublicLocation(String path) =>
+    path == Routes.explore ||
+    path == Routes.search ||
+    path == Routes.searchTab ||
+    path.startsWith('/courses/') ||
+    path.startsWith('/professors/');
+
+/// The sign-in screen, remembering where to come back to.
+String signInFrom(String location) => Uri(path: Routes.signIn, queryParameters: {'from': location}).toString();
+
+/// Where to go after signing in: an app location from `?from=` (never another site), else the landing tab.
+String? safeReturn(String? from) =>
+    from != null && from.startsWith('/') && !from.startsWith('//') && !from.startsWith(Routes.signIn) ? from : null;
+
+/// A new install sees the welcome pages first, then goes on to where it was opened for.
+String? onboardingRedirect({required bool done, required String location}) {
+  if (done || Uri.parse(location).path == Routes.onboarding) return null;
+  return Uri(path: Routes.onboarding, queryParameters: {'from': location}).toString();
+}
+
 /// Where the session says the user must be, or null to stay. Pure, so it is easy to reason about.
-String? authRedirect(AuthState auth, String location) {
-  final inSignIn = location.startsWith(Routes.signIn);
+/// [location] is the full location (path and query); [returnTo] is where a guest was when asked to sign in.
+String? authRedirect(AuthState auth, String location, {String? returnTo}) {
+  final path = Uri.parse(location).path;
+  final inSignIn = path.startsWith(Routes.signIn);
 
   return switch (auth) {
-    SignedOut() => inSignIn ? null : Routes.signIn,
-    SignedIn(:final user) when user.isSuspended => location == Routes.suspended ? null : Routes.suspended,
-    SignedIn(:final user) when user.needsProfile => location == Routes.welcome ? null : Routes.welcome,
-    SignedIn() => inSignIn || location == Routes.welcome || location == Routes.suspended ? Routes.explore : null,
+    // Guests browse freely; anything else asks them to sign in first, then comes back.
+    SignedOut() => inSignIn || isPublicLocation(path) ? null : signInFrom(location),
+    SignedIn(:final user) when user.isSuspended => path == Routes.suspended ? null : Routes.suspended,
+    SignedIn(:final user) when user.needsProfile => path == Routes.welcome ? null : Routes.welcome,
+    SignedIn() => inSignIn || path == Routes.welcome || path == Routes.suspended ? (returnTo ?? Routes.explore) : null,
   };
 }
 
@@ -83,12 +113,33 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.listen(authControllerProvider, (_, next) => refresh.value = next);
   ref.onDispose(refresh.dispose);
 
+  // Where a guest was when asked to sign in (also across the code and name steps).
+  String? returnTo;
+
   final router = GoRouter(
     navigatorKey: _rootKey,
     initialLocation: Routes.explore,
     refreshListenable: refresh,
-    redirect: (context, state) => authRedirect(refresh.value, state.matchedLocation),
+    // Website links (App Links) first become app locations, then the session decides.
+    redirect: (context, state) {
+      final web = webPathRedirect(state.uri.path);
+      if (web != null) return web;
+      final welcome = onboardingRedirect(done: ref.read(onboardingControllerProvider), location: state.uri.toString());
+      if (welcome != null) return welcome;
+      if (state.uri.path == Routes.onboarding) return null;
+      // Opening the sign-in screen sets (or clears) where to come back to.
+      if (state.uri.path == Routes.signIn) returnTo = safeReturn(state.uri.queryParameters['from']);
+      final target = authRedirect(refresh.value, state.uri.toString(), returnTo: returnTo);
+      if (refresh.value is SignedIn && target == returnTo) returnTo = null;
+      return target;
+    },
+    // A link to a page the app doesn't have: the landing tab rather than an error page.
+    onException: (_, _, router) => router.go(Routes.explore),
     routes: [
+      GoRoute(
+        path: Routes.onboarding,
+        builder: (_, state) => OnboardingScreen(from: state.uri.queryParameters['from']),
+      ),
       GoRoute(path: Routes.signIn, builder: (_, _) => const PhoneScreen()),
       GoRoute(path: Routes.signInCode, builder: (_, _) => const CodeScreen()),
       GoRoute(path: Routes.signInDevices, builder: (_, _) => const DeviceLimitScreen()),

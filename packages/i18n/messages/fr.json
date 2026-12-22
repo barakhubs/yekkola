@@ -2025,6 +2025,7 @@
         "catalog": "Catalogue et envois",
         "learning": "Apprentissage",
         "moderation": "Modération",
+        "app": "Application mobile",
         "branding": "Image de marque"
       },
       "rails": {
@@ -2088,6 +2089,15 @@
         "course_review_sla_hours": "Délai cible de relecture d’un cours (heures)",
         "application_review_sla_hours": "Délai cible d’examen d’une candidature (heures)",
         "application_reapply_cooldown_days": "Attente avant une nouvelle candidature (jours)"
+      },
+      "app": {
+        "intro": "Les applications plus anciennes que la version minimale affichent un écran « Mettre à jour » et ne s’ouvrent plus. Montez-la seulement quand la nouvelle version est disponible dans la boutique.",
+        "min_android_version": "Version minimale Android",
+        "min_ios_version": "Version minimale iOS",
+        "version_hint": "Trois nombres, par ex. 1.4.0. 0.0.0 accepte toutes les versions.",
+        "android_store_url": "Lien Google Play",
+        "ios_store_url": "Lien App Store",
+        "store_url_hint": "Ouvert par le bouton « Mettre à jour ». Laissez vide tant que l’application n’est pas publiée."
       },
       "tabs": "Groupes de paramètres",
       "branding": {

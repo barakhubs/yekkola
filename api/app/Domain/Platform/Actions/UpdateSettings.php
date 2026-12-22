@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Platform\Actions;
 
+use App\Domain\Platform\Settings\AppSettings;
 use App\Domain\Platform\Settings\CatalogSettings;
 use App\Domain\Platform\Settings\CommerceSettings;
 use App\Domain\Platform\Settings\LearningSettings;
@@ -34,6 +35,7 @@ final class UpdateSettings
         'catalog' => CatalogSettings::class,
         'learning' => LearningSettings::class,
         'moderation' => ModerationSettings::class,
+        'app' => AppSettings::class,
     ];
 
     public function __construct(private readonly ConnectionInterface $db) {}

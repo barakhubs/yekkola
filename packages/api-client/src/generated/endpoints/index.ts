@@ -7,6 +7,7 @@ export * from "./bundle/bundle";
 export * from "./category/category";
 export * from "./certificate/certificate";
 export * from "./checkout/checkout";
+export * from "./config/config";
 export * from "./coupon/coupon";
 export * from "./course/course";
 export * from "./course-version/course-version";

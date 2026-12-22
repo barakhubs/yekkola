@@ -55,7 +55,8 @@ browser code at build time: **redeploy after changing one**.
 - Both: `NEXT_PUBLIC_API_URL` (the API's origin, on the same parent domain), `NEXT_PUBLIC_IMAGE_HOSTS`,
   `NEXT_PUBLIC_TURNSTILE_SITE_KEY`.
 - Web only: `NEXT_PUBLIC_SITE_URL` (Cloud sets it to the app's URL), `WEB_SERVER_KEY`, `WEB_REVALIDATE_SECRET`
-  (same values as in the API), optional `API_INTERNAL_URL`.
+  (same values as in the API), optional `API_INTERNAL_URL`, `ANDROID_APP_FINGERPRINTS` (Android App Links;
+  see [mobile-release.md](mobile-release.md)).
 - On the API: `FRONTEND_WEB_URL` and `FRONTEND_ADMIN_URL` must be these apps' URLs (CORS, "View as" redirects).
 - Staging without an SMS provider: `OTP_TEST_CODE=<6 digits>` makes every sign-in code that value (no log or worker
   needed to read it). Never in production: the API refuses to boot with it set.

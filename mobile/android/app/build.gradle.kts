@@ -12,6 +12,8 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        // flutter_local_notifications (scheduled notifications on older Android versions).
+        isCoreLibraryDesugaringEnabled = true
     }
 
     defaultConfig {
@@ -39,10 +41,14 @@ android {
             applicationIdSuffix = ".staging"
             versionNameSuffix = "-staging"
             resValue("string", "app_name", "Yekkola Staging")
+            // Website whose links open in the app (Android App Links; keep in step with AppConfig's web hosts).
+            // TODO(TODO.md Phase 3): the staging website's host once it has its own domain.
+            manifestPlaceholders["webHost"] = "yekkola.com"
         }
         create("production") {
             dimension = "env"
             resValue("string", "app_name", "Yekkola")
+            manifestPlaceholders["webHost"] = "yekkola.com"
         }
     }
 
@@ -63,4 +69,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

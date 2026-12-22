@@ -11,6 +11,7 @@ import 'exports.dart'
         CategoryClient,
         CertificateClient,
         CheckoutClient,
+        ConfigClient,
         CourseClient,
         DataExportClient,
         DeviceClient,
@@ -59,6 +60,7 @@ final class YekkolaApi {
     _client,
   );
   late final clients.CheckoutClient checkout = clients.CheckoutClient(_client);
+  late final clients.ConfigClient config = clients.ConfigClient(_client);
   late final clients.CourseClient course = clients.CourseClient(_client);
   late final clients.DataExportClient dataExport = clients.DataExportClient(
     _client,
